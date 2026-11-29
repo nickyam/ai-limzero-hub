@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================
-# deploy.sh —— 把凌零集 ai.limzero.com 的 Hugo 产物同步到阿里云 ECS
+# deploy.sh —— 把拾零集（ai.limzero.com/free/）的 Hugo 产物与根门户页同步到阿里云 ECS
 #
 # 用法：
 #   本地构建 + 同步：      bash deploy/deploy.sh

@@ -1,6 +1,8 @@
-# AGENTS.md — 凌零集（ai-limzero-hub）
+# AGENTS.md — 拾零集（ai-limzero-hub）
 
-AI 资源导航站 ai.limzero.com，Hugo 静态站。给 AI 协作者（和隔一段时间回来的自己）的执行说明。
+凌零集（`ai.limzero.com`）旗下的免费 AI 资源子站，Hugo 静态站，部署在 `/free/`。给 AI 协作者（和隔一段时间回来的自己）的执行说明。
+
+命名口径（2026-11-30 定）：`ai.limzero.com` = **凌零集 · Limzero AI Hub**（母品牌，只放门户页）；`/free/` = **拾零集 · Limzero Free Hub**（本仓库）；`/dsh/` = **DSH 插件图谱**（另一个仓库）。三个名字不要混用，站名由 `config.toml` 的 `siteName` / `siteEn` 驱动，模板里不要硬编码。
 
 ## 站点结构（2026-11-29 起）
 
@@ -8,8 +10,8 @@ ai.limzero.com 不再是单站，根目录只放一张门户页：
 
 | 路径 | 内容 | 归属 |
 | --- | --- | --- |
-| `/` | 门户页（免费资源 / DSH 两个入口卡片） | `portal/index.html`，手写单文件，不归 Hugo 管 |
-| `/free/` | 免费资源导航 | **本仓库**，Hugo 产物 |
+| `/` | 门户页（拾零集 / DSH 两个入口卡片） | `portal/index.html`，手写单文件，不归 Hugo 管 |
+| `/free/` | 拾零集（免费资源导航） | **本仓库**，Hugo 产物 |
 | `/dsh/` | DSH 插件图谱 | `dsh-plugin-hub` 仓库单独部署 |
 
 🔴 **路径铁律**

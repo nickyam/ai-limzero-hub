@@ -1,6 +1,6 @@
-# 凌零集 | Limzero AI Hub
+# 拾零集 | Limzero Free Hub
 
-面向国内开发者的**免费 AI 开发资源导航站**：可实测的免费大模型 API、免费 Token 额度、免费云服务器、免费托管与向量库、TTS / OCR 等配套资源。
+凌零集（`ai.limzero.com`）旗下的免费 AI 资源子站，部署在 `ai.limzero.com/free/`。面向国内开发者的**免费 AI 开发资源导航**：可实测的免费大模型 API、免费 Token 额度、免费云服务器、免费托管与向量库、TTS / OCR 等配套资源。
 
 - 纯静态：Hugo 构建 + 前端内嵌 JSON 的纯静态检索（无后端、无索引服务）+ YAML 数据文件
 - **部署链路：本地构建 → rsync 直传阿里云 ECS**，不经 GitHub（GitHub 只做代码备份 + 数据校验 CI）

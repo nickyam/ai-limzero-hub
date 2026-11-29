@@ -1,6 +1,6 @@
 baseURL = "https://ai.limzero.com/free/"
 locale = "zh-CN"
-title = "凌零集 | Limzero AI Hub"
+title = "拾零集 | Limzero Free Hub"
 # 不用 enableGitInfo：content/resources/ 与 content/categories/ 是脚本产物、
 # 已被 .gitignore 忽略，Hugo 取不到 git 时间会把 date 清零（实测 0001-01-01）。
 # sitemap 的 <lastmod> 改由 scripts/gen_resources.py 写进 front matter，见该脚本。
@@ -13,8 +13,8 @@ enableGitInfo = false
   category = "categories"
 
 [params]
-  siteName = "凌零集"
-  siteEn = "Limzero AI Hub"
+  siteName = "拾零集"
+  siteEn = "Limzero Free Hub"
   slogan = "免费大模型API · Token额度 · AI算力与托管资源导航"
   # 新收录条目显示 NEW 徽章的天数窗口（构建时按 now 计算，过期自动消失）
   newDays = 30

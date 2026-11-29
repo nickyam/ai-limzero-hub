@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""凌零集 · 资源页生成器（仅构建期使用，非运行时后端）
+"""拾零集 · 资源页生成器（仅构建期使用，非运行时后端）
 
 从 data/resources.yaml 生成：
   - content/resources/<slug>.md            每资源一详情页

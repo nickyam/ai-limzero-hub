@@ -31,7 +31,7 @@
 
 {{- if .IsHome -}}
   {{- $pageTitle = printf "%s | %s" $name $site.Params.siteEn -}}
-  {{- $desc = printf "凌零集（Limzero AI Hub）收录 %d 个官方免费 AI 开发资源，覆盖 %d 个分类：免费大模型 API、Token 额度、云服务器、静态托管、向量数据库与 AI 推理工具。每条均标注免费额度、有效期、是否需实名与信用卡、国内能否直连，可直接跳转厂商官方页面领取。" (len $all) (len $types) -}}
+  {{- $desc = printf "%s（%s）收录 %d 个官方免费 AI 开发资源，覆盖 %d 个分类：免费大模型 API、Token 额度、云服务器、静态托管、向量数据库与 AI 推理工具。每条均标注免费额度、有效期、是否需实名与信用卡、国内能否直连，可直接跳转厂商官方页面领取。" $name $site.Params.siteEn (len $all) (len $types) -}}
 
 {{- else if $isDetail -}}
   {{- $pageTitle = printf "%s | %s" .Params.title $name -}}
@@ -48,14 +48,19 @@
 
 {{- else if eq .Kind "taxonomy" -}}
   {{- $pageTitle = printf "资源分类（%d 类）| %s" (len $types) $name -}}
-  {{- $desc = printf "凌零集把 %d 个免费资源按用途分为 %d 类：%s。每类可单独浏览，逐条标注免费额度与领取门槛。" (len $all) (len $types) (delimit $types "、") -}}
+  {{- $desc = printf "%s把 %d 个免费资源按用途分为 %d 类：%s。每类可单独浏览，逐条标注免费额度与领取门槛。" $name (len $all) (len $types) (delimit $types "、") -}}
 
 {{- else if and (eq .Section "resources") (not $isDetail) -}}
   {{- $pageTitle = printf "全部资源总览（%d 个）| %s" (len $all) $name -}}
-  {{- $desc = printf "凌零集全部 %d 个免费 AI 开发资源，按 %d 个分类分组列出，便于通读与横向比较。首页提供筛选与搜索，本页按分类汇总。" (len $all) (len $types) -}}
+  {{- $desc = printf "%s全部 %d 个免费 AI 开发资源，按 %d 个分类分组列出，便于通读与横向比较。首页提供筛选与搜索，本页按分类汇总。" $name (len $all) (len $types) -}}
 
 {{- else -}}
-  {{- $pageTitle = printf "%s | %s" .Title $name -}}
+  {{- /* 页标题已含站名时不再追加，避免「关于拾零集 | 拾零集」这种重复 */ -}}
+  {{- if in .Title $name -}}
+    {{- $pageTitle = .Title -}}
+  {{- else -}}
+    {{- $pageTitle = printf "%s | %s" .Title $name -}}
+  {{- end -}}
   {{- $raw := "" -}}
   {{- with .Summary }}{{ $raw = . | plainify }}{{ end -}}
   {{- if not $raw }}{{ $raw = printf "%s - %s，%s" .Title $name $site.Params.slogan }}{{ end -}}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""凌零集 · 本地开发服务器（零第三方依赖）
+"""拾零集 · 本地开发服务器（零第三方依赖）
 
 为什么不用 `hugo server`？
   hugo server 在内存里渲染、不写磁盘，而且本站的搜索是「前端基于内嵌 JSON 的纯静态检索」，
@@ -184,7 +184,7 @@ class DevHandler(http.server.SimpleHTTPRequestHandler):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="凌零集本地开发服务器")
+    ap = argparse.ArgumentParser(description="拾零集本地开发服务器")
     ap.add_argument("--port", type=int, default=1313)
     ap.add_argument("--no-open", action="store_true", help="不自动打开浏览器")
     args = ap.parse_args()

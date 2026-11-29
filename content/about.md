@@ -1,8 +1,8 @@
 ---
-title: 关于凌零集
+title: 关于拾零集
 ---
 
-**凌零集 | Limzero AI Hub** 是一个面向国内开发者的免费 AI 开发资源导航站，聚合可实测的免费大模型 API、免费 Token 额度、免费云服务器、免费托管与向量库、TTS / OCR 等 AI 配套资源。
+**拾零集 | Limzero Free Hub** 是凌零集（`ai.limzero.com`）旗下的免费 AI 资源子站，面向国内开发者，聚合可实测的免费大模型 API、免费 Token 额度、免费云服务器、免费托管与向量库、TTS / OCR 等 AI 配套资源。
 
 ### 巡检机制
 

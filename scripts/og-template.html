@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1200px;height:630px;overflow:hidden}
+  body{
+    background:linear-gradient(135deg,#fcfcfd 0%,#f6f7f9 55%,#f2f4f8 100%);
+    font-family:"PingFang SC","Hiragino Sans GB",-apple-system,"Helvetica Neue",sans-serif;
+    color:#16181d; padding:58px 68px; position:relative;
+    display:flex; flex-direction:column;
+  }
+  /* 右上角柔光，避免大片死白 */
+  body::before{
+    content:""; position:absolute; right:-120px; top:-160px; width:520px; height:520px;
+    background:radial-gradient(circle,rgba(37,99,235,.07),transparent 68%); border-radius:50%;
+  }
+  .brand{display:flex; align-items:center; gap:16px; position:relative}
+  .mark{
+    width:60px; height:60px; border-radius:16px; background:#1f2328;
+    display:flex; align-items:center; justify-content:center;
+    font-size:34px; font-weight:700; color:#fff; line-height:1; padding-bottom:2px;
+  }
+  .brand-text{display:flex; flex-direction:column; gap:5px}
+  .brand-cn{font-size:31px; font-weight:700; letter-spacing:.02em; line-height:1}
+  .brand-en{font-size:13px; font-weight:500; letter-spacing:.2em; color:#8a919e; line-height:1}
+  h1{
+    margin-top:52px; font-size:53px; line-height:1.24; font-weight:800;
+    letter-spacing:-.01em; position:relative;
+  }
+  h1 .hl{color:#2563eb}
+  .sub{margin-top:22px; font-size:22px; color:#5b6472; letter-spacing:.01em; position:relative}
+  .stats{margin-top:34px; display:flex; gap:16px; position:relative}
+  .stat{
+    background:#fff; border:1px solid #e6e9ee; border-radius:13px;
+    padding:13px 26px 11px; text-align:center; min-width:118px;
+  }
+  .stat b{display:block; font-size:31px; font-weight:800; line-height:1.1; letter-spacing:-.01em}
+  .stat span{display:block; font-size:12.5px; color:#6b7280; margin-top:3px; letter-spacing:.02em}
+  .foot{
+    position:absolute; left:68px; bottom:34px;
+    font-size:15px; color:#8a919e; letter-spacing:.04em;
+  }
+  .bar{position:absolute; left:0; right:0; bottom:0; height:6px;
+    background:linear-gradient(90deg,#7c5cff 0%,#e75480 45%,#ff8a3d 78%,#ffb03a 100%);}
+</style>
+</head>
+<body>
+  <div class="brand">
+    <div class="mark">拾</div>
+    <div class="brand-text">
+      <div class="brand-cn">拾零集</div>
+      <div class="brand-en">LIMZERO FREE HUB</div>
+    </div>
+  </div>
+
+  <h1>官方<span class="hl">免费</span>的 AI 开发资源<br>逐条核过，标注门槛</h1>
+  <p class="sub">免费大模型 API · Token 额度 · 云服务器 · 静态托管 · 向量数据库</p>
+
+  <div class="stats">
+    <div class="stat"><b>{{TOTAL}}</b><span>有效资源</span></div>
+    <div class="stat"><b>{{TYPES}}</b><span>覆盖分类</span></div>
+    <div class="stat"><b>{{DIRECT}}</b><span>国内可直连</span></div>
+  </div>
+
+  <div class="foot">ai.limzero.com/free</div>
+  <div class="bar"></div>
+</body>
+</html>
