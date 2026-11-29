@@ -17,6 +17,11 @@
 #   注意子目录名是 index（1Panel 静态站点默认约定），不是默认的 html。
 #   OpenResty 容器把宿主机 .../www 挂载为容器内 /www。
 #
+#   2026-11-29 起站点拆成三层：
+#     index/index.html   ← 门户页（portal/index.html，手写）
+#     index/free/        ← 免费资源导航（本脚本的 DEPLOY_DIR）
+#     index/dsh/         ← DSH 插件图谱（dsh-plugin-hub 仓库单独部署）
+#
 # 【前提】
 #   1. ECS 上已通过 1Panel 创建「静态网站」：主域名 + 代号均为 ai.limzero.com
 #   2. DNS 已解析：ai.limzero.com A → 服务器公网 IP（阿里云万网 DNS）
@@ -31,7 +36,9 @@ SSH_KEY="${SSH_KEY:-$HOME/.ssh/id_aliyun}"
 REMOTE_HOST="${REMOTE_HOST:-root@121.40.250.144}"
 
 # 宿主机路径：OpenResty 容器 .../www ↔ 宿主机 .../www
-DEPLOY_DIR="/opt/1panel/apps/openresty/openresty/www/sites/${DOMAIN}/index"
+# 2026-11-29 起站点拆成三层：根目录是门户页，免费资源在 /free/，DSH 图谱在 /dsh/。
+SITE_ROOT="/opt/1panel/apps/openresty/openresty/www/sites/${DOMAIN}/index"
+DEPLOY_DIR="${SITE_ROOT}/free"
 # 仓库在 ECS 上的缓存目录（内容源，不对外提供）
 REPO_TMP="/root/.ai-hub-repo-cache"
 
@@ -61,7 +68,7 @@ if [ "${1:-}" != "--sync-only" ]; then
   python3 "${REPO_ROOT}/scripts/gen_resources.py"
 
   log "Hugo 构建（--cleanDestinationDir 清空目标目录，避免旧指纹产物累积）..."
-  (cd "${REPO_ROOT}" && hugo --minify --cleanDestinationDir --baseURL "https://${DOMAIN}/")
+  (cd "${REPO_ROOT}" && hugo --minify --cleanDestinationDir --baseURL "https://${DOMAIN}/free/")
 
   [ -f "${PUBLIC_DIR}/index.html" ] || die "构建产物缺失：${PUBLIC_DIR}/index.html"
   log "构建完成：$(find "${PUBLIC_DIR}" -name '*.html' | wc -l | tr -d ' ') 个 HTML"
@@ -74,16 +81,15 @@ log "同步到 ${REMOTE_HOST}:${DEPLOY_DIR}"
 
 # --delete-excluded 必须加：否则被 --exclude 排除的旧文件不会被删除，
 # 开发文件/过期产物会残留在站点目录里。
-# 🔴 --filter='P dsh/' 必须放在所有 --exclude 之前：dsh-plugin-hub 部署在
-#    index/dsh/ 子目录，主站再部署时不能让 --delete 把整个子站清空。
-#    这条规则只在 GNU rsync 下生效，脚本开头有版本自检。
+# 2026-11-29 起同步目标收窄到 index/free/，dsh 子站（index/dsh/）已不在同步范围内，
+# 原先的 --filter='P dsh/' 保护规则随之取消；反过来，这里也绝不能用 index/ 作目标，
+# 否则 --delete 会连 dsh 一起清掉。
 ssh -i "${SSH_KEY}" -o StrictHostKeyChecking=no "${REMOTE_HOST}" \
   "mkdir -p '${DEPLOY_DIR}'"
 
 "${RSYNC_BIN}" -az --delete \
   --delete-excluded \
   -e "ssh -i ${SSH_KEY} -o StrictHostKeyChecking=no" \
-  --filter='P dsh/' \
   --exclude '.git/' \
   --exclude '.github/' \
   --exclude '.workbuddy/' \
@@ -104,18 +110,51 @@ ssh -i "${SSH_KEY}" -o StrictHostKeyChecking=no "${REMOTE_HOST}" \
   "${PUBLIC_DIR}/" \
   "${REMOTE_HOST}:${DEPLOY_DIR}/"
 
+# ---------- 2.5 门户页 ----------
+# portal/index.html 是手写的站点根首页（免费资源 / DSH 两个入口卡片）。
+# 🔴 这里绝不能加 --delete：站点根同时挂着 free/ 与 dsh/ 两个子站，
+#    一旦 --delete 会把它们整体删掉。只覆盖单个文件。
+if [ -f "${REPO_ROOT}/portal/index.html" ]; then
+  log "同步门户页 → ${SITE_ROOT}/index.html"
+  ssh -i "${SSH_KEY}" -o StrictHostKeyChecking=no "${REMOTE_HOST}" \
+    "mkdir -p '${SITE_ROOT}'"
+  "${RSYNC_BIN}" -az \
+    -e "ssh -i ${SSH_KEY} -o StrictHostKeyChecking=no" \
+    "${REPO_ROOT}/portal/index.html" \
+    "${REMOTE_HOST}:${SITE_ROOT}/index.html"
+else
+  log "⚠️  portal/index.html 不存在，跳过门户页同步"
+fi
+
 # ---------- 3. 校验线上 ----------
-log "校验线上首页..."
-CODE=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 \
-  --resolve "${DOMAIN}:443:$(ssh -i "${SSH_KEY}" -o StrictHostKeyChecking=no "${REMOTE_HOST}" \
-  'curl -sS --max-time 5 ifconfig.me' 2>/dev/null | tr -d '[:space:]')" \
-  "https://${DOMAIN}/" 2>/dev/null || echo "000")
+# 本机 curl 走系统代理偶发 TLS 握手失败，校验前先摘掉代理变量。
+unset HTTP_PROXY HTTPS_PROXY http_proxy https_proxy ALL_PROXY all_proxy
+
+REMOTE_IP=$(ssh -i "${SSH_KEY}" -o StrictHostKeyChecking=no "${REMOTE_HOST}" \
+  'curl -sS --max-time 5 ifconfig.me' 2>/dev/null | tr -d '[:space:]' || true)
+
+check() {
+  local path="$1" want="${2:-200}" code
+  if [ -n "${REMOTE_IP}" ]; then
+    code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 \
+      --resolve "${DOMAIN}:443:${REMOTE_IP}" "https://${DOMAIN}${path}" 2>/dev/null || echo "000")
+  else
+    code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 \
+      "https://${DOMAIN}${path}" 2>/dev/null || echo "000")
+  fi
+  if [ "${code}" = "${want}" ]; then
+    log "✅ ${path} → ${code}"
+  else
+    log "⚠️  ${path} → ${code}（期望 ${want}；nginx 未改或证书未配时会如此）"
+  fi
+}
 
 log "资源页数量（线上）：$(ssh -i "${SSH_KEY}" -o StrictHostKeyChecking=no "${REMOTE_HOST}" \
   "ls -1 '${DEPLOY_DIR}/resources' 2>/dev/null | wc -l | tr -d ' '")"
 
-if [ "${CODE}" = "200" ]; then
-  log "✅ https://${DOMAIN}/ 返回 200"
-else
-  log "⚠️  https://${DOMAIN}/ 返回 ${CODE}（DNS 未生效或证书未配置时会如此）"
-fi
+check "/"            200
+check "/free/"       200
+check "/dsh/"        200
+check "/robots.txt"  200
+check "/ads.txt"     200
+check "/resources/"  301

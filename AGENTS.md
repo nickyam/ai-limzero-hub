@@ -2,6 +2,26 @@
 
 AI 资源导航站 ai.limzero.com，Hugo 静态站。给 AI 协作者（和隔一段时间回来的自己）的执行说明。
 
+## 站点结构（2026-11-29 起）
+
+ai.limzero.com 不再是单站，根目录只放一张门户页：
+
+| 路径 | 内容 | 归属 |
+| --- | --- | --- |
+| `/` | 门户页（免费资源 / DSH 两个入口卡片） | `portal/index.html`，手写单文件，不归 Hugo 管 |
+| `/free/` | 免费资源导航 | **本仓库**，Hugo 产物 |
+| `/dsh/` | DSH 插件图谱 | `dsh-plugin-hub` 仓库单独部署 |
+
+🔴 **路径铁律**
+
+- `baseURL` 必须带 `/free/` 尾巴（`config.toml`、`deploy.sh`、CI 三处都要一致）。
+- 模板里所有站内链接一律写成 `{{ "categories/" | relURL }}` —— **参数不能带前导斜杠**。
+  实测 Hugo 0.166：`{{ "/categories/" | relURL }}` 会**原样返回** `/categories/`，前缀直接丢失；
+  `{{ "" | relURL }}` 才是 `/free/`（想要首页就用它，别用 `"/"`）。
+- 唯一例外是 `/dsh/`：它挂在域名根下，必须写死绝对路径，不能吃 `/free/` 前缀。
+- 新增页面/组件后，用 `grep -rhoE '(href|src)=/[A-Za-z][^ >"]*' public/` 扫一遍，
+  结果里只允许出现 `/free/` 和 `/dsh/` 两种前缀。
+
 ## 环境
 - `hugo v0.166.0+extended`（与 CI `.github/workflows/build.yml` 锁同版，别升）
 - `python3` + `PyYAML`（`scripts/*.py` 依赖）

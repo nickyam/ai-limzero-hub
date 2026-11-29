@@ -28,7 +28,7 @@
 
 <div class="cat-grid">
   {{- range $groups }}
-  <a class="cat-card" href="/categories/{{ partial "cat-slug.html" .type }}/">
+  <a class="cat-card" href="{{ "categories/" | relURL }}{{ partial "cat-slug.html" .type }}/">
     <div class="cat-card-head">
       <h2>{{ .type }}</h2>
       <span class="cat-count">{{ .count }}</span>
@@ -40,5 +40,5 @@
   {{- end }}
 </div>
 
-<p class="cat-foot">找不到想要的？试试<a href="/">首页的筛选与搜索</a>，可按免费类型、是否需实名、是否需信用卡、国内能否直连组合过滤。</p>
+<p class="cat-foot">找不到想要的？试试<a href="{{ "" | relURL }}">首页的筛选与搜索</a>，可按免费类型、是否需实名、是否需信用卡、国内能否直连组合过滤。</p>
 {{ end }}

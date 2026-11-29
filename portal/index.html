@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>凌零集 · Limzero AI Hub</title>
+<meta name="description" content="凌零集 AI 资源导航：官方免费 AI 资源的收录与筛选，以及 DSH 插件图谱。">
+<link rel="canonical" href="https://ai.limzero.com/">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="/free/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/free/apple-touch-icon.png">
+<meta property="og:site_name" content="凌零集">
+<meta property="og:title" content="凌零集 · Limzero AI Hub">
+<meta property="og:description" content="官方免费 AI 资源导航 + DSH 插件图谱。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai.limzero.com/">
+<meta property="og:image" content="https://ai.limzero.com/free/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<style>
+:root{
+  --bg:#fafafa; --fg:#16181d; --muted:#6b7280; --card:#fff;
+  --border:#e6e8ec; --accent:#2563eb; --accent-soft:#eff4ff;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1115; --fg:#e8eaed; --muted:#9aa3af; --card:#171a20;
+    --border:#262b33; --accent:#60a5fa; --accent-soft:#16213a;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh; background:var(--bg); color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  padding:32px 20px;
+}
+.wrap{width:100%; max-width:720px; min-width:0}
+header{margin-bottom:28px}
+h1{
+  font-size:26px; line-height:1.25; margin:0 0 6px; letter-spacing:-.01em; font-weight:650;
+}
+h1 .en{
+  display:block; font-size:13px; font-weight:500; color:var(--muted);
+  letter-spacing:.08em; text-transform:uppercase; margin-top:8px;
+}
+.tagline{margin:14px 0 0; color:var(--muted); font-size:14.5px; line-height:1.65}
+.cards{display:grid; gap:14px; margin-top:26px}
+@media (min-width:620px){ .cards{grid-template-columns:1fr 1fr} }
+a.card{
+  display:block; text-decoration:none; color:inherit;
+  background:var(--card); border:1px solid var(--border); border-radius:14px;
+  padding:20px 20px 18px; box-shadow:var(--shadow);
+  transition:transform .16s ease, border-color .16s ease;
+}
+a.card:hover,a.card:focus-visible{
+  transform:translateY(-2px); border-color:var(--accent); outline:none;
+}
+.card-top{display:flex; align-items:center; gap:9px; margin-bottom:9px}
+.dot{width:7px; height:7px; border-radius:50%; background:var(--accent); flex:0 0 auto}
+.card h2{font-size:16.5px; margin:0; font-weight:600; letter-spacing:-.005em}
+.card p{margin:0; font-size:13.5px; line-height:1.6; color:var(--muted)}
+.card .go{
+  display:inline-flex; align-items:center; gap:5px; margin-top:14px;
+  font-size:13px; font-weight:550; color:var(--accent);
+}
+.card .go svg{transition:transform .16s ease}
+a.card:hover .go svg{transform:translateX(3px)}
+footer{margin-top:30px; font-size:12.5px; color:var(--muted); line-height:1.7}
+footer a{color:inherit}
+@media (prefers-reduced-motion:reduce){
+  a.card{transition:none} .card .go svg{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>凌零集<span class="en">Limzero AI Hub</span></h1>
+    <p class="tagline">只收官方原生免费资源的 AI 导航，外加一张 DSH 插件的关系图谱。</p>
+  </header>
+
+  <div class="cards">
+    <a class="card" href="/free/">
+      <div class="card-top"><span class="dot"></span><h2>免费 AI 资源</h2></div>
+      <p>大模型 API、Token 额度、云服务器与托管。逐条标注额度、有效期、是否需实名或信用卡、国内能否直连。</p>
+      <span class="go">进入导航
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+
+    <a class="card" href="/dsh/">
+      <div class="card-top"><span class="dot"></span><h2>DSH 插件图谱</h2></div>
+      <p>把插件之间的依赖、替代与组合关系画成一张可交互的图，按用途和链路检索。</p>
+      <span class="go">查看图谱
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+  </div>
+
+  <footer>
+    内容以厂商官网实时规则为准。收录与纠错请到 <a href="/free/submit/">提交页</a>。
+  </footer>
+</div>
+</body>
+</html>

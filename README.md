@@ -13,6 +13,14 @@
 
 ## 架构与发布链路
 
+2026-11-29 起 ai.limzero.com 根目录改成门户页，本站整体挂在 `/free/` 下：
+
+| 站点路径 | 内容 | 由谁维护 |
+| --- | --- | --- |
+| `/` | 门户页 | `portal/index.html`（手写单文件） |
+| `/free/` | 免费资源导航 | **本仓库** |
+| `/dsh/` | DSH 插件图谱 | `dsh-plugin-hub` 仓库 |
+
 ```
 data/resources.yaml                   ← 唯一数据源（手工/流水线维护）
         ↓  scripts/gen_resources.py
@@ -20,10 +28,12 @@ content/resources/ + content/categories/   （构建期生成，不入库）
         ↓  hugo --minify
 public/                               ← 构建产物（不入库）
         ↓  rsync -e "ssh -i ~/.ssh/id_aliyun"
-阿里云 ECS  /opt/1panel/apps/openresty/openresty/www/sites/ai.limzero.com/index/
+阿里云 ECS  .../sites/ai.limzero.com/index/free/
         ↓  OpenResty 容器
-https://ai.limzero.com
+https://ai.limzero.com/free/
 ```
+
+门户页由 `portal/index.html` 单独 rsync 到 `.../index/index.html`，走 `deploy.sh` 最后一步。
 
 **发布 = 一条命令**（在本地跑，3 秒）：
 
@@ -105,7 +115,7 @@ python3 scripts/dev.py --no-open       # 不自动开浏览器
 
 ```bash
 python3 scripts/gen_resources.py
-hugo --minify --baseURL https://ai.limzero.com/
+hugo --minify --baseURL https://ai.limzero.com/free/
 python3 scripts/check_urls.py
 ```
 
@@ -254,7 +264,7 @@ python3 scripts/validate.py --strict     # WARN 也算失败
 ```bash
 python3 scripts/ingest.py --dry-run      # 先看会追加什么
 python3 scripts/ingest.py                # 追加进 data/resources.yaml
-python3 scripts/validate.py && hugo --minify --baseURL https://ai.limzero.com/
+python3 scripts/validate.py && hugo --minify --baseURL https://ai.limzero.com/free/
 python3 scripts/check_urls.py            # 新链接有效性
 ```
 

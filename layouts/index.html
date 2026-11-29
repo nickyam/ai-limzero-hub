@@ -25,7 +25,7 @@
   {{ range hugo.Data.resources }}
     {{ if not (in $seen .type) }}
       {{ $seen = $seen | append .type }}
-      <a class="cat-chip" href="/categories/{{ partial "cat-slug.html" .type }}/">{{ .type }}</a>
+      <a class="cat-chip" href="{{ "categories/" | relURL }}{{ partial "cat-slug.html" .type }}/">{{ .type }}</a>
     {{ end }}
   {{ end }}
 </nav>

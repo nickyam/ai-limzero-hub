@@ -1,5 +1,5 @@
 {{ $direct := in .access_note "国内可直连" }}
-{{ $href := printf "/resources/%s/" .slug }}
+{{ $href := printf "resources/%s/" .slug | relURL }}
 {{ $name := .name | default "" }}
 {{ $model := .model_name | default "" }}
 {{ $type := .type | default "" }}
@@ -25,7 +25,7 @@
   <div class="card-head">
     <h3 class="card-title">
       {{ if fileExists $icon -}}
-        <img class="card-logo" src="/icons/{{ .slug }}.png" alt="" width="20" height="20" loading="lazy" decoding="async">
+        <img class="card-logo" src="{{ "icons/" | relURL }}{{ .slug }}.png" alt="" width="20" height="20" loading="lazy" decoding="async">
       {{- else -}}
         <span class="card-logo-letter" aria-hidden="true">{{ $letter }}</span>
       {{- end }}
@@ -34,7 +34,7 @@
     {{ if $isNew }}<span class="tag new" title="{{ $added }} 收录">NEW</span>{{ end }}
   </div>
   <div class="card-meta">
-    <span class="tag type"><a href="/categories/{{ partial "cat-slug.html" .type }}/">{{ .type }}</a></span>
+    <span class="tag type"><a href="{{ "categories/" | relURL }}{{ partial "cat-slug.html" .type }}/">{{ .type }}</a></span>
     <span class="tag free">{{ .free_type }}</span>
   </div>
   <div class="card-quota-row">

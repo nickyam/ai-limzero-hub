@@ -1,4 +1,4 @@
-baseURL = "https://ai.limzero.com/"
+baseURL = "https://ai.limzero.com/free/"
 locale = "zh-CN"
 title = "凌零集 | Limzero AI Hub"
 # 不用 enableGitInfo：content/resources/ 与 content/categories/ 是脚本产物、
