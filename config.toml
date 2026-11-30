@@ -5,6 +5,8 @@ title = "拾零集 | Limzero Free Hub"
 # 已被 .gitignore 忽略，Hugo 取不到 git 时间会把 date 清零（实测 0001-01-01）。
 # sitemap 的 <lastmod> 改由 scripts/gen_resources.py 写进 front matter，见该脚本。
 enableGitInfo = false
+# 不在页面里输出 <meta name=generator content="Hugo ...">，避免暴露站点技术栈。
+disableHugoGeneratorInject = true
 
 # 只保留 categories 一个 taxonomy；tags 不作分类法处理（数据里用的是 resource_tags 字段）。
 # 保留 categories 是为了让 /categories/ 总览页能生成（原先被 disableKinds 关掉，

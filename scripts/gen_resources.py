@@ -94,7 +94,8 @@ def build_front_matter(item: dict, lastmod: str | None = None) -> str:
         lines.append(f"{dst}: {val}")
     lines.append("---")
     lines.append("")
-    lines.append("> 本页由构建脚本自动生成，请勿直接编辑；数据维护见 data/resources.yaml。")
+    # 读者视角：不在页面正文里写「自动生成 / 数据维护见 yaml」这类维护提示。
+    # 页面是给读者看的，维护说明只留在脚本注释与 AGENTS.md 里。
     return "\n".join(lines)
 
 
