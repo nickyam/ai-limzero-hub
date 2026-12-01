@@ -10,9 +10,17 @@ ai.limzero.com 不再是单站，根目录只放一张门户页：
 
 | 路径 | 内容 | 归属 |
 | --- | --- | --- |
-| `/` | 门户页（拾零集 / DSH 两个入口卡片） | `portal/index.html`，手写单文件，不归 Hugo 管 |
+| `/` | 首页：两个子站的分类构成 + 精选条目 | `portal/index.html`，**由 `scripts/gen_portal.py` 生成** |
+| `/blog/` | 笔记落地页（暂无文章） | `portal/blog/index.html`，手写 |
 | `/free/` | 拾零集（免费资源导航） | **本仓库**，Hugo 产物 |
 | `/dsh/` | DSH 插件图谱 | `dsh-plugin-hub` 仓库单独部署 |
+
+🔴 **首页是产物，不要手改**：改文案/样式去 `scripts/portal-template.html`，改选哪几条去
+`portal/featured.yaml`（只存 slug / id，标题简介额度全部从数据源现取），然后跑
+`python3 scripts/gen_portal.py`。直接改 `portal/index.html` 会在下次生成时被覆盖。
+
+- 首页要取材于 `../dsh-plugin-hub`（插件库），`deploy.sh` 里 `DSH_DIR` 默认指向同级目录，可用环境变量覆盖。
+- 生成失败不会中断部署，会沿用仓库里现有的 `portal/index.html`；所以改完模板务必**看一眼构建日志里的那行 ✅**。
 
 🔴 **路径铁律**
 

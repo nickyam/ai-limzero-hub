@@ -17,7 +17,8 @@
 
 | 站点路径 | 内容 | 由谁维护 |
 | --- | --- | --- |
-| `/` | 门户页 | `portal/index.html`（手写单文件） |
+| `/` | 首页（分类构成 + 精选条目） | `portal/index.html`，由 `scripts/gen_portal.py` 生成 |
+| `/blog/` | 笔记落地页 | `portal/blog/index.html`，手写 |
 | `/free/` | 免费资源导航 | **本仓库** |
 | `/dsh/` | DSH 插件图谱 | `dsh-plugin-hub` 仓库 |
 
@@ -33,7 +34,9 @@ public/                               ← 构建产物（不入库）
 https://ai.limzero.com/free/
 ```
 
-门户页由 `portal/index.html` 单独 rsync 到 `.../index/index.html`，走 `deploy.sh` 最后一步。
+首页由 `scripts/gen_portal.py` 生成到 `portal/index.html`，再随 `portal/` 整个目录 rsync 到
+`.../index/`。生成器的数据来源是 `data/resources.yaml`、`../dsh-plugin-hub/content/plugins/`，
+选哪几条由 `portal/featured.yaml` 指定——所以首页上的数字和条目文案不会与子站脱节。
 
 **发布 = 一条命令**（在本地跑，3 秒）：
 

@@ -1,0 +1,21 @@
+# 首页精选条目：只存 slug / id，标题、简介、额度、分类全部由脚本从数据源现取。
+#
+# 为什么这样存：首页要展示的真实文案必须和数据源一致。手抄一份文案进首页，
+# 资源一改额度、插件一改简介，首页就悄悄过期了。这里只声明"选哪几条"，
+# 文案在生成时现取，永不过期。
+#
+# 条目失效（改名 / 下架 / slug 变动）时脚本会报警并跳过，不会让首页空掉。
+
+# 免费资源（对应 data/resources.yaml 的 slug）
+resources:
+  - siliconflow      # 大模型API
+  - cline            # AI编程助手
+  - github-pages     # 静态托管
+  - pexels-api       # 免费API
+
+# DSH 插件（对应 dsh-plugin-hub/content/plugins/<id>.md 的 id）
+plugins:
+  - dsh-synapse        # 界面与体验：可视化对话工作台
+  - dsh-our-free-model # 模型与计费：免 API Key 的免费模型
+  - dsh-memory-evolve  # 记忆与知识：跨会话长期记忆
+  - dsh-pocket         # 移动端与远程：手机同屏

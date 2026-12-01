@@ -18,7 +18,8 @@
 #   OpenResty 容器把宿主机 .../www 挂载为容器内 /www。
 #
 #   2026-11-29 起站点拆成三层：
-#     index/index.html   ← 门户页（portal/index.html，手写）
+#     index/index.html   ← 首页（由 scripts/gen_portal.py 生成，源在 portal-template.html）
+#     index/blog/        ← 笔记落地页（portal/blog/，手写）
 #     index/free/        ← 免费资源导航（本脚本的 DEPLOY_DIR）
 #     index/dsh/         ← DSH 插件图谱（dsh-plugin-hub 仓库单独部署）
 #
@@ -46,6 +47,10 @@ REPO_TMP="/root/.ai-hub-repo-cache"
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PUBLIC_DIR="${REPO_ROOT}/public"
 
+# DSH 插件库（同级仓库）。首页的插件板块与分类构成从这里现取，
+# 改了插件库不必回头手抄到首页上。
+DSH_DIR="${DSH_DIR:-${REPO_ROOT}/../dsh-plugin-hub}"
+
 # 🔴 必须用 GNU rsync 3.x：macOS 自带 openrsync（/usr/bin/rsync）会静默忽略
 #    --filter 的 protect 规则，导致 --delete-excluded 把子站 index/dsh/ 整个删掉
 #    （2026-11-09 实测：743 个文件会被删，规则形同虚设）。
@@ -72,6 +77,21 @@ if [ "${1:-}" != "--sync-only" ]; then
 
   [ -f "${PUBLIC_DIR}/index.html" ] || die "构建产物缺失：${PUBLIC_DIR}/index.html"
   log "构建完成：$(find "${PUBLIC_DIR}" -name '*.html' | wc -l | tr -d ' ') 个 HTML"
+fi
+
+# ---------- 1.5 生成首页 ----------
+# 首页要展示两个子站的真实内容（分类构成 + 精选条目），数字和文案都从数据源现取，
+# 所以 portal/index.html 是产物而非手写稿，源在 scripts/portal-template.html。
+# 生成失败不中断部署：仓库里存着上一次的产物，首页顶多是旧几条，不至于开天窗。
+if [ -f "${REPO_ROOT}/scripts/gen_portal.py" ]; then
+  log "生成首页（scripts/gen_portal.py）..."
+  if python3 "${REPO_ROOT}/scripts/gen_portal.py" --dsh-dir "${DSH_DIR}"; then
+    :
+  else
+    log "⚠️  首页生成失败，沿用仓库里现有的 portal/index.html"
+  fi
+else
+  log "⚠️  未找到 scripts/gen_portal.py，沿用现有 portal/index.html"
 fi
 
 [ -f "${PUBLIC_DIR}/index.html" ] || die "未找到构建产物 ${PUBLIC_DIR}/index.html，请先构建（或去掉 --sync-only）"
@@ -110,18 +130,22 @@ ssh -i "${SSH_KEY}" -o StrictHostKeyChecking=no "${REMOTE_HOST}" \
   "${PUBLIC_DIR}/" \
   "${REMOTE_HOST}:${DEPLOY_DIR}/"
 
-# ---------- 2.5 门户页 ----------
-# portal/index.html 是手写的站点根首页（免费资源 / DSH 两个入口卡片）。
-# 🔴 这里绝不能加 --delete：站点根同时挂着 free/ 与 dsh/ 两个子站，
-#    一旦 --delete 会把它们整体删掉。只覆盖单个文件。
+# ---------- 2.5 门户页与手写页面 ----------
+# portal/ 承载站点根的页面：index.html（首页，由 scripts/gen_portal.py 生成）
+# 与 blog/（笔记落地页，手写）。同步整个目录，新增页面放进去即可。
+# 🔴 绝不能加 --delete：站点根同时挂着 free/ 与 dsh/ 两个子站，
+#    一旦 --delete 会把它们整体删掉。只做增量覆盖。
+# featured.yaml 是精选清单（内部维护用），不对外提供。
 if [ -f "${REPO_ROOT}/portal/index.html" ]; then
-  log "同步门户页 → ${SITE_ROOT}/index.html"
+  log "同步门户页与手写页面 → ${SITE_ROOT}/"
   ssh -i "${SSH_KEY}" -o StrictHostKeyChecking=no "${REMOTE_HOST}" \
     "mkdir -p '${SITE_ROOT}'"
   "${RSYNC_BIN}" -az \
+    --exclude '.DS_Store' \
+    --exclude '*.yaml' \
     -e "ssh -i ${SSH_KEY} -o StrictHostKeyChecking=no" \
-    "${REPO_ROOT}/portal/index.html" \
-    "${REMOTE_HOST}:${SITE_ROOT}/index.html"
+    "${REPO_ROOT}/portal/" \
+    "${REMOTE_HOST}:${SITE_ROOT}/"
 else
   log "⚠️  portal/index.html 不存在，跳过门户页同步"
 fi
