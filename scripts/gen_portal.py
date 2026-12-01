@@ -194,8 +194,8 @@ def main():
         and "国内可直连" in (x.get("access_note") or "")
         for x in picked
     )
-    hint = ("下面几条都无需实名、无需信用卡，国内可直连。"
-            if zero_gate else "全部为厂商官方开放的免费额度，规则以官网为准。")
+    hint = ("以下条目均无需实名认证、无需绑定信用卡，中国大陆可直接访问。"
+            if zero_gate else "均为厂商官方开放的免费额度，额度与有效期以官网当前规则为准。")
 
     tpl = (REPO / "scripts" / "portal-template.html").read_text(encoding="utf-8")
     html = (tpl
