@@ -16,6 +16,10 @@
 __pycache__/
 *.pyc
 
+# macOS Finder 元数据（在每个被浏览过的目录里自动生成，无版本意义）
+.DS_Store
+._*
+
 # 本地 Pagefind 二进制（scripts/dev.py 自动安装）
 node_modules/
 package-lock.json
