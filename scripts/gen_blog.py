@@ -36,6 +36,7 @@ import re
 import sys
 from datetime import date
 from pathlib import Path
+from urllib.parse import quote
 
 import yaml
 
@@ -46,6 +47,7 @@ META = BLOG / "posts.yaml"
 CSS = REPO / "scripts" / "blog.css"
 TPL_POST = REPO / "scripts" / "blog-post-template.html"
 TPL_INDEX = REPO / "scripts" / "blog-index-template.html"
+TPL_TAG = REPO / "scripts" / "blog-tag-template.html"
 SITE = "https://ai.limzero.com"
 
 
@@ -176,6 +178,20 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
+def tag_slug(t):
+    """标签 → 目录名。与 scripts/gen_portal.py 的 slugify 保持同一套规则，
+    这样 /free/categories/大模型api/ 和 /blog/tags/大模型/ 的写法才一致。"""
+    s = (t or "").strip().lower()
+    s = re.sub(r"\s+", "-", s)
+    s = re.sub(r"[^a-z0-9一-鿿\-]", "", s)
+    return s.strip("-") or "tag"
+
+
+def tag_href(slug):
+    """站内链接用百分号编码（小写），与 Hugo 产物里的中文分类链接一致。"""
+    return "/blog/tags/" + quote(slug, safe="").lower() + "/"
+
+
 # ---------- 主流程 ----------
 
 def main():
@@ -204,7 +220,7 @@ def main():
         meta_bits = [f'<span>{fmt_date(d)}</span>',
                      f'<span class="dot">·</span><span>约 {reading_minutes(md)} 分钟</span>']
         for t in p.get("tags") or []:
-            meta_bits.append(f'<span class="tag">{esc(t)}</span>')
+            meta_bits.append(f'<a class="tag" href="{tag_href(tag_slug(t))}">{esc(t)}</a>')
 
         jsonld = (
             '<script type="application/ld+json">'
@@ -235,21 +251,25 @@ def main():
 
     built.sort(key=lambda x: (str(x.get("date")), x["slug"]), reverse=True)
 
+    # ---- 列表项：标题是唯一的整行链接（h2 a 用 ::after 铺满整行），
+    # 标签另给链接，所以不能把整个条目包成 <a>，否则就是嵌套 a，HTML 不合法。
+    def post_item(p):
+        tags = "".join(
+            f'<a href="{tag_href(tag_slug(t))}">{esc(t)}</a>' for t in (p.get("tags") or [])
+        )
+        return (
+            f'      <div class="post">\n'
+            f'        <div class="post-top">\n'
+            f'          <h2><a href="/blog/{esc(p["slug"])}/">{esc(p["title"])}</a></h2>\n'
+            f'          <time datetime="{iso(p.get("date"))}">{iso(p.get("date"))}</time>\n'
+            f'        </div>\n'
+            f'        <p>{esc(p.get("summary", ""))}</p>\n'
+            + (f'        <div class="post-tags">{tags}</div>\n' if tags else "")
+            + "      </div>"
+        )
+
     if built:
-        items = []
-        for p in built:
-            tags = "".join(f"<span>{esc(t)}</span>" for t in (p.get("tags") or []))
-            items.append(
-                f'      <a class="post" href="/blog/{esc(p["slug"])}/">\n'
-                f'        <div class="post-top">\n'
-                f'          <h2>{esc(p["title"])}</h2>\n'
-                f'          <time datetime="{iso(p.get("date"))}">{iso(p.get("date"))}</time>\n'
-                f'        </div>\n'
-                f'        <p>{esc(p.get("summary", ""))}</p>\n'
-                + (f'        <div class="post-tags">{tags}</div>\n' if tags else "")
-                + "      </a>"
-            )
-        posts_html = '    <div class="posts">\n' + "\n".join(items) + "\n    </div>\n"
+        posts_html = '    <div class="posts">\n' + "\n".join(post_item(p) for p in built) + "\n    </div>\n"
     else:
         posts_html = '    <div class="posts"><p class="empty">还没有文章。</p></div>\n'
 
@@ -257,26 +277,88 @@ def main():
         tpl_index.replace("<!--@CSS@-->", css).replace("<!--@POSTS@-->", posts_html),
         encoding="utf-8")
 
-    # sitemap：只放文章与列表页，/blog/ 下不放别的可索引内容
+    # ---- 标签页 ----
+    # 每个标签一页，列出该标签下的全部文章。文章数不到 3 的标签页设 noindex：
+    # 只有一两篇的列表页对搜索引擎没有价值，留着是薄内容。
+    tpl_tag = TPL_TAG.read_text(encoding="utf-8")
+    tag_map = {}
+    for p in built:
+        for t in p.get("tags") or []:
+            s = tag_slug(t)
+            tag_map.setdefault(s, {"label": t, "posts": []})["posts"].append(p)
+
+    for s, info in tag_map.items():
+        n = len(info["posts"])
+        desc = f"「{info['label']}」标签下的 {n} 篇笔记。" 
+        page = (tpl_tag
+                .replace("<!--@CSS@-->", css)
+                .replace("<!--@TITLE@-->", esc(f'{info["label"]} · 笔记 · 凌零集'))
+                .replace("<!--@H1@-->", esc(info["label"]))
+                .replace("<!--@DESC@-->", esc(desc))
+                .replace("<!--@CANONICAL@-->", f"{SITE}{tag_href(s)}")
+                .replace("<!--@ROBOTS@-->", "index,follow" if n >= 3 else "noindex,follow")
+                .replace("<!--@POSTS@-->",
+                         '    <div class="posts">\n'
+                         + "\n".join(post_item(p) for p in info["posts"])
+                         + "\n    </div>\n"))
+        d = BLOG / "tags" / s
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(page, encoding="utf-8")
+
+    # 标签总览
+    if tag_map:
+        chips = "\n".join(
+            f'      <a href="{tag_href(s)}">{esc(i["label"])}<span>{len(i["posts"])}</span></a>'
+            for s, i in sorted(tag_map.items(), key=lambda kv: (-len(kv[1]["posts"]), kv[0]))
+        )
+        tags_html = f'    <div class="taglist">\n{chips}\n    </div>\n'
+        tags_total = len(tag_map)
+    else:
+        tags_html = '    <div class="posts"><p class="empty">还没有标签。</p></div>\n'
+        tags_total = 0
+
+    (BLOG / "tags").mkdir(parents=True, exist_ok=True)
+    (BLOG / "tags" / "index.html").write_text(
+        tpl_tag
+        .replace("<!--@CSS@-->", css)
+        .replace("<!--@TITLE@-->", "全部标签 · 笔记 · 凌零集")
+        .replace("<!--@H1@-->", "全部标签")
+        .replace("<!--@DESC@-->", esc(f"笔记里的 {tags_total} 个标签，点开看该标签下的全部文章。"))
+        .replace("<!--@CANONICAL@-->", f"{SITE}/blog/tags/")
+        .replace("<!--@ROBOTS@-->", "index,follow")
+        .replace("<!--@POSTS@-->", tags_html),
+        encoding="utf-8")
+
+    # ---- sitemap ----
     urls = [f'  <url><loc>{SITE}/blog/</loc><lastmod>{iso(built[0]["date"]) if built else ""}</lastmod></url>']
     for p in built:
         urls.append(f'  <url><loc>{p["url"]}</loc><lastmod>{iso(p.get("checked") or p.get("date"))}</lastmod></url>')
+    if tag_map:
+        urls.append(f'  <url><loc>{SITE}/blog/tags/</loc></url>')
+        for s, info in tag_map.items():
+            if len(info["posts"]) >= 3:
+                urls.append(f'  <url><loc>{SITE}{tag_href(s)}</loc></url>')
     (BLOG / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "\n".join(urls) + "\n</urlset>\n", encoding="utf-8")
 
-    # 已删除文章留在本地的旧目录：产物由脚本生成，直接清掉，避免同步上古董页
-    keep = {p["slug"] for p in built}
-    stale = [d for d in BLOG.iterdir()
-             if d.is_dir() and d.name not in keep and d.name != "posts"]
-    for d in stale:
+    # ---- 清理已下线内容的旧目录（产物由脚本生成，清掉免得同步古董页）----
+    def purge(d, reason):
         for f in sorted(d.rglob("*"), reverse=True):
             f.unlink() if f.is_file() else f.rmdir()
         d.rmdir()
-        print(f"  🧹 清理已下线文章：{d.name}/")
+        print(f"  🧹 清理{reason}：{d.relative_to(BLOG)}/")
 
-    print(f"✅ /blog/：{len(built)} 篇文章" + (f"（{built[0]['slug']} 置顶）" if built else ""))
+    keep = {p["slug"] for p in built}
+    for d in [x for x in BLOG.iterdir()
+              if x.is_dir() and x.name not in keep and x.name not in {"posts", "tags"}]:
+        purge(d, "已下线文章")
+    for d in [x for x in (BLOG / "tags").iterdir() if x.is_dir() and x.name not in tag_map]:
+        purge(d, "已无用标签")
+
+    print(f"✅ /blog/：{len(built)} 篇文章、{len(tag_map)} 个标签" + (f"（{built[0]['slug']} 置顶）" if built else ""))
+
 
 
 if __name__ == "__main__":
