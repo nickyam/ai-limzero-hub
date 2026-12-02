@@ -10,7 +10,6 @@
 #   date         发布日，YYYY-MM-DD
 #   checked      核对官网条款的日期，会进 sitemap 的 lastmod
 #   tags         标签，纯展示，不做聚合
-#   source_*     转载/整理来源；是自己写的就整段删掉，页面不会出现出处框
 
 posts:
   - slug: workbuddy-three-settings
@@ -19,9 +18,6 @@ posts:
     date: 2026-12-02
     checked: 2026-12-02
     tags: ["WorkBuddy", "使用方法"]
-    source_name: "软件室"
-    source_url: "https://mp.weixin.qq.com/s/j6eaVS8m00RAphIuTiBY8Q"
-    source_date: "2026-12-02"
 
   - slug: maia-7-day-trial
     title: "Maia 的 7 天试用：能聊，但旗舰模型锁着"
@@ -29,9 +25,6 @@ posts:
     date: 2026-12-02
     checked: 2026-12-02
     tags: ["免费额度", "大模型"]
-    source_name: "Leonn的手账"
-    source_url: "https://mp.weixin.qq.com/s/CeE-KHchCx9ehjL3grSLZw"
-    source_date: "2026-12-02"
 
   - slug: hoody-free-cloud-computer
     title: "Hoody 免费云电脑：条款给的是上限，不是发放量"
@@ -39,6 +32,3 @@ posts:
     date: 2026-12-02
     checked: 2026-12-02
     tags: ["免费额度", "云主机"]
-    source_name: "Leonn的手账"
-    source_url: "https://mp.weixin.qq.com/s/cMXBq5AUVm74NCPN0TdiCg"
-    source_date: "2026-12-02"

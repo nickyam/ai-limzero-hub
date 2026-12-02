@@ -206,19 +206,6 @@ def main():
         for t in p.get("tags") or []:
             meta_bits.append(f'<span class="tag">{esc(t)}</span>')
 
-        source = ""
-        if p.get("source_name") or p.get("source_url"):
-            bits = []
-            if p.get("source_name"):
-                bits.append(f'原文来自公众号「<b>{esc(p["source_name"])}</b>」'
-                            + (f'（{esc(p["source_date"])}）' if p.get("source_date") else "")
-                            + "，本页按其记录重写整理")
-            if p.get("checked"):
-                bits.append(f'官网条款于 {esc(p["checked"])} 重新核对')
-            if p.get("source_url"):
-                bits.append(f'<a href="{esc(p["source_url"])}" rel="nofollow noopener" target="_blank">原文链接</a>')
-            source = ('    <div class="source">' + "；".join(bits) + "。文中额度与规则以厂商官网为准。</div>")
-
         jsonld = (
             '<script type="application/ld+json">'
             '{"@context":"https://schema.org","@type":"BlogPosting",'
@@ -239,7 +226,6 @@ def main():
                 .replace("<!--@DATE_ISO@-->", iso(d))
                 .replace("<!--@META@-->", "".join(meta_bits))
                 .replace("<!--@BODY@-->", body)
-                .replace("<!--@SOURCE@-->", source)
                 .replace("<!--@JSONLD@-->", jsonld))
 
         out = BLOG / slug / "index.html"
