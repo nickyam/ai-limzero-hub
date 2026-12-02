@@ -11,7 +11,7 @@ ai.limzero.com 不再是单站，根目录只放一张门户页：
 | 路径 | 内容 | 归属 |
 | --- | --- | --- |
 | `/` | 首页：两个子站的分类构成 + 精选条目 | `portal/index.html`，**由 `scripts/gen_portal.py` 生成** |
-| `/blog/` | 笔记落地页（暂无文章） | `portal/blog/index.html`，手写 |
+| `/blog/` | 笔记：文章列表 + 每篇一页 | `portal/blog/`，**由 `scripts/gen_blog.py` 生成** |
 | `/free/` | 拾零集（免费资源导航） | **本仓库**，Hugo 产物 |
 | `/dsh/` | DSH 插件图谱 | `dsh-plugin-hub` 仓库单独部署 |
 
@@ -21,6 +21,22 @@ ai.limzero.com 不再是单站，根目录只放一张门户页：
 
 - 首页要取材于 `../dsh-plugin-hub`（插件库），`deploy.sh` 里 `DSH_DIR` 默认指向同级目录，可用环境变量覆盖。
 - 生成失败不会中断部署，会沿用仓库里现有的 `portal/index.html`；所以改完模板务必**看一眼构建日志里的那行 ✅**。
+
+## 笔记（/blog/）
+
+发一篇文章只要三步，页面结构、SEO 标签、sitemap 都由生成器负责：
+
+1. 正文写到 `portal/blog/posts/<slug>.md`，`<slug>` 就是 URL 段（`/blog/<slug>/`，定下别再改）。
+2. 在 `portal/blog/posts.yaml` 里加一条元数据（title / summary / date / tags / source_*）。
+3. 跑 `python3 scripts/gen_blog.py`，产出 `portal/blog/<slug>/index.html`、列表页与 `sitemap.xml`。
+
+- Markdown 只支持一个小子集（`##`、`###`、`-`、`1.`、`>`、`|---|---|` 表格、`---`、`**粗体**`、`` `代码` ``、`[文字](链接)`），
+  正文里**不能写原始 HTML** —— 渲染器先转义再套格式。要加新语法先改 `gen_blog.py` 的渲染器，别在 md 里硬塞标签。
+- 段落**一行写完**，不要手动折行：渲染器把同段的多行拼成一句，中文折行会多出空格。
+- `source_*` 是转载出处，会渲染成文末的出处框；自己写的文章整段删掉即可，不会出现出处框。
+- 样式在 `scripts/blog.css`，构建时内联进页面（不额外发请求，也不会有缓存旧版的问题）。
+- 🔴 `blog/` 是唯一允许 `rsync --delete` 的目录（全是生成产物，删文章时线上才跟着消失）；
+  这条规则只能限定在 `blog/` 这一层，扩到站点根就会把 `free/` 和 `dsh/` 一起删掉。
 
 🔴 **路径铁律**
 

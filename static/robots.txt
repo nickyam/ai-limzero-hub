@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://ai.limzero.com/free/sitemap.xml
 Sitemap: https://ai.limzero.com/dsh/sitemap.xml
+Sitemap: https://ai.limzero.com/blog/sitemap.xml

@@ -1,0 +1,44 @@
+# 笔记栏目的文章清单。
+#
+# 只放元数据，正文在 posts/<slug>.md。列表按 date 倒序，date 相同再看 slug。
+# draft: true 的条目不会生成页面，方便半成品先入库。
+#
+# 字段：
+#   slug         URL 段（/blog/<slug>/），定下来别改，改了外面链接就断
+#   title        标题（页面 h1 与浏览器标题都用它）
+#   summary      摘要，列表页与 meta description 共用；控制在 80 字内
+#   date         发布日，YYYY-MM-DD
+#   checked      核对官网条款的日期，会进 sitemap 的 lastmod
+#   tags         标签，纯展示，不做聚合
+#   source_*     转载/整理来源；是自己写的就整段删掉，页面不会出现出处框
+
+posts:
+  - slug: workbuddy-three-settings
+    title: "WorkBuddy 的三处设置：少反问、少跑偏、少烧积分"
+    summary: "同一个模型，配置不同效果差很多。自定义指令、记忆与进化、经济模式，三处都不难，难的是知道该往里写什么。"
+    date: 2026-12-02
+    checked: 2026-12-02
+    tags: ["WorkBuddy", "使用方法"]
+    source_name: "软件室"
+    source_url: "https://mp.weixin.qq.com/s/j6eaVS8m00RAphIuTiBY8Q"
+    source_date: "2026-12-02"
+
+  - slug: maia-7-day-trial
+    title: "Maia 的 7 天试用：能聊，但旗舰模型锁着"
+    summary: "不绑卡、注册当天就能发消息；22 个模型里 12 个标灰，第二天连灰掉的那个都点不动了。"
+    date: 2026-12-02
+    checked: 2026-12-02
+    tags: ["免费额度", "大模型"]
+    source_name: "Leonn的手账"
+    source_url: "https://mp.weixin.qq.com/s/CeE-KHchCx9ehjL3grSLZw"
+    source_date: "2026-12-02"
+
+  - slug: hoody-free-cloud-computer
+    title: "Hoody 免费云电脑：条款给的是上限，不是发放量"
+    summary: "注册流程全通，Hub 里却没有领取按钮。3 台机器的额度、一人一份的资格、按库存发放的现实，是三件不同的事。"
+    date: 2026-12-02
+    checked: 2026-12-02
+    tags: ["免费额度", "云主机"]
+    source_name: "Leonn的手账"
+    source_url: "https://mp.weixin.qq.com/s/cMXBq5AUVm74NCPN0TdiCg"
+    source_date: "2026-12-02"

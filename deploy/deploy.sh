@@ -19,7 +19,7 @@
 #
 #   2026-11-29 起站点拆成三层：
 #     index/index.html   ← 首页（由 scripts/gen_portal.py 生成，源在 portal-template.html）
-#     index/blog/        ← 笔记落地页（portal/blog/，手写）
+#     index/blog/        ← 笔记（正文 posts/<slug>.md，由 scripts/gen_blog.py 生成）
 #     index/free/        ← 免费资源导航（本脚本的 DEPLOY_DIR）
 #     index/dsh/         ← DSH 插件图谱（dsh-plugin-hub 仓库单独部署）
 #
@@ -94,6 +94,20 @@ else
   log "⚠️  未找到 scripts/gen_portal.py，沿用现有 portal/index.html"
 fi
 
+# ---------- 1.6 生成笔记 ----------
+# 文章正文是 posts/<slug>.md，元数据在 posts.yaml，页面由 gen_blog.py 渲染。
+# 与首页同理：产物入库，但每次部署先重渲染，保证线上与 md 一致。
+if [ -f "${REPO_ROOT}/scripts/gen_blog.py" ]; then
+  log "生成笔记（scripts/gen_blog.py）..."
+  if python3 "${REPO_ROOT}/scripts/gen_blog.py"; then
+    :
+  else
+    log "⚠️  笔记生成失败，沿用仓库里现有的 portal/blog/ 产物"
+  fi
+else
+  log "⚠️  未找到 scripts/gen_blog.py，沿用现有 portal/blog/ 产物"
+fi
+
 [ -f "${PUBLIC_DIR}/index.html" ] || die "未找到构建产物 ${PUBLIC_DIR}/index.html，请先构建（或去掉 --sync-only）"
 
 # ---------- 2. rsync 同步 ----------
@@ -143,11 +157,31 @@ if [ -f "${REPO_ROOT}/portal/index.html" ]; then
   "${RSYNC_BIN}" -az \
     --exclude '.DS_Store' \
     --exclude '*.yaml' \
+    --exclude '*.md' \
+    --exclude 'blog/' \
     -e "ssh -i ${SSH_KEY} -o StrictHostKeyChecking=no" \
     "${REPO_ROOT}/portal/" \
     "${REMOTE_HOST}:${SITE_ROOT}/"
 else
   log "⚠️  portal/index.html 不存在，跳过门户页同步"
+fi
+
+# ---------- 2.6 笔记单独同步 ----------
+# blog/ 下全是生成产物（index.html + <slug>/index.html + sitemap.xml），
+# 可以放心用 --delete：删掉文章时线上目录会跟着消失。
+# 但 --delete 只能限定在 blog/ 这一层，绝不能扩到站点根。
+if [ -d "${REPO_ROOT}/portal/blog" ]; then
+  log "同步笔记 → ${SITE_ROOT}/blog/"
+  ssh -i "${SSH_KEY}" -o StrictHostKeyChecking=no "${REMOTE_HOST}" \
+    "mkdir -p '${SITE_ROOT}/blog'"
+  "${RSYNC_BIN}" -az --delete \
+    --exclude '.DS_Store' \
+    --exclude '*.yaml' \
+    --exclude '*.md' \
+    --exclude 'posts/' \
+    -e "ssh -i ${SSH_KEY} -o StrictHostKeyChecking=no" \
+    "${REPO_ROOT}/portal/blog/" \
+    "${REMOTE_HOST}:${SITE_ROOT}/blog/"
 fi
 
 # ---------- 3. 校验线上 ----------
