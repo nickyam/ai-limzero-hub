@@ -1,4 +1,8 @@
 (function () {
+  // 站点是根域单 Hugo 站，资源详情页在 /free/resources/<slug>/。
+  // 这个文件是纯 assets（走 minify+fingerprint，不执行 Hugo 模板），所以路径只能写死。
+  // 写成旧的 /resources/ 会先吃到 nginx 的 301 再跳一次，弹窗里没必要多一跳。
+  var detailBase = "/free/resources/";
   function el(id) { return document.getElementById(id); }
   function esc(s) {
     return (s == null ? "" : String(s)).replace(/[&<>"']/g, function (c) {
@@ -27,7 +31,7 @@
       '<div class="detail-actions">' +
       '<a class="btn primary" href="' + esc(d.official_url) + '" target="_blank" rel="noopener noreferrer">官方领取 ↗</a>' +
       '<a class="btn ghost" href="' + esc(d.rule_url) + '" target="_blank" rel="noopener noreferrer">官方规则 ↗</a>' +
-      '<a class="btn link" href="/resources/' + encodeURIComponent(d.slug) + '/">查看详情页 ↗</a>' +
+      '<a class="btn link" href="' + detailBase + encodeURIComponent(d.slug) + '/">查看详情页 ↗</a>' +
       "</div>";
     var m = el("modal");
     m.classList.remove("hidden");
