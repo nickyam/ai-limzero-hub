@@ -431,6 +431,23 @@
   source_id: vendor-infra
   tags: [永久免费, 海外服务, 需实名, 大内存, 高风险回收]
 
+- name: Altare
+  slug: altare
+  type: 云服务器·容器
+  model_name: ""
+  free_type: 永久免费
+  quota: Always Free 每团队一份：6 GB 内存 + 150% CPU + 10 GB 磁盘组成共享池，最多拆成 4 台服务器；含 10 GB U3 对象存储（S3 兼容、5 bucket、出网免费）、1 GB KV（每月 300 万次读）、Postgres/MySQL/Valkey 各 1 个，具体以官网为准
+  validity: 永久（Always Free，非试用）
+  need_credit_card: "以官网为准"
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（境外服务，大陆访问不稳定；控制台核查时返回 503）
+  official_url: "https://altare.gg/"
+  rule_url: "https://altare.gg/en/pricing"
+  remark: 资源池是共享的——4 台是拆分额度（6 GB 内存分给 4 台），不是每台 6 GB。Bolts 积分（250 bolts = $1）可永久扩容，1 GB 内存约 222.75 bolts，签到/活跃/邀请可攒，但领奖和商店需绑 Discord；官网条款禁批量小号刷分。AI 模型调用不在免费档（需 API credit 或 $10/月起 Token Plan）。伦敦整机（Workstations）在 Plus $7.99/月档，免费档只有标准节点；Workstations beta 超额需绑卡。注册是否要卡官网未明示，以官网为准。
+  source_id: vendor-infra
+  tags: [永久免费, 海外服务, 资源池, 大内存]
+
 - name: 阿里云 函数计算 FC
   slug: aliyun-fc
   type: 云服务器·容器
