@@ -4,6 +4,7 @@ date: '2026-12-03'
 lastmod: '2026-12-03'
 summary: API-Inference 免费用、OpenAI 与 Anthropic 双接口、26 万+ 模型；门槛是绑阿里云账号并实名，额度按调用次数扣魔粒，不适合高并发线上业务。
 related_cat: 大模型API
+related_slug: modelscope
 tags:
 - 免费额度
 - 大模型

@@ -4,6 +4,7 @@ date: '2026-12-03'
 lastmod: '2026-12-03'
 summary: Starter 免费档每月 20,000 PT（1000 PT = 1 美元）、免绑卡，DeepSeek V4.1 Flash 和 GLM 5.3 Flash 在名单里；边界是套餐不含直接 API、数据计划默认开、额度不结转。
 related_cat: AI推理工具
+related_slug: perch-ai
 tags:
 - 免费额度
 - 大模型

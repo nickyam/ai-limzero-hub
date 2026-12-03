@@ -4,6 +4,7 @@ date: '2026-12-03'
 lastmod: '2026-12-03'
 summary: Always Free 给每个团队 6 GB 内存、150% CPU、10 GB 磁盘的共享池，最多拆四台服务器，另含对象存储、KV 和数据库；边界在伦敦节点、AI 调用和 Bolts 积分规则。
 related_cat: 云服务器·容器
+related_slug: altare
 tags:
 - 免费额度
 - 云主机

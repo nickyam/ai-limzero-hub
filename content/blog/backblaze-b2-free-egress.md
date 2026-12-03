@@ -4,6 +4,7 @@ date: '2026-12-03'
 lastmod: '2026-12-03'
 summary: 注册页明写不要信用卡，前 10 GB 永久免费；出网额度是月均存储量的三倍，超出后按 $0.01/GB，和 R2 的取舍看你要不要留卡。
 related_cat: 存储·CDN
+related_slug: backblaze-b2
 tags:
 - 免费额度
 - 对象存储

@@ -4,6 +4,7 @@ date: '2026-12-03'
 lastmod: '2026-12-03'
 summary: 每月 10 GB 存储、100 万次 A 类操作、1000 万次 B 类操作，出网永久零费用；缺点是开通要走 checkout 留 PayPal 或银行卡，免费层只适用 Standard 存储类。
 related_cat: 存储·CDN
+related_slug: cloudflare-r2
 tags:
 - 免费额度
 - 对象存储

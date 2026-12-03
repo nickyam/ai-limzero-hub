@@ -544,6 +544,23 @@ main > .google-auto-placed{margin:8px 0 16px}
 .related-more a{color:var(--accent)}
 .related-more a:hover{text-decoration:underline}
 
+/* 服务级札记：related_slug 精准命中的那篇，置顶单独成块，与下方分类级列表去重 */
+.note-pick{margin:0 0 4px}
+.note-pick-k{
+  display:inline-block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:8px;
+}
+.note-pick-card{
+  display:block;position:relative;background:var(--card);border:1px solid var(--border);
+  border-left:3px solid var(--accent);border-radius:var(--r);padding:15px 18px 15px 20px;
+  box-shadow:var(--shadow);transition:border-color .12s,box-shadow .12s;
+}
+.note-pick-card:hover{border-color:var(--border-hover);border-left-color:var(--accent);box-shadow:var(--shadow-hi)}
+.note-pick-card b{font-size:16px;font-weight:700;color:var(--fg);letter-spacing:-.2px}
+.note-pick-card p{margin:6px 0 0;font-size:13px;line-height:1.7;color:var(--muted)}
+.note-pick-go{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--accent)}
+.note-pick-card:hover .note-pick-go{text-decoration:underline}
+
 /* ── 9. 分类页 ───────────────────────────────────── */
 .cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:22px 0 30px}
 .cat-card{
