@@ -1,5 +1,5 @@
 free:
-  count: 191
+  count: 192
   cats: 10
   direct: 89
   hint: 以下条目均无需实名认证、无需绑定信用卡，中国大陆可直接访问。
@@ -9,7 +9,7 @@ free:
     count: 42
   - name: AI推理工具
     slug: ai推理工具
-    count: 36
+    count: 37
   - name: 免费API
     slug: 免费api
     count: 26

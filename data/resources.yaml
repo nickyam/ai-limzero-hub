@@ -3280,3 +3280,21 @@
   remark: 免费档的价值主要在 DeepEval 这个库本身——开源、能塞进 pytest，评测在你自己的机器或 CI 上跑，只有要把结果推到云端看板才受「每周 5 次」限制。云端下一档直接 $200/月，中间没有档位，个人和小团队基本就停在免费档。多数指标要调 LLM 打分，那部分 token 钱自付。
   source_id: vendor-ai-observability
   tags: [海外服务, 国内可访问, 永久免费]
+
+- name: Perch AI
+  slug: perch-ai
+  added_on: "2026-12-03"
+  type: AI推理工具
+  model_name: Agent 客户端（Web / 桌面 / CLI）+ 托管模型用量
+  free_type: 每月重置
+  quota: Starter $0：每月 20,000 PT 模型用量（1,000 PT = $1，即每月 $20），免费模型含 Laguna S 2.1、DeepSeek V4.1 Flash（1M 上下文）、GLM 5.3 Flash；Qwen 3.8 Max 限免已于 2026-11-20 结束；截图与 BYOK 不占额度，具体以官网为准
+  validity: 每月重置，额度不结转
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（境外服务，大陆访问不稳定）
+  official_url: "https://www.perchai.app/"
+  rule_url: "https://www.perchai.app/pricing"
+  remark: 官网 FAQ 明写 No card needed、无候补名单，注册即生效。注意 PT 是按美元计价的用量单位不是 token 数，花多少去 Usage 页看。套餐不含直接 API（Pro/Ultra 也不含），官方警告直调内部接口可能被拦截限流、反复尝试会封号；第三方 perch2api 把内部接口包成 OpenAI 兼容网关，正是官方禁止的那件事，别用主力账号试。Starter Data Program（Perch 出资的用量经脱敏用于训练评估）默认开，介意去 Settings → Privacy 关掉；BYOK 接自己的 Key 不受 Perch 限额，也不动这 20 刀。
+  source_id: vendor-official
+  tags: [海外服务, 每月免费, 免信用卡, Agent]
