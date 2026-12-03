@@ -46,11 +46,36 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
-  margin:0; min-height:100vh; background:var(--bg); color:var(--fg);
+  margin:0; min-height:100vh; background-color:var(--bg); color:var(--fg);
   font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
   -webkit-font-smoothing:antialiased;
   display:flex; flex-direction:column;
 }
+/* 板块页的淡底铺在 body 上，宽度跟窗口走。
+   之前挂在 .page-hero::before，而 .page-hero 在 1240 容器里，
+   光被容器边界一刀切掉，两侧留白看着比首页"空"。
+   background-size 高度给到 720px，渐变本身衰减到透明，不会出现硬边。 */
+body{position:relative}
+body.is-page{
+  background-image:
+    radial-gradient(620px 340px at 22% 210px,var(--glow),transparent 72%),
+    radial-gradient(520px 300px at 80% 150px,color-mix(in srgb,var(--accent-2) 15%,transparent),transparent 72%);
+  background-repeat:no-repeat;
+  background-size:100% 720px;
+}
+/* 网格与首页同一套（56px 格 + 径向遮罩），铺在内容之下，避免两块页面观感割裂。
+   z-index:-1 会被 body 自己的底色盖掉，只能压 0 再把三块内容抬上来。 */
+body.is-page::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:560px;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(800px 470px at 50% 6%,#000 18%,transparent 78%);
+  mask-image:radial-gradient(800px 470px at 50% 6%,#000 18%,transparent 78%);
+}
+/* 内容必须压在网格之上；页头本身 z-index:60，不用管 */
+body.is-page #main,body.is-page .subnav,body.is-page .site-footer{position:relative;z-index:1}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 img{max-width:100%}
@@ -294,13 +319,9 @@ section.blk{margin-top:64px}
 .js .rv.in{opacity:1;transform:none}
 
 /* ── 6. 板块页头 ─────────────────────────────────── */
-.page-hero{position:relative;padding:44px 0 8px;overflow:hidden}
-.page-hero::before{
-  content:"";position:absolute;inset:-120px -6% auto;height:360px;pointer-events:none;
-  background:
-    radial-gradient(520px 240px at 18% 42%,var(--glow),transparent 72%),
-    radial-gradient(460px 220px at 88% 16%,color-mix(in srgb,var(--accent-2) 16%,transparent),transparent 72%);
-}
+/* 淡底已上移到 body.is-page（全宽），这里不再自建一层，
+   否则会在容器里叠出第二块更亮的光，还多一道容器边界。 */
+.page-hero{position:relative;padding:44px 0 8px}
 .page-hero>*{position:relative}
 .page-hero h1{margin:14px 0 0;font-size:clamp(27px,3.8vw,42px);line-height:1.2;letter-spacing:-.022em;font-weight:700}
 .page-hero .lede{margin-top:14px;font-size:14.8px}
@@ -330,6 +351,10 @@ section.blk{margin-top:64px}
   .ph-facts{display:grid;grid-template-columns:repeat(3,1fr);padding:14px 16px}
   .ph-fact{flex-direction:column;align-items:flex-start;gap:2px;padding:0;border-bottom:0}
   .ph-fact b{font-size:22px}
+  /* 三格横带每格只有 ~105px，"条厂商官方免费资源"按默认折行会剩一个"源"单字 */
+  .ph-fact span{font-size:11.8px;text-wrap:balance}
+  /* 三格横带每格只有 ~105px，"条厂商官方免费资源"按默认折行会剩一个"源"单字 */
+  .ph-fact span{font-size:11.8px;text-wrap:balance}
   .ph-note{grid-column:1/-1;margin:12px 0 0;padding-top:11px;border-top:1px solid var(--border)}
 }
 
