@@ -20,7 +20,7 @@ CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 [ -f "${TPL}" ]  || { echo "找不到 ${TPL}"; exit 1; }
 [ -x "${CHROME}" ] || { echo "找不到 Chrome：${CHROME}"; exit 1; }
 
-# 统计口径与 layouts/index.html 完全一致：
+# 统计口径与 layouts/free-home.html 一致：
 # 总数取条目数，分类数取 type 去重，国内可直连用子串匹配（access_note 可能带括号后缀）。
 read -r TOTAL TYPES DIRECT <<<"$(python3 - "${YAML}" <<'PY'
 import sys, yaml

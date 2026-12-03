@@ -1,0 +1,25 @@
+{{ define "main" }}
+    <header class="head">
+      <div class="kicker">Notes</div>
+      <h1>{{ .Title }}</h1>
+      <p class="lede">{{ .Params.description }}</p>
+      <p class="lede">不为工具做推荐排序，只记录实际使用中的表现，以及规则的变动。</p>
+    </header>
+
+    <div class="posts">
+      {{- range .RegularPages.ByDate.Reverse }}
+      <div class="post">
+        <div class="post-top">
+          <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        </div>
+        <p>{{ with .Params.summary }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 120 }}{{ end }}</p>
+        {{- with .GetTerms "tags" }}
+        <div class="post-tags">{{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</div>
+        {{- end }}
+      </div>
+      {{- else }}
+      <p class="empty">还没有文章。</p>
+      {{- end }}
+    </div>
+{{ end }}

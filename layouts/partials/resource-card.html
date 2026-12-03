@@ -1,5 +1,5 @@
 {{ $direct := in .access_note "国内可直连" }}
-{{ $href := printf "resources/%s/" .slug | relURL }}
+{{ $href := printf "free/resources/%s/" .slug | relURL }}
 {{ $name := .name | default "" }}
 {{ $model := .model_name | default "" }}
 {{ $type := .type | default "" }}
@@ -34,7 +34,7 @@
     {{ if $isNew }}<span class="tag new" title="{{ $added }} 收录">NEW</span>{{ end }}
   </div>
   <div class="card-meta">
-    <span class="tag type"><a href="{{ "categories/" | relURL }}{{ partial "cat-slug.html" .type }}/">{{ .type }}</a></span>
+    <span class="tag type"><a href="{{ "free/categories/" | relURL }}{{ partial "cat-slug.html" .type }}/">{{ .type }}</a></span>
     <span class="tag free">{{ .free_type }}</span>
   </div>
   <div class="card-quota-row">

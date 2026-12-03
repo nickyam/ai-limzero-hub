@@ -9,7 +9,7 @@
   于是本地筛选、搜索、详情页、404 与线上完全一致。
 
 每次保存自动执行：
-  1) scripts/gen_resources.py   YAML → content/resources + content/categories
+  1) scripts/gen_resources.py   YAML → content/free/resources + content/free/categories
   2) hugo --minify              → public/
   3) 浏览器自动刷新（轮询 /__ver 版本号）
 
@@ -36,9 +36,9 @@ import webbrowser
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUBLIC = os.path.join(ROOT, "public")
 
-# 监听范围（content/resources、content/categories 是生成产物，必须排除，否则重建死循环）
+# 监听范围（content/free/resources、content/free/categories 是生成产物，必须排除，否则重建死循环）
 WATCH = ["data", "content", "layouts", "assets", "static", "config.toml"]
-GENERATED = {"content/resources", "content/categories"}
+GENERATED = {"content/free/resources", "content/free/categories"}
 SKIP_DIRS = {"__pycache__", ".git", "public", "node_modules"}
 
 STATE = {"ver": 1}
@@ -129,6 +129,8 @@ def build(port):
     ok = run_step("生成资源页", [sys.executable, "scripts/gen_resources.py"])
     if not ok:
         return False
+    # 首页数据包含同级 dsh 仓库；本地开发时现取，取不到就沿用已有 data/portal.yaml
+    run_step("汇总门户数据", [sys.executable, "scripts/gen_portal_data.py"])
     ok = run_step(
         "Hugo 构建",
         ["hugo", "--minify", "--cleanDestinationDir",

@@ -30,6 +30,10 @@
 {{- end -}}
 
 {{- if .IsHome -}}
+  {{- $pageTitle = "凌零集 · Limzero AI Hub" -}}
+  {{- $desc = "凌零集收录厂商官方开放的免费 AI 资源与 DeepSeek 插件，逐条标注额度、有效期与领取门槛。" -}}
+
+{{- else if .Params.free_home -}}
   {{- $pageTitle = printf "%s | %s" $name $site.Params.siteEn -}}
   {{- $desc = printf "%s（%s）收录 %d 个官方免费 AI 开发资源，覆盖 %d 个分类：免费大模型 API、Token 额度、云服务器、静态托管、向量数据库与 AI 推理工具。每条均标注免费额度、有效期、是否需实名与信用卡、国内能否直连，可直接跳转厂商官方页面领取。" $name $site.Params.siteEn (len $all) (len $types) -}}
 
@@ -38,19 +42,19 @@
   {{- $quota := .Params.quota | default "" | plainify -}}
   {{- $desc = printf "%s（%s · %s）。额度：%s 访问：%s。使用前请以官网实时规则为准。" .Params.title (.Params.resource_type | default "") (.Params.free_type | default "") ($quota | truncate 96 "…") (.Params.access_note | default "详见官网") -}}
 
-{{- else if eq .Kind "term" -}}
-  {{- $cat := .Title -}}
+{{- else if .Params.category -}}
+  {{- $cat := .Params.category -}}
   {{- $items := where $all "type" $cat -}}
   {{- $names := slice -}}
   {{- range first 3 $items }}{{ $names = $names | append .name }}{{ end -}}
   {{- $pageTitle = printf "%s免费资源（%d 个）| %s" $cat (len $items) $name -}}
   {{- $desc = printf "收录 %d 个官方免费%s资源，含 %s 等，逐条标注免费额度、有效期、是否需实名与信用卡、国内是否可直连，可直接跳转官方页面领取。" (len $items) $cat (delimit $names "、") -}}
 
-{{- else if eq .Kind "taxonomy" -}}
+{{- else if eq .Type "categories" -}}
   {{- $pageTitle = printf "资源分类（%d 类）| %s" (len $types) $name -}}
   {{- $desc = printf "%s把 %d 个免费资源按用途分为 %d 类：%s。每类可单独浏览，逐条标注免费额度与领取门槛。" $name (len $all) (len $types) (delimit $types "、") -}}
 
-{{- else if and (eq .Section "resources") (not $isDetail) -}}
+{{- else if and (eq .Type "resources") (not $isDetail) -}}
   {{- $pageTitle = printf "全部资源总览（%d 个）| %s" (len $all) $name -}}
   {{- $desc = printf "%s全部 %d 个免费 AI 开发资源，按 %d 个分类分组列出，便于通读与横向比较。首页提供筛选与搜索，本页按分类汇总。" $name (len $all) (len $types) -}}
 

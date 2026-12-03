@@ -9,7 +9,8 @@
   <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
   {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}">
-  {{ if and site.Params.adsense.enabled (or (not .IsHome) site.Params.adsense.homePageAds) }}
+  {{ $isListingHome := or .IsHome .Params.free_home }}
+  {{ if and site.Params.adsense.enabled (or (not $isListingHome) site.Params.adsense.homePageAds) }}
   <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
   {{ end }}
   {{ partial "schema.html" . }}
@@ -17,7 +18,7 @@
   {{- /* Auto Ads 默认不在首页加载：列表页广告密度过高（实测 12 个位），
          既伤导流也拉长页面；详情/分类/静态页照常投放。开关见 config.toml。 */}}
   {{ if site.Params.adsense.enabled }}
-  {{ if or (not .IsHome) site.Params.adsense.homePageAds }}
+  {{ if or (not $isListingHome) site.Params.adsense.homePageAds }}
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.Params.adsense.client }}" crossorigin="anonymous"></script>
   {{ end }}
   {{ end }}
@@ -30,7 +31,7 @@
   {{ partial "footer.html" . }}
 
   <script src="{{ (resources.Get "js/theme.js" | minify | fingerprint).RelPermalink }}" defer></script>
-  {{ if .IsHome }}
+  {{ if $isListingHome }}
   <script src="{{ (resources.Get "js/filters.js" | minify | fingerprint).RelPermalink }}" defer></script>
   <script src="{{ (resources.Get "js/modal.js" | minify | fingerprint).RelPermalink }}" defer></script>
   {{ end }}

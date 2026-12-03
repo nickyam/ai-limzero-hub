@@ -1,0 +1,109 @@
+free:
+  count: 161
+  cats: 9
+  hint: 以下条目均无需实名认证、无需绑定信用卡，中国大陆可直接访问。
+  pills:
+  - name: 大模型API
+    slug: 大模型api
+    count: 41
+  - name: AI推理工具
+    slug: ai推理工具
+    count: 35
+  - name: AI编程助手
+    slug: ai编程助手
+    count: 18
+  - name: 免费API
+    slug: 免费api
+    count: 17
+  - name: 后端·数据库
+    slug: 后端数据库
+    count: 15
+  - name: 云服务器·容器
+    slug: 云服务器容器
+    count: 14
+  - name: 存储·CDN
+    slug: 存储cdn
+    count: 8
+  - name: 静态托管
+    slug: 静态托管
+    count: 7
+  - name: 向量数据库
+    slug: 向量数据库
+    count: 6
+  rows:
+  - name: 硅基流动 SiliconFlow
+    slug: siliconflow
+    type: 大模型API
+    desc: 注册赠送约 2000 万 tokens；Qwen2.5-7B / GLM-4-9B / DeepSeek-V2-Lite 等…
+  - name: Cline
+    slug: cline
+    type: AI编程助手
+    desc: 开源免费（Apache-2.0）VS Code Agent，支持终端/浏览器/文件编辑多模式，需自备大模型 API Key
+  - name: GitHub Pages
+    slug: github-pages
+    type: 静态托管
+    desc: 静态站点托管，软限 100 GB / 月带宽、10 GB 仓库容量，具体额度以官网为准
+  - name: Pexels API
+    slug: pexels-api
+    type: 免费API
+    desc: 免费 API Key 默认每小时 200 次、每月 20,000 次请求，可商用免署名；在应用内标注来源可申请提额（以官网为…
+dsh:
+  count: 155
+  cats: 13
+  pills:
+  - name: 工具与能力
+    slug: tool
+    count: 23
+  - name: 娱乐与彩蛋
+    slug: fun
+    count: 19
+  - name: 记忆与知识
+    slug: memory
+    count: 17
+  - name: 协作与工作流
+    slug: workflow
+    count: 15
+  - name: 界面与体验
+    slug: ui
+    count: 14
+  - name: 视觉与设计
+    slug: visual
+    count: 12
+  - name: 内容创作与办公
+    slug: content
+    count: 12
+  - name: 集成与迁移
+    slug: integration
+    count: 10
+  - name: 安全与治理
+    slug: security
+    count: 8
+  - name: 插件市场与发现
+    slug: market
+    count: 7
+  - name: 移动端与远程
+    slug: remote
+    count: 7
+  - name: 模型与计费
+    slug: billing
+    count: 6
+  - name: 免费模型与接入
+    slug: model
+    count: 4
+  rows:
+  - name: dsh-synapse
+    id: dsh-synapse
+    label: 界面与体验
+    desc: DSH 的可视化对话工作台，把同一工作区中的会话、追问和分支组织成一张可浏览、可拖拽、可缩放的地图…
+  - name: dsh-our-free-model
+    id: dsh-our-free-model
+    label: 免费模型与接入
+    desc: 装上后模型列表里多出若干可直接用的免费选项，不用注册、不用填 API Key，用来零成本起步…
+  - name: dsh-memory-evolve
+    id: dsh-memory-evolve
+    label: 记忆与知识
+    desc: 给 DSH 补上跨会话长期记忆与后台自我进化：五轨分层记忆、四轨待办、内部会话团队、外部 AI 派单与记忆同步…
+  - name: dsh-pocket（手机同屏）
+    id: dsh-pocket
+    label: 移动端与远程
+    desc: 把 DSH 装进口袋：电脑上跑 dsh web，装好插件后手机扫个二维码就能实时看到并操控电脑上的同一个界面——…

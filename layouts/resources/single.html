@@ -5,7 +5,7 @@
 {{- $type := $p.resource_type -}}
 <article class="detail">
   <nav class="breadcrumb">
-    <a href="/">首页</a> / <a href="{{ "categories/" | relURL }}{{ partial "cat-slug.html" $type }}/">{{ $type }}</a> / <span>{{ $p.title }}</span>
+    <a href="{{ "free/" | relURL }}">首页</a> / <a href="{{ "free/categories/" | relURL }}{{ partial "cat-slug.html" $type }}/">{{ $type }}</a> / <span>{{ $p.title }}</span>
   </nav>
 
   <h1>{{ $p.title }}{{ with $p.model_name }}<span class="model"> · {{ . }}</span>{{ end }}</h1>
@@ -95,7 +95,7 @@
           {{- range $rows }}
           <tr{{ if .self }} class="is-self"{{ end }}>
             <td class="c-name">
-              {{- if .self }}<b>{{ .name }}</b>{{ else }}<a href="{{ "resources/" | relURL }}{{ .slug }}/">{{ .name }}</a>{{ end -}}
+              {{- if .self }}<b>{{ .name }}</b>{{ else }}<a href="{{ "free/resources/" | relURL }}{{ .slug }}/">{{ .name }}</a>{{ end -}}
             </td>
             <td>{{ .free_type }}</td>
             <td class="c-quota" title="{{ .quota }}">{{ .quota_short }}</td>
@@ -107,7 +107,7 @@
         </tbody>
       </table>
     </div>
-    <p class="compare-note">仅列出同分类中的 {{ len $rows }} 条，<a href="{{ "categories/" | relURL }}{{ partial "cat-slug.html" $type }}/">查看全部「{{ $type }}」→</a></p>
+    <p class="compare-note">仅列出同分类中的 {{ len $rows }} 条，<a href="{{ "free/categories/" | relURL }}{{ partial "cat-slug.html" $type }}/">查看全部「{{ $type }}」→</a></p>
   </section>
   {{- end }}
 
@@ -118,12 +118,12 @@
       <ul class="related-list">
         {{ range first 8 . }}
           <li>
-            <a href="{{ "resources/" | relURL }}{{ .slug }}/">{{ .name }}</a>
+            <a href="{{ "free/resources/" | relURL }}{{ .slug }}/">{{ .name }}</a>
             <span class="related-meta">{{ .free_type }}</span>
           </li>
         {{ end }}
       </ul>
-      <p class="related-more"><a href="{{ "categories/" | relURL }}{{ partial "cat-slug.html" $type }}/">查看全部「{{ $type }}」→</a></p>
+      <p class="related-more"><a href="{{ "free/categories/" | relURL }}{{ partial "cat-slug.html" $type }}/">查看全部「{{ $type }}」→</a></p>
     </section>
   {{ end }}
 </article>

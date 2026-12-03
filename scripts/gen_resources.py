@@ -2,15 +2,16 @@
 """拾零集 · 资源页生成器（仅构建期使用，非运行时后端）
 
 从 data/resources.yaml 生成：
-  - content/resources/<slug>.md            每资源一详情页
-  - content/categories/<type>/_index.md    每分类一页
+  - content/free/resources/<slug>.md            每资源一详情页
+  - content/free/categories/<type>/_index.md    每分类一页
 
 幂等且**增量**：
   - 内容未变的文件不重写（保留 mtime，避免无意义的删除/重建）
   - 只删除数据里已不存在的孤儿页（资源下架时自动清理）
 
 注意：Hugo 保留 front matter 中的 `type` 作为内容类型，会干扰模板查找，
-因此本脚本把数据字段 `type` 映射为 front matter 的 `resource_type`。
+因此本脚本把数据字段 `type` 映射为 front matter 的 `resource_type`；
+同时给页面写入 `type: resources`，确保命中 layouts/resources/single.html。
 """
 import datetime
 import os
@@ -20,8 +21,8 @@ import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "resources.yaml")
-RES_DIR = os.path.join(ROOT, "content", "resources")
-CAT_DIR = os.path.join(ROOT, "content", "categories")
+RES_DIR = os.path.join(ROOT, "content", "free", "resources")
+CAT_DIR = os.path.join(ROOT, "content", "free", "categories")
 
 # YAML 字段 -> front matter 键（避免与 Hugo 保留字冲突）
 FIELD_MAP = {
@@ -79,6 +80,8 @@ def yaml_val(v):
 def build_front_matter(item: dict, lastmod: str | None = None) -> str:
     lines = ["---"]
     lines.append(f'title: "{item.get("name", "")}"')
+    # 让资源详情页稳定命中 layouts/resources/single.html
+    lines.append("type: resources")
     if lastmod:
         # 必须带引号：不加引号 Hugo 会解析成 time.Time，模板里做字符串比较会炸
         lines.append(f'lastmod: "{lastmod}"')

@@ -1,0 +1,15 @@
+{{ define "main" }}
+    <header class="head">
+      <div class="kicker"><a href="{{ "blog/" | relURL }}" style="color:inherit;text-decoration:none">笔记</a> · 标签</div>
+      <h1>{{ .Title }}</h1>
+      <p class="lede">{{ .Params.description }}</p>
+    </header>
+
+    <div class="taglist">
+      {{- range .Site.Taxonomies.tags.ByCount }}
+      <a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}<span>{{ .Count }}</span></a>
+      {{- else }}
+      <p class="empty">还没有标签。</p>
+      {{- end }}
+    </div>
+{{ end }}

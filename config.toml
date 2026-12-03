@@ -1,18 +1,21 @@
-baseURL = "https://ai.limzero.com/free/"
+baseURL = "https://ai.limzero.com/"
 locale = "zh-CN"
 title = "拾零集 | Limzero Free Hub"
-# 不用 enableGitInfo：content/resources/ 与 content/categories/ 是脚本产物、
+# 不用 enableGitInfo：content/free/resources/ 与 content/free/categories/ 是脚本产物、
 # 已被 .gitignore 忽略，Hugo 取不到 git 时间会把 date 清零（实测 0001-01-01）。
 # sitemap 的 <lastmod> 改由 scripts/gen_resources.py 写进 front matter，见该脚本。
 enableGitInfo = false
 # 不在页面里输出 <meta name=generator content="Hugo ...">，避免暴露站点技术栈。
 disableHugoGeneratorInject = true
 
-# 只保留 categories 一个 taxonomy；tags 不作分类法处理（数据里用的是 resource_tags 字段）。
-# 保留 categories 是为了让 /categories/ 总览页能生成（原先被 disableKinds 关掉，
-# 结果 /categories/ 是个 403 死链，而 404 页恰好链向它）。
+# 资源分类不再走 Hugo taxonomy：分类页是 content/free/categories/ 下的实体页面，
+# 模板直接读 data/resources.yaml。这里只保留笔记的 tags，用于生成 /blog/tags/。
 [taxonomies]
-  category = "categories"
+  tag = "tags"
+
+[permalinks]
+  # 标签页仍然放在 /blog/tags/<tag>/，不占用域名根的 /tags/。
+  tags = "/blog/tags/:slug/"
 
 [params]
   siteName = "拾零集"

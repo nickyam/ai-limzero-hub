@@ -1,0 +1,17 @@
+{{ define "main" }}
+    <header class="head">
+      <div class="kicker"><a href="{{ "blog/" | relURL }}" style="color:inherit;text-decoration:none">笔记</a></div>
+      <h1>{{ .Title }}</h1>
+      <div class="meta">
+        <span>{{ .Date.Format "2006 年 1 月 2 日" }}</span>
+        {{- $min := div (countrunes (.Content | plainify)) 400 -}}
+        {{- if lt $min 1 }}{{ $min = 1 }}{{ end }}
+        <span class="dot">·</span><span>约 {{ $min }} 分钟</span>
+        {{- range .GetTerms "tags" }}<a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+      </div>
+    </header>
+
+    <article class="prose">
+{{ .Content }}
+    </article>
+{{ end }}

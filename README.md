@@ -1,6 +1,6 @@
 # 拾零集 | Limzero Free Hub
 
-凌零集（`ai.limzero.com`）旗下的免费 AI 资源子站，部署在 `ai.limzero.com/free/`。面向国内开发者的**免费 AI 开发资源导航**：可实测的免费大模型 API、免费 Token 额度、免费云服务器、免费托管与向量库、TTS / OCR 等配套资源。
+凌零集（`ai.limzero.com`）的站点仓库：根域承载门户首页与笔记，`/free/` 是免费 AI 资源子站「拾零集」。面向国内开发者的**免费 AI 开发资源导航**：可实测的免费大模型 API、免费 Token 额度、免费云服务器、免费托管与向量库、TTS / OCR 等配套资源。
 
 - 纯静态：Hugo 构建 + 前端内嵌 JSON 的纯静态检索（无后端、无索引服务）+ YAML 数据文件
 - **部署链路：本地构建 → rsync 直传阿里云 ECS**，不经 GitHub（GitHub 只做代码备份 + 数据校验 CI）
@@ -13,30 +13,32 @@
 
 ## 架构与发布链路
 
-2026-11-29 起 ai.limzero.com 根目录改成门户页，本站整体挂在 `/free/` 下：
+2026-12-03 起改成**单 Hugo 站、根域直接托管**。`/free/` 是 Hugo 的一个 section，
+`/blog/` 是普通内容目录，首页是 `layouts/index.html`：
 
 | 站点路径 | 内容 | 由谁维护 |
 | --- | --- | --- |
-| `/` | 首页（分类构成 + 精选条目） | `portal/index.html`，由 `scripts/gen_portal.py` 生成 |
-| `/blog/` | 笔记落地页 | `portal/blog/index.html`，手写 |
-| `/free/` | 免费资源导航 | **本仓库** |
-| `/dsh/` | DSH 插件图谱 | `dsh-plugin-hub` 仓库 |
+| `/` | 门户首页（分类构成 + 精选条目） | `layouts/index.html`，数据来自 `data/portal.yaml` |
+| `/blog/` | 笔记列表与文章 | `content/blog/`、`layouts/blog/` |
+| `/free/` | 免费资源导航 | `content/free/`，资源页由脚本生成 |
+| `/dsh/` | DSH 插件图谱 | `dsh-plugin-hub` 仓库，单独部署 |
 
 ```
 data/resources.yaml                   ← 唯一数据源（手工/流水线维护）
         ↓  scripts/gen_resources.py
-content/resources/ + content/categories/   （构建期生成，不入库）
+content/free/resources/ + content/free/categories/   （构建期生成，不入库）
+        ↓  scripts/gen_portal_data.py
+data/portal.yaml                      ← 首页用的分类、精选与统计
         ↓  hugo --minify
 public/                               ← 构建产物（不入库）
         ↓  rsync -e "ssh -i ~/.ssh/id_aliyun"
-阿里云 ECS  .../sites/ai.limzero.com/index/free/
+阿里云 ECS  .../sites/ai.limzero.com/index/
         ↓  OpenResty 容器
-https://ai.limzero.com/free/
+https://ai.limzero.com/
 ```
 
-首页由 `scripts/gen_portal.py` 生成到 `portal/index.html`，再随 `portal/` 整个目录 rsync 到
-`.../index/`。生成器的数据来源是 `data/resources.yaml`、`../dsh-plugin-hub/content/plugins/`，
-选哪几条由 `portal/featured.yaml` 指定——所以首页上的数字和条目文案不会与子站脱节。
+首页的选品在 `data/featured.yaml`，只存 slug / id，标题、额度、简介都从
+`data/resources.yaml` 和 `../dsh-plugin-hub` 现取，所以首页数字不会与子站脱节。
 
 **发布 = 一条命令**（在本地跑，3 秒）：
 
@@ -66,22 +68,29 @@ ai-limzero-hub/
 │   └── sources.yaml            # 信源台账（扩充资源时的候选池，三层结构）
 ├── inbox/                      # 待入库条目暂存区（candidates.json + 人工结构化 yaml）
 ├── content/
-│   ├── _index.md               # 首页
-│   ├── submit.md               # 提交指引
-│   ├── about.md                # 关于
-│   ├── disclaimer.md           # 免责声明
-│   ├── privacy.md              # 隐私政策
-│   ├── resources/              # 由脚本生成（gitignore，勿手改）
-│   └── categories/             # 由脚本生成（gitignore，勿手改）
-├── layouts/                    # 模板（baseof / 首页 / 分类 / 详情 / 卡片 / 头尾）
+│   ├── _index.md               # 根门户首页
+│   ├── blog/                   # 笔记（列表 + 每篇 markdown）
+│   └── free/                   # 拾零集 section
+│       ├── _index.md           # /free/ 首页
+│       ├── submit.md / about.md / disclaimer.md / privacy.md
+│       ├── resources/          # 由脚本生成（gitignore，勿手改）
+│       └── categories/         # 由脚本生成（gitignore，勿手改）
+├── layouts/
+│   ├── index.html              # 根门户首页
+│   ├── free-home.html          # /free/ 首页
+│   ├── blog/                   # 笔记 baseof / 列表 / 文章
+│   ├── resources/single.html   # 资源详情
+│   └── category.html           # 分类页
 ├── assets/
-│   ├── css/main.css            # 极简开发者风格、浅/深双主题
+│   ├── css/main.css            # 免费资源站样式
+│   ├── css/blog.css            # 笔记样式
 │   └── js/{theme,filters,modal}.js
-├── static/                     # robots.txt、favicon.svg
+├── static/                     # robots.txt、favicon.svg、ads.txt
 ├── scripts/
 │   ├── dev.py                  # ★ 本地开发服务器（校验+生成+构建+自动刷新）
 │   ├── validate.py             # ★ 数据校验闸门（字段/枚举/slug 查重/域名查重）
-│   ├── gen_resources.py        # YAML → content/resources + categories（构建期）
+│   ├── gen_resources.py        # YAML → content/free/resources + categories（构建期）
+│   ├── gen_portal_data.py      # 资源 + DSH 插件 → data/portal.yaml
 │   ├── discover.py             # 候选发现：扫 sources.yaml → inbox/candidates.json
 │   ├── ingest.py               # 入库：inbox/*.yaml 校验后追加进 resources.yaml
 │   └── check_urls.py           # 链接失效检测报告（只读）
@@ -118,7 +127,8 @@ python3 scripts/dev.py --no-open       # 不自动开浏览器
 
 ```bash
 python3 scripts/gen_resources.py
-hugo --minify --baseURL https://ai.limzero.com/free/
+python3 scripts/gen_portal_data.py
+hugo --minify --baseURL https://ai.limzero.com/
 python3 scripts/check_urls.py
 ```
 
@@ -143,7 +153,7 @@ bash deploy/deploy.sh              # 校验 → 生成 → Hugo 构建 → rsync
 bash deploy/deploy.sh --sync-only  # 产物已构建，只同步
 ```
 
-脚本用 `rsync --delete-excluded` 把 `public/` 同步到服务器站点目录，**并排除** `.git/` `.github/` `scripts/` `deploy/` `data/` `layouts/` 等开发文件——源码与部署脚本不上公网。
+脚本用 `rsync --delete` 把 `public/` 同步到服务器站点根目录，并用 filter **保护 `dsh/`**（另一个仓库部署的子站）与 `.well-known/`；源码与部署脚本不在 `public/` 里，自然不会上线。
 
 ### vhost 路径陷阱
 
@@ -164,17 +174,15 @@ bash deploy/deploy.sh --sync-only  # 产物已构建，只同步
 
 ```bash
 # 在本地执行，产物已由 hugo --minify 构建到 public/
-rsync -az --delete --delete-excluded \
+rsync -az --delete \
+  --filter='P dsh/' --filter='P dsh/***' --filter='P .well-known/' \
   -e "ssh -i ~/.ssh/id_aliyun -o StrictHostKeyChecking=no" \
-  --exclude '.git/' --exclude '.github/' --exclude 'scripts/' \
-  --exclude 'deploy/' --exclude 'data/' --exclude 'layouts/' \
-  --exclude 'content/' --exclude 'assets/' --exclude 'README.md' \
   ./public/ \
   root@121.40.250.144:/opt/1panel/apps/openresty/openresty/www/sites/ai.limzero.com/index/
 ```
 
 - **rsync 必须显式带 `-e "ssh -i ~/.ssh/id_aliyun"`** —— `ssh` 命令带 `-i` 不代表 rsync 会带上，漏了直接 `Permission denied (publickey)`
-- **必须 `--delete-excluded`** —— 否则被 `--exclude` 的旧文件不会被清理，开发文件会残留在站点目录
+- **必须保护 `dsh/`** —— 站点根同时挂着另一个仓库的子站，`--delete` 没有 protect 规则会把它删掉
 - ⚠️ **不需要**在 Actions 里加 `appleboy/ssh-action` 做自动部署 —— 本仓库默认不走那条路，理由见「架构与发布链路」
 
 ---
@@ -267,7 +275,7 @@ python3 scripts/validate.py --strict     # WARN 也算失败
 ```bash
 python3 scripts/ingest.py --dry-run      # 先看会追加什么
 python3 scripts/ingest.py                # 追加进 data/resources.yaml
-python3 scripts/validate.py && hugo --minify --baseURL https://ai.limzero.com/free/
+python3 scripts/validate.py && hugo --minify --baseURL https://ai.limzero.com/
 python3 scripts/check_urls.py            # 新链接有效性
 ```
 

@@ -1,0 +1,17 @@
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {{- range .Data.Pages }}
+  {{- /* /tags/ 是 Hugo 自动生成的 taxonomy 总览，真实入口在 /blog/tags/ */}}
+  {{- if not (and (eq .Kind "taxonomy") (eq .Section "tags")) }}
+  {{- /* 不足 3 篇的标签页是薄内容，不进 sitemap，和页面上的 noindex 保持一致 */}}
+  {{- if not (and (eq .Kind "term") (lt (len .Pages) 3)) }}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    {{- if not .Lastmod.IsZero }}
+    <lastmod>{{ .Lastmod.Format "2006-01-02" }}</lastmod>
+    {{- end }}
+  </url>
+  {{- end }}
+  {{- end }}
+  {{- end }}
+</urlset>

@@ -1,0 +1,84 @@
+{{ define "main" }}
+<section class="hero">
+  <h1 class="site-title">{{ site.Params.siteName }}</h1>
+  <p class="site-en">{{ site.Params.siteEn }}</p>
+  <p class="slogan">{{ site.Params.slogan }}</p>
+</section>
+
+{{- /* 统计数字在构建期算好直接输出：原来靠 filters.js 注入，
+       JS 执行后整块撑开会把下面所有内容往下推（实测移动端 CLS 0.17→0.22）。 */ -}}
+{{- $all := hugo.Data.resources -}}
+{{- $types := slice -}}
+{{- $directN := 0 -}}
+{{- range $all -}}
+  {{- if not (in $types .type) }}{{ $types = $types | append .type }}{{ end -}}
+  {{- if in .access_note "国内可直连" }}{{ $directN = add $directN 1 }}{{ end -}}
+{{- end -}}
+<section class="stats" id="stats">
+  <div class="stat"><b>{{ len $all }}</b><span>有效资源</span></div>
+  <div class="stat"><b>{{ len $types }}</b><span>覆盖分类</span></div>
+  <div class="stat"><b>{{ $directN }}</b><span>国内可直连</span></div>
+</section>
+
+<nav class="cat-bar" aria-label="按分类浏览">
+  {{ $seen := slice }}
+  {{ range hugo.Data.resources }}
+    {{ if not (in $seen .type) }}
+      {{ $seen = $seen | append .type }}
+      <a class="cat-chip" href="{{ "free/categories/" | relURL }}{{ partial "cat-slug.html" .type }}/">{{ .type }}</a>
+    {{ end }}
+  {{ end }}
+</nav>
+
+<section class="toolbar">
+  <div class="filters">
+    <select id="f-type" aria-label="分类" required></select>
+    <select id="f-realname" aria-label="是否实名" required></select>
+    <select id="f-openai" aria-label="OpenAI 兼容" required></select>
+    <select id="f-direct" aria-label="国内直连" required></select>
+    <select id="f-free" aria-label="免费类型" required></select>
+    <select id="f-credit" aria-label="信用卡要求" required></select>
+  </div>
+  <div class="toolbar-search">
+    <input id="search-input" type="search" placeholder="搜索名称 / 模型 / 标签…" autocomplete="off" aria-label="搜索资源">
+  </div>
+</section>
+
+<section class="resource-list" id="resource-list">
+  {{/* heading: h1 -> h2 -> card h3 */}}
+  <h2 class="visually-hidden">全部资源列表</h2>
+  {{ partial "resource-list.html" (dict "items" hugo.Data.resources) }}
+</section>
+
+<div id="no-results" class="no-results" hidden>
+  <p>没有匹配的资源，试试调整筛选或关键词。</p>
+  <button type="button" id="reset-filters" class="btn ghost">清空全部筛选</button>
+</div>
+
+<div id="modal" class="modal hidden" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" id="modal-card" role="dialog" aria-modal="true"></div>
+</div>
+
+{{ $data := slice }}
+{{ range hugo.Data.resources }}
+  {{ $data = $data | append (dict
+    "slug" (.slug | default (replace .name " " "-"))
+    "name" .name
+    "added_on" (.added_on | default "")
+    "type" .type
+    "model_name" .model_name
+    "free_type" .free_type
+    "quota" .quota
+    "validity" .validity
+    "need_realname" .need_realname
+    "need_credit_card" .need_credit_card
+    "openai_compatible" .openai_compatible
+    "access_note" .access_note
+    "official_url" .official_url
+    "rule_url" .rule_url
+    "remark" .remark
+    "tags" .tags ) }}
+{{ end }}
+<script id="resource-data" type="application/json">{{ $data | jsonify | safeJS }}</script>
+{{ end }}
