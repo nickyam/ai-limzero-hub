@@ -91,31 +91,39 @@
 @media (max-width: 40rem) { :root { --gap-columns: 16px; } }
 
 /* ── 板块页头右栏：插件搜索示意面板 ──────────────────
-   位置与 /free/ 的随机推荐卡相同（.page-hero.split 的右列，336px），
-   材质也换成同一套：白卡 + 1px 描边 + --shadow。原来那层蓝白渐变背景已删——
-   页面底色和网格现在由 body.is-page 统一铺，hero 自己再叠一层会切出横向接缝。 */
-.hero-panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; }
-.hero-panel-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--bg-soft); font-size: 11px; letter-spacing: .06em; color: var(--muted); }
-.hero-panel-bar kbd { font-family: var(--mono); font-size: 10.5px; color: var(--muted); border: 1px solid var(--border); background: var(--card); border-radius: 5px; padding: 1px 5px; }
-.hero-panel-body { padding: 16px; }
-.hero-panel-search { display: flex; align-items: center; gap: var(--space-sm); background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 10px 13px; color: var(--fg); font-size: var(--text-sm); }
+   位置与 /free/ 的随机推荐卡相同（.page-hero.split 的右列），
+   但材质刻意更「浮」一点：18px 圆角 + 大柔阴影 + 宽松内距（22px），
+   因为里面装的是「一条搜索 + 三个胶囊 + 两行结果」，压紧就挤成一团。
+   2026-12-03 视觉统一第一版曾把它压成 336px / 16px 内距 / --shadow，
+   与旧版对比明显局促，已按旧版尺度恢复，只在布局上跟主站对齐。 */
+.hero-panel { background: var(--card); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-hi); overflow: hidden; }
+.hero-panel-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: 11px 22px; border-bottom: 1px solid var(--border); background: var(--bg-soft); font-size: 11.6px; letter-spacing: .04em; color: var(--muted); }
+.hero-panel-bar kbd { font-family: var(--mono); font-size: 10.5px; color: var(--muted); border: 1px solid var(--border); background: var(--card); border-radius: 5px; padding: 1px 6px; }
+.hero-panel-body { padding: 22px; }
+.hero-panel-search { display: flex; align-items: center; gap: var(--space-sm); background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 12px 16px; color: var(--fg); font-size: var(--text-sm); }
 .hero-panel-search svg { flex-shrink: 0; color: var(--muted); }
 .hero-panel-search span { min-width: 0; font-family: var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hero-panel-caps { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
-.hero-panel-cap { font-size: 11.4px; color: var(--muted); background: var(--bg-soft); border: 1px solid var(--border); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+.hero-panel-caps { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.hero-panel-cap { font-size: 11.6px; color: var(--muted); background: var(--bg-soft); border: 1px solid var(--border); border-radius: 999px; padding: 4px 11px; white-space: nowrap; }
 .hero-panel-cap--on { color: var(--accent); background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 32%, var(--border)); }
 /* 示例每刷轮换，结果区钉两行标题 + 两行说明的高度，避免文字长短不同把首屏撑得忽高忽低。 */
-.hero-panel-result { display: flex; flex-direction: column; justify-content: center; gap: 3px; height: 92px; padding: 10px 13px; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--r-sm); background: var(--card); }
-.hero-panel-row-k { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-family: var(--mono); font-size: var(--text-sm); font-weight: 500; color: var(--fg); overflow-wrap: anywhere; overflow: hidden; }
-.hero-panel-row-v { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 11.6px; color: var(--muted); overflow: hidden; }
-.hero-panel-foot { margin: 12px 0 0; font-size: 11.4px; color: var(--muted); }
+.hero-panel-result { display: flex; flex-direction: column; justify-content: center; gap: 3px; height: 97px; padding: 12px 16px; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--r-sm); background: var(--card); }
+.hero-panel-row-k { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-family: var(--mono); font-size: var(--text-sm); font-weight: 500; line-height: 1.5; color: var(--fg); overflow-wrap: anywhere; overflow: hidden; }
+.hero-panel-row-v { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: var(--text-xs); line-height: 1.55; color: var(--muted); overflow: hidden; }
+.hero-panel-foot { margin: 16px 0 0; font-size: var(--text-xs); color: var(--muted); }
+
+/* 插件板块的右栏给到 400px：336px 下「dsh-memory-plugin（OpenViking 记忆）」会被截成省略号。
+   只在 901px 以上生效，窄屏仍由 .page-hero.split 的断点收成单列。 */
+@media (min-width: 901px) {
+  .page-hero.split.dsh-hero { grid-template-columns: minmax(0, 1fr) 400px; gap: 48px; }
+}
 
 /* 导语里的小代码片：与主站长文的 code 同一手感（等宽 + 浅底 + 细边） */
 .page-hero .lede code { font-family: var(--mono); font-size: .86em; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 5px; padding: 1px 5px; color: var(--accent); overflow-wrap: anywhere; }
 .hero-note { font-size: 12.6px; color: var(--muted); margin: 14px 0 0; max-width: 40em; line-height: 1.75; }
 
 /* ── Toolbar ────────────────────────────────────────── */
-#catalog { padding-top: var(--space-2xl); }
+#catalog { padding-top: 30px; }
 .toolbar { margin-bottom: 0; }
 .searchbox kbd { font-family: var(--font-outlier); border: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-2); border-radius: 6px; padding: 1px 7px; font-size: 11px; color: var(--color-muted); }
 .searchbox { display: flex; align-items: center; gap: var(--space-sm); background: var(--color-sheet); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-control); padding: 0 var(--space-md); color: var(--color-muted); box-shadow: var(--shadow-card); transition: border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
