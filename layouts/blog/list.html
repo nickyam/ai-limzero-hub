@@ -1,15 +1,8 @@
 {{ define "main" }}
-{{- $blogName := site.Params.blogName -}}
-<header class="head">
-  <div class="kicker">{{ site.Params.blogEn }}</div>
-  <h1>{{ .Title }}</h1>
-  <p class="lede">{{ .Params.description }}</p>
-  <p class="lede">不为工具做推荐排序，只记录实际使用中的表现，以及规则的变动。</p>
-  <div class="head-actions">
-    <a class="btn ghost" href="{{ "blog/tags/" | relURL }}">全部标签</a>
-    <a class="btn ghost" href="{{ "blog/index.xml" | relURL }}">RSS 订阅</a>
-  </div>
-</header>
+{{- /* 列表页不再放大标题区（用户 2026-12-03 要求删掉）：
+       直接进条目列表。h1 保留给读屏与搜索引擎，视觉上不占位；
+       全部标签与 RSS 的入口移到页脚「逛」栏，避免成为孤岛页。 */ -}}
+<h1 class="visually-hidden">{{ .Title }}</h1>
 
 <div class="posts">
   {{- range .RegularPages.ByDate.Reverse }}
@@ -28,5 +21,4 @@
   {{- end }}
 </div>
 
-<p class="cat-foot">札记里评测的工具，如果已收进<a href="{{ "free/" | relURL }}">{{ site.Params.freeName }}</a>，文末会直接链到对应条目。</p>
 {{ end }}
