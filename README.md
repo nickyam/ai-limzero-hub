@@ -1,8 +1,14 @@
-# 拾零集 | Limzero Free Hub
+# 凌零集 | Limzero AI Hub
 
-凌零集（`ai.limzero.com`）的站点仓库：根域承载门户首页与笔记，`/free/` 是免费 AI 资源子站「拾零集」。面向国内开发者的**免费 AI 开发资源导航**：可实测的免费大模型 API、免费 Token 额度、免费云服务器、免费托管与向量库、TTS / OCR 等配套资源。
+`ai.limzero.com` 的站点仓库。三个板块共用一套页头页脚、一份样式、一个站内搜索（⌘K）：
 
-- 纯静态：Hugo 构建 + 前端内嵌 JSON 的纯静态检索（无后端、无索引服务）+ YAML 数据文件
+| 板块 | 回答的问题 | 是什么 |
+| --- | --- | --- |
+| **AI 资源清单**（`/free/`） | 有什么 | 面向国内开发者的免费 AI 开发资源导航：免费大模型 API、Token 额度、云服务器、托管与向量库、TTS / OCR 等 |
+| **DSH 插件图谱**（`/dsh/`） | 装哪个 | DeepSeek Harness 插件中文索引，同名 / 近名 / 易错包名逐个标出 |
+| **札记**（`/blog/`） | 值不值 | 长文：条款与实际额度的差距、工具之间的替代关系、长期使用的成本变化 |
+
+- 纯静态：Hugo 构建 + 前端按需拉 `search-index.json` 做站内检索（无后端、无索引服务）+ YAML 数据文件
 - **部署链路：本地构建 → rsync 直传阿里云 ECS**，不经 GitHub（GitHub 只做代码备份 + 数据校验 CI）
 - 无任何后端 / 数据库 / 用户系统 / 第三方统计
 - 仅展示官方原生免费资源，不做 API 中转、Token 分发、账号池
@@ -13,15 +19,17 @@
 
 ## 架构与发布链路
 
-2026-12-03 起改成**单 Hugo 站、根域直接托管**。`/free/` 是 Hugo 的一个 section，
-`/blog/` 是普通内容目录，首页是 `layouts/index.html`：
+2026-12-03 起是**单 Hugo 站、根域直接托管**。`/free/` 与 `/blog/` 都是 Hugo 的 section，
+首页是 `layouts/index.html`，全站外壳在 `layouts/_default/baseof.html`：
 
 | 站点路径 | 内容 | 由谁维护 |
 | --- | --- | --- |
-| `/` | 门户首页（分类构成 + 精选条目） | `layouts/index.html`，数据来自 `data/portal.yaml` |
-| `/blog/` | 笔记列表与文章 | `content/blog/`、`layouts/blog/` |
-| `/free/` | 免费资源导航 | `content/free/`，资源页由脚本生成 |
+| `/` | 门户首页（三板块入口 + 混排时间线 + 分类构成） | `layouts/index.html`，数据来自 `data/portal.yaml` |
+| `/free/` | AI 资源清单：总览 / 分类 / 全部 161 条检索台 | `content/free/`，资源页由脚本生成 |
+| `/blog/` | 札记：列表 / 文章 / 标签 | `content/blog/`、`layouts/blog/` |
+| `/about/` | 全站「关于本站」 | `content/about.md` |
 | `/dsh/` | DSH 插件图谱 | `dsh-plugin-hub` 仓库，单独部署 |
+| `/search-index.json` | ⌘K 站内搜索索引（构建期生成，330 条） | `layouts/index.searchindex.json` |
 
 ```
 data/resources.yaml                   ← 唯一数据源（手工/流水线维护）
@@ -62,38 +70,47 @@ bash deploy/deploy.sh
 
 ```
 ai-limzero-hub/
-├── config.toml                 # Hugo 配置（baseURL、站点名、Slogan）
+├── config.toml                 # Hugo 配置（baseURL、板块名、Slogan、SearchIndex 输出）
 ├── data/
 │   ├── resources.yaml          # ★ 全部资源条目（唯一来源，编辑这里）
+│   ├── featured.yaml           # 首页/板块卡精选（只存 slug 与 id）
+│   ├── portal.yaml             # 生成物：首页与板块的数字、分类、条目行
+│   ├── dsh_index.yaml          # 生成物：154 条插件摘要，只给站内搜索用
 │   └── sources.yaml            # 信源台账（扩充资源时的候选池，三层结构）
 ├── inbox/                      # 待入库条目暂存区（candidates.json + 人工结构化 yaml）
 ├── content/
-│   ├── _index.md               # 根门户首页
-│   ├── blog/                   # 笔记（列表 + 每篇 markdown）
-│   └── free/                   # 拾零集 section
-│       ├── _index.md           # /free/ 首页
-│       ├── submit.md / about.md / disclaimer.md / privacy.md
-│       ├── resources/          # 由脚本生成（gitignore，勿手改）
-│       └── categories/         # 由脚本生成（gitignore，勿手改）
+│   ├── _index.md               # 根门户首页的 front matter
+│   ├── about.md                # 全站「关于本站」
+│   ├── blog/                   # 札记（列表 + 每篇 markdown + tags 总览）
+│   └── free/                   # AI 资源清单 section
+│       ├── _index.md           # /free/ 总览（layout: free-home）
+│       ├── about.md            # 收录说明
+│       ├── resources/          # 由脚本生成（gitignore，勿手改；_index.md 入库）
+│       └── categories/         # 由脚本生成（gitignore，勿手改；_index.md 入库）
 ├── layouts/
-│   ├── index.html              # 根门户首页
-│   ├── free-home.html          # /free/ 首页
-│   ├── blog/                   # 笔记 baseof / 列表 / 文章
+│   ├── _default/baseof.html    # ★ 全站唯一外壳（页头 / 二级导航 / 页脚 / 搜索面板）
+│   ├── index.html              # 门户首页六区块
+│   ├── free-home.html          # /free/ 总览
+│   ├── _default/section.html   # 全部 161 条检索台（服务端渲染筛选项）
+│   ├── blog/                   # 札记列表 / 文章 / 标签总览
 │   ├── resources/single.html   # 资源详情
-│   └── category.html           # 分类页
+│   ├── partials/               # header / footer / section-bar / search-panel / seo / schema…
+│   ├── shortcodes/n.html       # 正文里取数字用（Markdown 不解析 Hugo 模板）
+│   └── index.searchindex.json  # ⌘K 搜索索引
 ├── assets/
-│   ├── css/main.css            # 免费资源站样式
-│   ├── css/blog.css            # 笔记样式
-│   └── js/{theme,filters,modal}.js
-├── static/                     # robots.txt、favicon.svg、ads.txt
+│   ├── css/main.css            # 唯一样式表（13 节，含暗色）
+│   └── js/{site,cards,filters}.js
+├── static/                     # robots.txt、favicon.svg、ads.txt、icons/
 ├── scripts/
 │   ├── dev.py                  # ★ 本地开发服务器（校验+生成+构建+自动刷新）
 │   ├── validate.py             # ★ 数据校验闸门（字段/枚举/slug 查重/域名查重）
 │   ├── gen_resources.py        # YAML → content/free/resources + categories（构建期）
-│   ├── gen_portal_data.py      # 资源 + DSH 插件 → data/portal.yaml
+│   ├── gen_portal_data.py      # 资源 + DSH 插件 → data/portal.yaml + data/dsh_index.yaml
 │   ├── discover.py             # 候选发现：扫 sources.yaml → inbox/candidates.json
 │   ├── ingest.py               # 入库：inbox/*.yaml 校验后追加进 resources.yaml
-│   └── check_urls.py           # 链接失效检测报告（只读）
+│   ├── check_urls.py           # 链接失效检测报告（只读）
+│   ├── og-template.html        # 分享图模板
+│   └── gen_og_image.sh         # 生成 static/og-image.png
 ├── .github/workflows/build.yml # 构建并产出 public/ 产物
 ├── deploy/deploy.sh            # ★ 部署：本地构建 + rsync 同步到阿里云 ECS
 ├── nginx/ai.limzero.com.conf   # Nginx vhost 参考配置（容器内路径）
@@ -121,7 +138,7 @@ python3 scripts/dev.py --no-open       # 不自动开浏览器
 ```
 
 > **为什么不用 `hugo server`？**
-> 本站搜索是「前端基于内嵌 JSON 的纯静态检索」，资源数据由 `gen_resources.py` 从 YAML 生成；`hugo server` 不会自动跑生成器，导致详情页缺失、搜索无数据。`dev.py` 走真实产物路径，**本地搜索、筛选、详情页、404 与线上完全一致**。
+> 本站搜索是「首次打开 ⌘K 时拉 `/search-index.json`」的纯静态检索，索引由 Hugo 构建期生成；资源数据由 `gen_resources.py` 从 YAML 生成；`hugo server` 不会自动跑生成器，导致详情页缺失、搜索无数据。`dev.py` 走真实产物路径，**本地搜索、筛选、详情页、404 与线上完全一致**。
 
 **发布前**建议本地跑一次完整校验：
 

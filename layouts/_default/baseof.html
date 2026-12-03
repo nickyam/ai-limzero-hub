@@ -1,39 +1,54 @@
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  {{- /* title / description / canonical / OG / theme-color 统一在此生成 */}}
-  {{ partial "seo.html" . }}
-  <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
-  {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
-  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
-  {{ $isListingHome := or .IsHome .Params.free_home }}
-  {{ if and site.Params.adsense.enabled (or (not $isListingHome) site.Params.adsense.homePageAds) }}
-  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
-  {{ end }}
-  {{ partial "schema.html" . }}
-
-  {{- /* Auto Ads 默认不在首页加载：列表页广告密度过高（实测 12 个位），
-         既伤导流也拉长页面；详情/分类/静态页照常投放。开关见 config.toml。 */}}
-  {{ if site.Params.adsense.enabled }}
-  {{ if or (not $isListingHome) site.Params.adsense.homePageAds }}
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.Params.adsense.client }}" crossorigin="anonymous"></script>
-  {{ end }}
-  {{ end }}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- /* title / description / canonical / OG / theme-color 统一在 seo.html 生成 */}}
+{{ partial "seo.html" . }}
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+<link rel="alternate" type="application/rss+xml" title="凌零集 · 笔记" href="{{ "blog/index.xml" | absURL }}">
+{{ $css := resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{- /* 列表型页面（门户 / AI 资源清单总览 / 全量检索台）不挂 Auto Ads：
+       这些页广告位密度最高、对导流伤害最大，详情与静态页照常投放。 */}}
+{{ $isListing := or .IsHome .Params.free_home .Params.full_list }}
+{{ if and site.Params.adsense.enabled (or (not $isListing) site.Params.adsense.homePageAds) }}
+<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+{{ end }}
+{{ partial "schema.html" . }}
+{{ if and site.Params.adsense.enabled (or (not $isListing) site.Params.adsense.homePageAds) }}
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.Params.adsense.client }}" crossorigin="anonymous"></script>
+{{ end }}
+<script>
+  // 首屏前定主题，避免深色用户看到闪白。
+  // 顺便打上 js 标记：滚动淡入的初始 opacity:0 只在有 JS 时生效，
+  // 脚本被拦或加载失败时内容照常可见，不会留一片空白。
+  (function(){
+    document.documentElement.classList.add('js');
+    var t = null;
+    try { t = localStorage.getItem('lz-theme'); } catch(e){}
+    if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
 </head>
 <body>
-  {{ partial "header.html" . }}
-  <main class="container">
-    {{ block "main" . }}{{ end }}
-  </main>
-  {{ partial "footer.html" . }}
-
-  <script src="{{ (resources.Get "js/theme.js" | minify | fingerprint).RelPermalink }}" defer></script>
-  {{ if $isListingHome }}
-  <script src="{{ (resources.Get "js/filters.js" | minify | fingerprint).RelPermalink }}" defer></script>
-  <script src="{{ (resources.Get "js/modal.js" | minify | fingerprint).RelPermalink }}" defer></script>
-  {{ end }}
+<div class="topline"></div>
+{{ partial "header.html" . }}
+{{ partial "section-bar.html" . }}
+{{- $wrap := "container" -}}
+{{- if .IsHome }}{{ $wrap = "home" }}{{ end -}}
+{{- if eq .Section "blog" }}{{ $wrap = "narrow" }}{{ end -}}
+<main id="main"{{ if ne $wrap "home" }} class="{{ $wrap }}"{{ end }}>
+{{ block "main" . }}{{ end }}
+</main>
+{{ partial "footer.html" . }}
+{{ partial "search-panel.html" . }}
+<script src="{{ (resources.Get "js/site.js" | minify | fingerprint).RelPermalink }}" defer></script>
+<script src="{{ (resources.Get "js/cards.js" | minify | fingerprint).RelPermalink }}" defer></script>
+{{- if .Params.full_list }}
+<script src="{{ (resources.Get "js/filters.js" | minify | fingerprint).RelPermalink }}" defer></script>
+{{- end }}
 </body>
 </html>

@@ -1,25 +1,32 @@
 {{ define "main" }}
-    <header class="head">
-      <div class="kicker">Notes</div>
-      <h1>{{ .Title }}</h1>
-      <p class="lede">{{ .Params.description }}</p>
-      <p class="lede">不为工具做推荐排序，只记录实际使用中的表现，以及规则的变动。</p>
-    </header>
+{{- $blogName := site.Params.blogName -}}
+<header class="head">
+  <div class="kicker">{{ site.Params.blogEn }}</div>
+  <h1>{{ .Title }}</h1>
+  <p class="lede">{{ .Params.description }}</p>
+  <p class="lede">不为工具做推荐排序，只记录实际使用中的表现，以及规则的变动。</p>
+  <div class="head-actions">
+    <a class="btn ghost" href="{{ "blog/tags/" | relURL }}">全部标签</a>
+    <a class="btn ghost" href="{{ "blog/index.xml" | relURL }}">RSS 订阅</a>
+  </div>
+</header>
 
-    <div class="posts">
-      {{- range .RegularPages.ByDate.Reverse }}
-      <div class="post">
-        <div class="post-top">
-          <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-        </div>
-        <p>{{ with .Params.summary }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 120 }}{{ end }}</p>
-        {{- with .GetTerms "tags" }}
-        <div class="post-tags">{{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</div>
-        {{- end }}
-      </div>
-      {{- else }}
-      <p class="empty">还没有文章。</p>
-      {{- end }}
+<div class="posts">
+  {{- range .RegularPages.ByDate.Reverse }}
+  <div class="post">
+    <div class="post-top">
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
     </div>
+    <p>{{ with .Params.summary }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 120 }}{{ end }}</p>
+    {{- with .GetTerms "tags" }}
+    <div class="post-tags">{{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</div>
+    {{- end }}
+  </div>
+  {{- else }}
+  <p class="empty">还没有札记。</p>
+  {{- end }}
+</div>
+
+<p class="cat-foot">札记里评测的工具，如果已收进<a href="{{ "free/" | relURL }}">{{ site.Params.freeName }}</a>，文末会直接链到对应条目。</p>
 {{ end }}

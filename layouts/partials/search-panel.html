@@ -1,0 +1,14 @@
+{{- /* ⌘K 命令面板：结构固定，条目由 site.js 首次打开时从 /search-index.json 拉取。 */ -}}
+<div class="ov" id="ov"></div>
+<div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="全站搜索">
+  <div class="pal-in">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="palInput" type="text" placeholder="搜资源、插件、笔记，比如「硅基流动」「画布」" aria-label="搜索关键词" autocomplete="off" spellcheck="false">
+    <kbd>Esc</kbd>
+  </div>
+  <div class="pal-list" id="palList" role="listbox" aria-label="搜索结果"></div>
+  <div class="pal-ft">
+    <span>↑↓ 选择</span><span>↵ 打开</span><span>Esc 关闭</span>
+    <span class="cnt" id="palCount"></span>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+{{- /* 在正文里引用构建期数字。
+       Markdown 不会执行 Go 模板，所以「161 条」「154 个」这类会变的数字
+       必须走 shortcode，否则写死在正文里，数据一改就过期。
+
+       用法：{{< n free >}} / {{< n dsh >}} / {{< n dshcats >}} / {{< n notes >}} / {{< n generated >}} / {{< n synced >}} */ -}}
+{{- $k := .Get 0 -}}
+{{- if eq $k "free" }}{{ hugo.Data.portal.free.count }}
+{{- else if eq $k "freecats" }}{{ hugo.Data.portal.free.cats }}
+{{- else if eq $k "dsh" }}{{ hugo.Data.portal.dsh.count }}
+{{- else if eq $k "dshcats" }}{{ hugo.Data.portal.dsh.cats }}
+{{- else if eq $k "notes" }}{{ len (where site.RegularPages "Section" "blog") }}
+{{- else if eq $k "generated" }}{{ hugo.Data.portal.generated }}
+{{- else if eq $k "synced" }}{{ hugo.Data.portal.dsh.synced }}
+{{- else }}?{{ end -}}

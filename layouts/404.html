@@ -1,20 +1,15 @@
 {{ define "main" }}
-<section class="hero small">
-  <h1 class="site-title">404</h1>
-  <p class="slogan">页面走丢了</p>
+{{- $freeName := site.Params.freeName -}}
+<section class="page-hero">
+  <div class="kicker">404</div>
+  <h1>页面走丢了</h1>
+  <p class="lede">你访问的地址不存在，或对应资源已从清单里下架。试试下面的入口。</p>
+  <div class="head-actions">
+    <a class="btn primary big" href="{{ "free/" | relURL }}">回{{ $freeName }}</a>
+    <a class="btn ghost big" href="{{ "free/resources/" | relURL }}">全部资源</a>
+    <a class="btn ghost big" href="{{ "free/categories/" | relURL }}">按分类找</a>
+  </div>
 </section>
 
-<article class="page" style="padding-top:0;">
-  <div class="content" style="text-align:center;">
-    <p>你访问的页面不存在，或对应资源已从数据中下架。</p>
-    <p style="margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-      <a class="btn primary" href="{{ "free/" | relURL }}">返回首页筛选资源</a>
-      <a class="btn ghost" href="{{ "free/resources/" | relURL }}">全部资源总览</a>
-      <a class="btn ghost" href="{{ "free/categories/" | relURL }}">按分类浏览</a>
-    </p>
-    <p style="margin-top:26px;font-size:14px;color:var(--muted);">
-      如果你是从搜索引擎点进来的，说明该资源可能已失效 —— 我们只保留官方仍在提供的免费额度，失效条目会直接下架而不是留着占位。
-    </p>
-  </div>
-</article>
+<p class="cat-foot">如果你是从搜索引擎点进来的，说明该条目可能已失效 —— 清单只保留官方仍在提供的免费额度，失效条目会直接下架，不留占位页。</p>
 {{ end }}

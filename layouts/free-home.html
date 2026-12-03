@@ -1,84 +1,66 @@
 {{ define "main" }}
-<section class="hero">
-  <h1 class="site-title">{{ site.Params.siteName }}</h1>
-  <p class="site-en">{{ site.Params.siteEn }}</p>
-  <p class="slogan">{{ site.Params.slogan }}</p>
-</section>
-
-{{- /* 统计数字在构建期算好直接输出：原来靠 filters.js 注入，
-       JS 执行后整块撑开会把下面所有内容往下推（实测移动端 CLS 0.17→0.22）。 */ -}}
+{{- /* AI 资源清单总览：只负责"选方向"。
+       全量 161 条与 6 个筛选器都在 /free/resources/，两个入口职责分开，
+       不再各自渲染一遍同样的列表（改造前两页分别是 24,996 与 25,052 字）。 */ -}}
 {{- $all := hugo.Data.resources -}}
-{{- $types := slice -}}
-{{- $directN := 0 -}}
-{{- range $all -}}
-  {{- if not (in $types .type) }}{{ $types = $types | append .type }}{{ end -}}
-  {{- if in .access_note "国内可直连" }}{{ $directN = add $directN 1 }}{{ end -}}
-{{- end -}}
-<section class="stats" id="stats">
-  <div class="stat"><b>{{ len $all }}</b><span>有效资源</span></div>
-  <div class="stat"><b>{{ len $types }}</b><span>覆盖分类</span></div>
-  <div class="stat"><b>{{ $directN }}</b><span>国内可直连</span></div>
-</section>
+{{- $free := hugo.Data.portal.free -}}
+{{- $freeName := site.Params.freeName -}}
 
-<nav class="cat-bar" aria-label="按分类浏览">
-  {{ $seen := slice }}
-  {{ range hugo.Data.resources }}
-    {{ if not (in $seen .type) }}
-      {{ $seen = $seen | append .type }}
-      <a class="cat-chip" href="{{ "free/categories/" | relURL }}{{ partial "cat-slug.html" .type }}/">{{ .type }}</a>
-    {{ end }}
-  {{ end }}
-</nav>
-
-<section class="toolbar">
-  <div class="filters">
-    <select id="f-type" aria-label="分类" required></select>
-    <select id="f-realname" aria-label="是否实名" required></select>
-    <select id="f-openai" aria-label="OpenAI 兼容" required></select>
-    <select id="f-direct" aria-label="国内直连" required></select>
-    <select id="f-free" aria-label="免费类型" required></select>
-    <select id="f-credit" aria-label="信用卡要求" required></select>
+<section class="page-hero">
+  <div class="kicker">AI Resource List</div>
+  <h1>{{ $freeName }}</h1>
+  <p class="lede">{{ $free.count }} 条厂商官方开放的免费 AI 资源，逐条标注免费额度、有效期、是否需实名与信用卡、国内能否直连。先按方向挑，或直接进全量检索台按条件筛。</p>
+  <div class="statrow">
+    <div><b>{{ $free.count }}</b><span>条资源</span></div>
+    <div><b>{{ $free.cats }}</b><span>个分类</span></div>
+    <div><b>{{ $free.direct }}</b><span>条国内可直连</span></div>
   </div>
-  <div class="toolbar-search">
-    <input id="search-input" type="search" placeholder="搜索名称 / 模型 / 标签…" autocomplete="off" aria-label="搜索资源">
+  <div class="head-actions">
+    <a class="btn primary big" href="{{ "free/resources/" | relURL }}">查看全部 {{ $free.count }} 条
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a class="btn ghost big" href="{{ "free/categories/" | relURL }}">按分类浏览</a>
   </div>
 </section>
 
-<section class="resource-list" id="resource-list">
-  {{/* heading: h1 -> h2 -> card h3 */}}
-  <h2 class="visually-hidden">全部资源列表</h2>
-  {{ partial "resource-list.html" (dict "items" hugo.Data.resources) }}
+<section class="blk">
+  <div class="blk-hd">
+    <h2>按方向挑</h2>
+    <p>{{ $free.cats }} 类，点进去是该类的全部条目</p>
+    <a class="blk-more" href="{{ "free/resources/" | relURL }}">带筛选的全量列表 →</a>
+  </div>
+  <div class="cat-grid">
+    {{- range $free.pills }}
+    {{- $cat := .name }}
+    {{- $items := where $all "type" $cat }}
+    <a class="cat-card" href="{{ printf "free/categories/%s/" (.slug | urlquery) | relURL }}">
+      <div class="cat-card-head">
+        <h2>{{ $cat }}</h2>
+        <span class="cat-count">{{ .count }}</span>
+      </div>
+      <p class="cat-blurb">{{ partial "cat-blurb.html" $cat }}</p>
+      <p class="cat-sample">{{ range first 3 $items }}{{ .name }} · {{ end }}…</p>
+      <span class="cat-more">查看 {{ .count }} 个 →</span>
+    </a>
+    {{- end }}
+  </div>
 </section>
 
-<div id="no-results" class="no-results" hidden>
-  <p>没有匹配的资源，试试调整筛选或关键词。</p>
-  <button type="button" id="reset-filters" class="btn ghost">清空全部筛选</button>
-</div>
+<section class="blk">
+  <div class="blk-hd">
+    <h2>最近收录</h2>
+    <p>按收录日期倒序</p>
+  </div>
+  <div class="feed">
+    {{- range $free.recent }}
+    <a href="{{ .url | relURL }}">
+      <div class="f-k"><span class="ty res">资源</span><span class="dt">{{ .date | time.Format "01-02" }}</span></div>
+      <div class="f-t"><b>{{ .name }}</b><br><span>{{ .desc }}</span></div>
+      <span class="f-a" aria-hidden="true">→</span>
+    </a>
+    {{- end }}
+  </div>
+</section>
 
-<div id="modal" class="modal hidden" aria-hidden="true">
-  <div class="modal-backdrop" data-close></div>
-  <div class="modal-card" id="modal-card" role="dialog" aria-modal="true"></div>
-</div>
-
-{{ $data := slice }}
-{{ range hugo.Data.resources }}
-  {{ $data = $data | append (dict
-    "slug" (.slug | default (replace .name " " "-"))
-    "name" .name
-    "added_on" (.added_on | default "")
-    "type" .type
-    "model_name" .model_name
-    "free_type" .free_type
-    "quota" .quota
-    "validity" .validity
-    "need_realname" .need_realname
-    "need_credit_card" .need_credit_card
-    "openai_compatible" .openai_compatible
-    "access_note" .access_note
-    "official_url" .official_url
-    "rule_url" .rule_url
-    "remark" .remark
-    "tags" .tags ) }}
-{{ end }}
-<script id="resource-data" type="application/json">{{ $data | jsonify | safeJS }}</script>
+<p class="cat-foot">收录标准与核对方法见 <a href="{{ "free/about/" | relURL }}">收录说明</a>；发现失效或遗漏，见 <a href="{{ "free/submit/" | relURL }}">收录与纠错</a>。</p>
 {{ end }}

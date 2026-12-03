@@ -1,35 +1,95 @@
 {{ define "main" }}
-{{- /* 全部资源总览：与首页刻意差异化 —— 首页是「时间排序 + 筛选搜索」，
-       本页是「按分类分组通读」。避免两页内容 100% 重复被判重复内容。 */ -}}
+{{- /* 全量检索台：唯一列出全部 161 条的地方。
+       6 个筛选器的 <option> 在构建期渲染出来（改造前靠 JS 注入，无 JS 时是一排空框），
+       filters.js 只负责过滤，不再生成 DOM。 */ -}}
 {{- $all := hugo.Data.resources -}}
-{{- $groups := slice -}}
-{{- range $t := (slice "大模型API" "AI编程助手" "AI推理工具" "免费API" "云服务器·容器" "静态托管" "存储·CDN" "后端·数据库" "向量数据库") -}}
-  {{- $items := where $all "type" $t -}}
-  {{- if $items }}{{ $groups = $groups | append (dict "type" $t "items" $items) }}{{ end -}}
+{{- $freeName := site.Params.freeName -}}
+
+{{- /* 各维度的取值集合，按出现顺序去重 */ -}}
+{{- $types := slice -}}
+{{- $freeTypes := slice -}}
+{{- $realnames := slice -}}
+{{- $credits := slice -}}
+{{- $openais := slice -}}
+{{- $directs := slice -}}
+{{- range $all -}}
+  {{- if not (in $types .type) }}{{ $types = $types | append .type }}{{ end -}}
+  {{- if not (in $freeTypes .free_type) }}{{ $freeTypes = $freeTypes | append .free_type }}{{ end -}}
+  {{- if not (in $realnames .need_realname) }}{{ $realnames = $realnames | append .need_realname }}{{ end -}}
+  {{- if not (in $credits .need_credit_card) }}{{ $credits = $credits | append .need_credit_card }}{{ end -}}
+  {{- if not (in $openais .openai_compatible) }}{{ $openais = $openais | append .openai_compatible }}{{ end -}}
+  {{- $d := cond (in .access_note "国内可直连") "是" "否" -}}
+  {{- if not (in $directs $d) }}{{ $directs = $directs | append $d }}{{ end -}}
 {{- end -}}
 
-<section class="hero small">
-  <h1 class="site-title">{{ .Title }}</h1>
-  <p class="slogan">共 {{ len $all }} 个资源，按 {{ len $groups }} 个分类分组</p>
+<section class="page-hero">
+  <div class="kicker">{{ $freeName }} · 全量</div>
+  <h1>全部 {{ len $all }} 条资源</h1>
+  <p class="lede">按分类、免费类型、实名、信用卡、国内直连、OpenAI 兼容六个维度组合筛选，也可以直接搜名称、模型与标签。</p>
 </section>
 
-<nav class="anchor-bar" aria-label="跳转到分类">
-  {{- range $groups }}
-  <a href="#g-{{ partial "cat-slug.html" .type }}">{{ .type }} <em>{{ len .items }}</em></a>
-  {{- end }}
-</nav>
-
-{{- range $groups }}
-<section class="group-block" id="g-{{ partial "cat-slug.html" .type }}">
-  <h2 class="group-title">
-    <a href="{{ "free/categories/" | relURL }}{{ partial "cat-slug.html" .type }}/">{{ .type }}</a>
-    <span class="group-count">{{ len .items }} 个</span>
-  </h2>
-  <div class="resource-list">
-    {{ partial "resource-list.html" (dict "items" .items) }}
+<section class="toolbar">
+  <div class="filters">
+    <select id="f-type" aria-label="分类">
+      <option value="">全部分类</option>
+      {{- range $types }}<option value="{{ . }}">{{ . }}</option>{{ end }}
+    </select>
+    <select id="f-free" aria-label="免费类型">
+      <option value="">免费类型</option>
+      {{- range $freeTypes }}<option value="{{ . }}">{{ . }}</option>{{ end }}
+    </select>
+    <select id="f-realname" aria-label="是否需实名">
+      <option value="">实名要求</option>
+      {{- range $realnames }}<option value="{{ . }}">{{ . }}</option>{{ end }}
+    </select>
+    <select id="f-credit" aria-label="信用卡要求">
+      <option value="">信用卡要求</option>
+      {{- range $credits }}<option value="{{ . }}">{{ . }}</option>{{ end }}
+    </select>
+    <select id="f-direct" aria-label="国内是否可直连">
+      <option value="">国内直连</option>
+      {{- range $directs }}<option value="{{ . }}">{{ . }}</option>{{ end }}
+    </select>
+    <select id="f-openai" aria-label="是否 OpenAI 兼容">
+      <option value="">OpenAI 兼容</option>
+      {{- range $openais }}<option value="{{ . }}">{{ . }}</option>{{ end }}
+    </select>
+  </div>
+  <div class="toolbar-search">
+    <input id="search-input" type="search" placeholder="搜索名称 / 模型 / 标签…" autocomplete="off" aria-label="搜索资源">
   </div>
 </section>
-{{- end }}
 
-<p class="cat-foot">需要按额度 / 实名 / 信用卡 / 直连条件筛选，请回<a href="{{ "free/" | relURL }}">首页</a>使用筛选器。</p>
+<p class="filter-note" id="filter-note">共 {{ len $all }} 条</p>
+
+<section class="resource-list" id="resource-list">
+  <h2 class="visually-hidden">资源列表</h2>
+  {{ partial "resource-list.html" (dict "items" $all) }}
+</section>
+
+<div id="no-results" class="no-results" hidden>
+  <p>没有匹配的资源，试试调整筛选或关键词。</p>
+  <button type="button" id="reset-filters" class="btn ghost">清空全部筛选</button>
+</div>
+
+{{- /* 筛选与搜索走这份 JSON：卡片上不再各背一份搜索文本，省约 60KB DOM。
+       只在全量页输出，其他页面的卡片点击直接进详情页（assets/js/cards.js）。 */ -}}
+{{ $data := slice }}
+{{ range $all }}
+  {{ $data = $data | append (dict
+    "slug" (.slug | default (replace .name " " "-"))
+    "name" .name
+    "added_on" (.added_on | default "")
+    "type" .type
+    "model_name" .model_name
+    "free_type" .free_type
+    "quota" .quota
+    "validity" .validity
+    "need_realname" .need_realname
+    "need_credit_card" .need_credit_card
+    "openai_compatible" .openai_compatible
+    "access_note" .access_note
+    "tags" .tags ) }}
+{{ end }}
+<script id="resource-data" type="application/json">{{ $data | jsonify | safeJS }}</script>
 {{ end }}

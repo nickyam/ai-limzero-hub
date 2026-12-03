@@ -1,6 +1,7 @@
 free:
   count: 161
   cats: 9
+  direct: 60
   hint: 以下条目均无需实名认证、无需绑定信用卡，中国大陆可直接访问。
   pills:
   - name: 大模型API
@@ -47,8 +48,24 @@ free:
     slug: pexels-api
     type: 免费API
     desc: 免费 API Key 默认每小时 200 次、每月 20,000 次请求，可商用免署名；在应用内标注来源可申请提额（以官网为…
+  recent:
+  - name: 云知声 U Plan
+    url: free/resources/unisound-uplan/
+    label: 大模型API
+    desc: Free 档 ¥0/月，每周 2,500 积分（另 5 小时动态窗口 500 积分），覆盖 U2-Flash / U2-Med…
+    date: '2026-11-17'
+  - name: 商汤日日新 SenseNova Token Plan
+    url: free/resources/sensenova-token-plan/
+    label: 大模型API
+    desc: Free 公测档 ¥0/月，每模型每 5 小时 1,500 次调用（特殊模型除外），最多 20 个 API Key…
+    date: '2026-11-06'
+  - name: 美团 LongCat API 开放平台
+    url: free/resources/longcat-api/
+    label: 大模型API
+    desc: 官方开放平台提供每日免费 Token 额度、按自然日刷新；官方 ChangeLog 记载额度可经有效反馈提升…
+    date: '2026-11-06'
 dsh:
-  count: 155
+  count: 154
   cats: 13
   pills:
   - name: 工具与能力
@@ -107,3 +124,36 @@ dsh:
     id: dsh-pocket
     label: 移动端与远程
     desc: 把 DSH 装进口袋：电脑上跑 dsh web，装好插件后手机扫个二维码就能实时看到并操控电脑上的同一个界面——…
+  recent:
+  - name: dsh-drawai（右栏可编辑画布）
+    url: dsh/plugins/dsh-drawai/
+    label: 视觉与设计
+    desc: 在 DSH 右侧栏放一块可编辑画布，画布文件 .drawai 存在当前工作区里，人在界面拖的框和模型在对话里改的是同一份文件——…
+    date: '2026-12-02'
+  - name: DeepSec
+    url: dsh/plugins/deepsec/
+    label: 安全与治理
+    desc: DeepSec（前 VibeGuard）是 AI 安全攻防一体平台，将 Shield（AI 生成代码安全审计）与 Spear（授…
+    date: '2026-11-30'
+  - name: dsh-computer-use-win（Windows 桌面操控）
+    url: dsh/plugins/dsh-computer-use-win/
+    label: 工具与能力
+    desc: 让 DSH 看懂并操作真实的 Windows 桌面：找到按钮与输入框、读出屏幕文字、点击打字、切换管理窗口…
+    date: '2026-11-30'
+  - name: dsh-desktop（dataelement）
+    url: dsh/plugins/dsh-desktop-dataelement/
+    label: 界面与体验
+    desc: DSH Desktop by Dataelem（DSH 客户端）是 Dataelem 团队基于 DeepSeek Harness…
+    date: '2026-11-30'
+  - name: DSH Go（Android 客户端）
+    url: dsh/plugins/dsh-go/
+    label: 移动端与远程
+    desc: 把 DSH 搬到 Android 手机上的第三方客户端：App 内装好 PRoot 版 Ubuntu + Node.js + D…
+    date: '2026-11-30'
+  - name: dsh-mnemon（可组合记忆）
+    url: dsh/plugins/dsh-mnemon/
+    label: 记忆与知识
+    desc: 给 DSH 的分层、可组合记忆系统：偏好与工作事实常驻，项目文档与长期证据按需检索，每轮能看到用了哪些记忆…
+    date: '2026-11-30'
+  synced: '2026-12-02'
+generated: '2026-12-03'

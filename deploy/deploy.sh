@@ -8,9 +8,11 @@
 #
 # 【2026-12-03 起：单 Hugo 站，根域直接托管】
 #   /              ← 门户首页（layouts/index.html）
-#   /free/         ← 拾零集（content/free/）
-#   /blog/         ← 笔记（content/blog/）
+#   /free/         ← AI 资源清单（content/free/）：总览、分类、全部条目
+#   /blog/         ← 札记（content/blog/）：长文与心得
+#   /about/        ← 关于本站（content/about.md）
 #   /dsh/          ← DSH 插件图谱（dsh-plugin-hub 仓库单独部署，本脚本不碰）
+#   /search-index.json ← ⌘K 站内搜索索引（Hugo 自定义输出格式生成）
 #
 # 构建产物 public/ 整体同步到站点根；--delete 只清理本站产物，
 # 必须用 rsync filter 保护 dsh/，否则会删掉另一个仓库的子站。
@@ -128,8 +130,30 @@ check "/"                200
 check "/free/"           200
 check "/blog/"           200
 check "/blog/tags/"      200
+check "/about/"          200
+check "/search-index.json" 200
 check "/dsh/"            200
 check "/sitemap.xml"     200
 check "/robots.txt"      200
 check "/ads.txt"         200
 check "/resources/"      301
+check "/blog/index.xml"  200
+
+# /about/ 必须直出（旧 nginx 的 301 正则曾把它打到 /free/about/），单独验证一次
+ABOUT_IP="${REMOTE_IP:-}"
+if [ -n "${ABOUT_IP}" ]; then
+  ABOUT_LOC=$(curl -sS -o /dev/null -w '%{redirect_url}' --max-time 15 \
+    --resolve "${DOMAIN}:443:${ABOUT_IP}" "https://${DOMAIN}/about/" 2>/dev/null || true)
+else
+  ABOUT_LOC=$(curl -sS -o /dev/null -w '%{redirect_url}' --max-time 15 \
+    "https://${DOMAIN}/about/" 2>/dev/null || true)
+fi
+[ -z "${ABOUT_LOC}" ] && log "✅ /about/ 未跳转" || log "⚠️  /about/ 被跳转到 ${ABOUT_LOC}（检查 nginx 旧路径 301 正则是否仍含 about）"
+
+# 搜索索引的缓存头（期望 max-age=300）
+if [ -n "${ABOUT_IP}" ]; then
+  SI_HDR=$(curl -sSI --max-time 15 --resolve "${DOMAIN}:443:${ABOUT_IP}" "https://${DOMAIN}/search-index.json" 2>/dev/null | tr -d '\r' | grep -i '^cache-control' || true)
+else
+  SI_HDR=$(curl -sSI --max-time 15 "https://${DOMAIN}/search-index.json" 2>/dev/null | tr -d '\r' | grep -i '^cache-control' || true)
+fi
+log "search-index.json ${SI_HDR:-（无 Cache-Control 头）}"

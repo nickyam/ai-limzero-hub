@@ -1,0 +1,42 @@
+{{- /* 全站搜索索引：/search-index.json
+       由 assets/js/site.js 在首次打开 ⌘K 面板时拉取。
+       条目结构：t=类型 n=名称 m=副标 u=地址 k=关键词（供模糊匹配）
+
+       资源与札记在构建期从 Hugo 取，插件来自 data/dsh_index.yaml（另一仓库的数据源）。
+       政策页与插件图谱的静态页手写，数量很少，不会漂。 */ -}}
+{{- $out := slice -}}
+{{- $freeName := site.Params.freeName -}}
+{{- $dshName := site.Params.dshName -}}
+{{- $blogName := site.Params.blogName -}}
+
+{{- $out = $out | append (dict "t" "板块" "n" $freeName "m" (printf "%d 条 / %d 类" hugo.Data.portal.free.count hugo.Data.portal.free.cats) "u" ("free/" | relURL) "k" "free 资源 清单 免费 额度 白嫖 list") -}}
+{{- $out = $out | append (dict "t" "板块" "n" $dshName "m" (printf "%d 个 / %d 类" hugo.Data.portal.dsh.count hugo.Data.portal.dsh.cats) "u" "/dsh/" "k" "dsh 插件 图谱 deepseek harness atlas") -}}
+{{- $out = $out | append (dict "t" "板块" "n" $blogName "m" (printf "%d 篇" (len (where site.RegularPages "Section" "blog"))) "u" ("blog/" | relURL) "k" "blog 札记 笔记 长文 notes") -}}
+
+{{- range hugo.Data.resources }}
+  {{- $k := slice .name (.model_name | default "") (.type | default "") (.free_type | default "") (delimit (.tags | default slice) " ") }}
+  {{- $out = $out | append (dict "t" "资源" "n" .name "m" (.type | default "") "u" (printf "free/resources/%s/" .slug | relURL) "k" (delimit $k " ")) }}
+{{- end }}
+
+{{- range hugo.Data.dsh_index }}
+  {{- $out = $out | append (dict "t" "插件" "n" .title "m" (.label | default "") "u" (printf "dsh/plugins/%s/" .id) "k" (printf "%s %s %s" .title (.label | default "") (.desc | default ""))) }}
+{{- end }}
+
+{{- range where site.RegularPages "Section" "blog" }}
+  {{- $k := slice .Title (.Params.summary | default "") (delimit (.Params.tags | default slice) " ") }}
+  {{- $out = $out | append (dict "t" "札记" "n" .Title "m" (.Date.Format "2006-01-02") "u" .RelPermalink "k" (delimit $k " ")) }}
+{{- end }}
+
+{{- range slice
+  (dict "n" "关于本站" "u" ("about/" | relURL) "k" "about 关于 本站 谁做的")
+  (dict "n" "收录与纠错" "u" ("free/submit/" | relURL) "k" "submit 收录 纠错 反馈 提交")
+  (dict "n" "隐私与广告" "u" ("free/privacy/" | relURL) "k" "privacy 隐私 广告 adsense cookie")
+  (dict "n" "免责声明" "u" ("free/disclaimer/" | relURL) "k" "disclaimer 免责 声明")
+  (dict "n" "收录说明" "u" ("free/about/" | relURL) "k" "free about 收录 标准 核对")
+  (dict "n" "资源分类总览" "u" ("free/categories/" | relURL) "k" "categories 分类 总览")
+  (dict "n" "全部资源" "u" ("free/resources/" | relURL) "k" "全部 检索 筛选 搜索")
+  (dict "n" "札记标签" "u" ("blog/tags/" | relURL) "k" "tags 标签 全部")
+-}}
+  {{- $out = $out | append (dict "t" "页面" "n" .n "m" "" "u" .u "k" .k) }}
+{{- end }}
+{{- $out | jsonify }}

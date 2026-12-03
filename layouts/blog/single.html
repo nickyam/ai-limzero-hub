@@ -1,17 +1,50 @@
 {{ define "main" }}
-    <header class="head">
-      <div class="kicker"><a href="{{ "blog/" | relURL }}" style="color:inherit;text-decoration:none">笔记</a></div>
-      <h1>{{ .Title }}</h1>
-      <div class="meta">
-        <span>{{ .Date.Format "2006 年 1 月 2 日" }}</span>
-        {{- $min := div (countrunes (.Content | plainify)) 400 -}}
-        {{- if lt $min 1 }}{{ $min = 1 }}{{ end }}
-        <span class="dot">·</span><span>约 {{ $min }} 分钟</span>
-        {{- range .GetTerms "tags" }}<a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
-      </div>
-    </header>
+{{- $blogName := site.Params.blogName -}}
+{{- $freeName := site.Params.freeName -}}
+<header class="head">
+  <div class="kicker"><a href="{{ "blog/" | relURL }}">{{ $blogName }}</a></div>
+  <h1>{{ .Title }}</h1>
+  <div class="meta">
+    <span>{{ .Date.Format "2006 年 1 月 2 日" }}</span>
+    {{- $min := div (countrunes (.Content | plainify)) 400 -}}
+    {{- if lt $min 1 }}{{ $min = 1 }}{{ end }}
+    <span class="dot">·</span><span>约 {{ $min }} 分钟</span>
+    {{- range .GetTerms "tags" }}<a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+  </div>
+</header>
 
-    <article class="prose">
+<article class="prose">
 {{ .Content }}
-    </article>
+</article>
+
+{{- /* 同类资源：札记在 front matter 用 related_cat 指向清单里的分类。
+       只做分类级关联，不对具体工具做关键词匹配——札记里的工具本轮还没收进清单，
+       硬凑链接会变成假关联。 */ -}}
+{{- with .Params.related_cat }}
+{{- $cat := . }}
+{{- $items := first 6 (where hugo.Data.resources "type" $cat) }}
+{{- with $items }}
+<section class="related">
+  <h2>{{ $freeName }}里同类的免费资源</h2>
+  <ul class="related-list">
+    {{ range . }}
+    <li>
+      <a href="{{ printf "free/resources/%s/" .slug | relURL }}">{{ .name }}</a>
+      <span class="related-meta">{{ .free_type }}</span>
+    </li>
+    {{ end }}
+  </ul>
+  <p class="related-more"><a href="{{ printf "free/categories/%s/" (partial "cat-slug.html" $cat | urlquery) | relURL }}">查看全部「{{ $cat }}」→</a></p>
+</section>
+{{- end }}
+{{- end }}
+
+<nav class="related">
+  <h2>继续逛</h2>
+  <ul class="related-list">
+    <li><a href="{{ "blog/" | relURL }}">全部{{ $blogName }}</a></li>
+    <li><a href="{{ "free/" | relURL }}">{{ $freeName }}</a></li>
+    <li><a href="/dsh/">{{ site.Params.dshName }}</a></li>
+  </ul>
+</nav>
 {{ end }}

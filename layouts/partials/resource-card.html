@@ -1,10 +1,7 @@
 {{ $direct := in .access_note "国内可直连" }}
 {{ $href := printf "free/resources/%s/" .slug | relURL }}
 {{ $name := .name | default "" }}
-{{ $model := .model_name | default "" }}
 {{ $type := .type | default "" }}
-{{ $remark := .remark | default "" }}
-{{ $tags := .tags | default slice }}
 {{ $added := .added_on | default "" }}
 {{ $newDays := int (site.Params.newDays | default 30) }}
 {{/* Hugo 0.139 的 mul 返回 int64，而 now.AddDate 的第三个参数必须是 Go int；
@@ -15,12 +12,12 @@
      抓不到的不留空位，退回首字母色块，避免 161 张卡出现破图 */}}
 {{ $icon := printf "static/icons/%s.png" .slug }}
 {{ $letter := substr $name 0 1 }}
-{{/* 不在 DOM 里重复一份搜索文本：161 张卡各带一份 name+model+tags+remark，
-   单这一项就占约 60KB HTML。搜索改为在 filters.js 里用 #resource-data 的 JSON 匹配。 */}}
-<article class="card" data-slug="{{ .slug }}" data-type="{{ .type }}"
+{{/* 卡片整体可点：data-href 由 assets/js/cards.js 读取后跳详情页。
+     不再用弹窗——弹窗要额外背一份 60KB 的 JSON，而详情页信息更全、可被索引。 */}}
+<article class="card" data-slug="{{ .slug }}" data-href="{{ $href }}" data-type="{{ .type }}"
   data-realname="{{ .need_realname }}" data-credit="{{ .need_credit_card }}" data-openai="{{ .openai_compatible }}"
   data-direct="{{ if $direct }}true{{ else }}false{{ end }}" data-free="{{ .free_type }}"
-  data-added="{{ $added }}" tabindex="0" role="button"
+  data-added="{{ $added }}" tabindex="0" role="link"
   aria-label="查看 {{ .name }} 详情">
   <div class="card-head">
     <h3 class="card-title">
@@ -28,18 +25,16 @@
         <img class="card-logo" src="{{ "icons/" | relURL }}{{ .slug }}.png" alt="" width="20" height="20" loading="lazy" decoding="async">
       {{- else -}}
         <span class="card-logo-letter" aria-hidden="true">{{ $letter }}</span>
-      {{- end }}
+      {{- end -}}
       <a class="card-title-link" href="{{ $href }}">{{ .name }}</a>
     </h3>
     {{ if $isNew }}<span class="tag new" title="{{ $added }} 收录">NEW</span>{{ end }}
   </div>
   <div class="card-meta">
-    <span class="tag type"><a href="{{ "free/categories/" | relURL }}{{ partial "cat-slug.html" .type }}/">{{ .type }}</a></span>
+    <span class="tag type"><a href="{{ printf "free/categories/%s/" (partial "cat-slug.html" .type | urlquery) | relURL }}">{{ .type }}</a></span>
     <span class="tag free">{{ .free_type }}</span>
   </div>
-  <div class="card-quota-row">
-    <p class="card-quota">{{ .quota }}</p>
-  </div>
+  <p class="card-quota">{{ .quota }}</p>
   <p class="card-access">🌐 {{ .access_note }}</p>
   <div class="card-req">
     {{ if eq .need_realname "否" }}<span class="tag req ok">免实名</span>{{ else if eq .need_realname "是" }}<span class="tag req warn">需实名</span>{{ end }}
@@ -49,8 +44,8 @@
     {{ range .tags }}<span class="tag">{{ . }}</span>{{ end }}
   </div>
   <div class="card-actions">
-    <a class="btn primary" href="{{ .official_url }}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">官方领取 ↗</a>
-    <a class="btn ghost" href="{{ .rule_url }}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">规则 ↗</a>
-    <a class="btn link" href="{{ $href }}" onclick="event.stopPropagation()">详情 →</a>
+    <a class="btn primary" href="{{ .official_url }}" target="_blank" rel="noopener noreferrer nofollow">官方领取 ↗</a>
+    <a class="btn ghost" href="{{ .rule_url }}" target="_blank" rel="noopener noreferrer nofollow">规则 ↗</a>
+    <a class="btn link" href="{{ $href }}">详情 →</a>
   </div>
 </article>

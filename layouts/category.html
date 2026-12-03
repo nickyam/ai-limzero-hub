@@ -1,14 +1,21 @@
 {{ define "main" }}
 {{- $cat := .Params.category -}}
 {{- $items := where hugo.Data.resources "type" $cat -}}
+{{- $freeName := site.Params.freeName -}}
 <nav class="breadcrumb">
-  <a href="{{ "free/" | relURL }}">首页</a> / <a href="{{ "free/categories/" | relURL }}">全部分类</a> / <span>{{ $cat }}</span>
+  <a href="{{ "" | relURL }}">凌零集</a> / <a href="{{ "free/" | relURL }}">{{ $freeName }}</a> / <a href="{{ "free/categories/" | relURL }}">分类</a> / <span>{{ $cat }}</span>
 </nav>
 
-<section class="hero small">
-  <h1 class="site-title">{{ .Title }}</h1>
-  <p class="slogan">{{ partial "cat-blurb.html" $cat }}</p>
-  <p class="cat-meta">共 {{ len $items }} 个资源 · <a href="{{ "free/resources/" | relURL }}">查看全部 {{ len hugo.Data.resources }} 个</a></p>
+<section class="page-hero">
+  <h1>{{ .Title }}</h1>
+  <p class="lede">{{ partial "cat-blurb.html" $cat }}</p>
+  <div class="statrow">
+    <div><b>{{ len $items }}</b><span>条资源</span></div>
+  </div>
+  <div class="head-actions">
+    <a class="btn ghost" href="{{ "free/resources/" | relURL }}">在检索台里筛 →</a>
+    <a class="btn ghost" href="{{ "free/categories/" | relURL }}">全部分类</a>
+  </div>
 </section>
 
 <section class="resource-list">

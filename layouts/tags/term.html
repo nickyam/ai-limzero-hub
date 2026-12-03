@@ -1,22 +1,24 @@
-{{ partial "blog/doc-start.html" . }}
-    <header class="head">
-      <div class="kicker"><a href="{{ "blog/" | relURL }}" style="color:inherit;text-decoration:none">笔记</a> · 标签</div>
-      <h1>{{ .Title }}</h1>
-      <p class="lede">「{{ .Title }}」标签下的 {{ len .Pages }} 篇笔记。</p>
-    </header>
+{{ define "main" }}
+{{- $blogName := site.Params.blogName -}}
+<header class="head">
+  <div class="kicker"><a href="{{ "blog/" | relURL }}">{{ $blogName }}</a> · 标签</div>
+  <h1>{{ .Title }}</h1>
+  <p class="lede">「{{ .Title }}」标签下的 {{ len .Pages }} 篇札记。</p>
+  <div class="head-actions"><a class="btn ghost" href="{{ "blog/tags/" | relURL }}">全部标签</a></div>
+</header>
 
-    <div class="posts">
-      {{- range .Pages.ByDate.Reverse }}
-      <div class="post">
-        <div class="post-top">
-          <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-        </div>
-        <p>{{ with .Params.summary }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 120 }}{{ end }}</p>
-        {{- with .GetTerms "tags" }}
-        <div class="post-tags">{{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</div>
-        {{- end }}
-      </div>
-      {{- end }}
+<div class="posts">
+  {{- range .Pages.ByDate.Reverse }}
+  <div class="post">
+    <div class="post-top">
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
     </div>
-{{ partial "blog/doc-end.html" . }}
+    <p>{{ with .Params.summary }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 120 }}{{ end }}</p>
+    {{- with .GetTerms "tags" }}
+    <div class="post-tags">{{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</div>
+    {{- end }}
+  </div>
+  {{- end }}
+</div>
+{{ end }}

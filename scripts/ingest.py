@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""拾零集 · 入库（流水线第④关）
+"""凌零集 · AI 资源清单 · 入库（流水线第④关）
 
 把人工/AI 结构化好的候选条目（inbox/*.yaml）合并进 data/resources.yaml。
 

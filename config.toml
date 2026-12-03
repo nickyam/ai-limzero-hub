@@ -1,14 +1,14 @@
 baseURL = "https://ai.limzero.com/"
 locale = "zh-CN"
-title = "拾零集 | Limzero Free Hub"
+title = "凌零集 · Limzero AI Hub"
 # 不用 enableGitInfo：content/free/resources/ 与 content/free/categories/ 是脚本产物、
 # 已被 .gitignore 忽略，Hugo 取不到 git 时间会把 date 清零（实测 0001-01-01）。
-# sitemap 的 <lastmod> 改由 scripts/gen_resources.py 写进 front matter，见该脚本。
+# sitemap 的 <lastmod> 由 scripts/gen_resources.py 写进 front matter，见该脚本。
 enableGitInfo = false
 # 不在页面里输出 <meta name=generator content="Hugo ...">，避免暴露站点技术栈。
 disableHugoGeneratorInject = true
 
-# 资源分类不再走 Hugo taxonomy：分类页是 content/free/categories/ 下的实体页面，
+# 资源分类不走 Hugo taxonomy：分类页是 content/free/categories/ 下的实体页面，
 # 模板直接读 data/resources.yaml。这里只保留笔记的 tags，用于生成 /blog/tags/。
 [taxonomies]
   tag = "tags"
@@ -18,22 +18,36 @@ disableHugoGeneratorInject = true
   tags = "/blog/tags/:slug/"
 
 [params]
-  siteName = "拾零集"
-  siteEn = "Limzero Free Hub"
-  slogan = "免费大模型API · Token额度 · AI算力与托管资源导航"
+  # 站点（门户）身份：页头品牌与页脚都读这两个
+  siteName = "凌零集"
+  siteEn = "Limzero AI Hub"
+  # 三个板块名：清单（有什么）/ 图谱（装哪个）/ 札记（用下来怎么想）
+  # 「札记」取的是"读与用之后写下的心得"，长文体，不与清单和图谱抢同一件事；
+  # 不用「实测」是因为它把内容说窄了——札记里有判断，也有和条目重叠的部分。
+  # 改名只动这里，页头、页脚、标题、面包屑全部跟着变。
+  freeName = "AI 资源清单"
+  freeEn = "AI Resource List"
+  blogName = "札记"
+  blogEn = "Notes"
+  # 插件图谱由 dsh-plugin-hub 仓库部署，名字写在这里只为页头页脚一致
+  dshName = "DSH 插件图谱"
+  slogan = "AI 资源清单 · DSH 插件图谱 · 札记"
   # 新收录条目显示 NEW 徽章的天数窗口（构建时按 now 计算，过期自动消失）
   newDays = 30
+  # ICP 备案号：直接用 limzero.com 主站的号。ai.limzero.com 是已备案主域下的子域，
+  # 且解析到同一台阿里云 ECS，按工信部口径由主域备案覆盖；大陆主机必须悬挂并链回
+  # beian.miit.gov.cn。换服务器到境外或换主域时，这一行要跟着改。
+  icp = "浙ICP备2023026603号-1"
 
 # Google AdSense（Auto Ads 自动投放）
 # 站点需在 AdSense 后台添加 ai.limzero.com 并通过审核、开启 Auto Ads 后广告才展示
 [params.adsense]
   enabled = true
   client = "ca-pub-7114121088728794"
-  # 首页是否也加载 Auto Ads。
-  # 实测（2026-11-21，真实移动 UA）首页被自动插入 12 个广告位：首屏 1 个 390px +
-  # 列表里每 3 张卡 1 个 268px，先把首张资源卡推到 797px，整页更是拉到 5 万 px。
-  # 列表页广告单价低、对导流伤害大，默认只在内容页（详情/分类/静态页）投放。
-  # 想恢复首页广告：改成 true，并建议同时到 AdSense 后台把「页内广告」密度调低。
+  # 列表型页面（门户首页 / AI 资源清单总览 / 全量检索台）是否也加载 Auto Ads。
+  # 实测首页被自动插入 12 个广告位：首屏 1 个 390px + 列表里每 3 张卡 1 个 268px，
+  # 把首张资源卡推到 797px，整页拉到 5 万 px。列表页广告单价低、对导流伤害大，
+  # 默认只在内容页（详情/分类/静态页）投放。
   homePageAds = false
 
 [markup]
@@ -41,5 +55,14 @@ disableHugoGeneratorInject = true
     [markup.goldmark.renderer]
       unsafe = true
 
+# 全站搜索索引：门户首页额外输出一份 /search-index.json，
+# 由 assets/js/site.js 在打开 ⌘K 面板时拉取（161 资源 + 154 插件 + 笔记 + 政策页）。
+[outputFormats.SearchIndex]
+  mediaType = "application/json"
+  baseName = "search-index"
+  isPlainText = true
+  notAlternative = true
+
 [outputs]
-  home = ["HTML"]
+  home = ["HTML", "SearchIndex"]
+  section = ["HTML", "RSS"]

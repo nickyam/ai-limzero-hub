@@ -14,9 +14,11 @@ Hugo 读不到；这里在构建前把两个数据源汇成一份 data/portal.ya
 """
 
 import argparse
+import json
 import re
 import sys
 from collections import Counter
+from datetime import date
 from pathlib import Path
 
 import yaml
@@ -25,6 +27,9 @@ REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "data" / "resources.yaml"
 FEATURED = REPO / "data" / "featured.yaml"
 OUT = REPO / "data" / "portal.yaml"
+# 插件全量索引：门户首页只用得到精选与最近更新，但 ⌘K 全站搜索要能搜到全部 154 个。
+# 单独一份，避免把 portal.yaml 撑到近千行、也避免模板为了搜索去解析首页数据。
+DSH_INDEX = REPO / "data" / "dsh_index.yaml"
 
 
 def slugify(s):
@@ -66,6 +71,10 @@ def load_plugins(dsh_dir):
 
     plugins = {}
     for f in sorted(plug_dir.glob("*.md")):
+        # _index.md 是 section 首页，不是插件条目。不跳过它，插件数会永久多算 1
+        # （首页写 155、/dsh/ 写 154、13 个分类相加 154，就是这个 1 造成的）。
+        if f.name.startswith("_"):
+            continue
         text = f.read_text(encoding="utf-8")
         if not text.startswith("---"):
             continue
@@ -86,6 +95,7 @@ def load_plugins(dsh_dir):
             "desc": fm.get("description") or p.get("summary") or "",
             "cat": cats[0] if cats else "",
             "label": labels.get(cats[0], cats[0]) if cats else "",
+            "date": str(fm.get("lastmod") or fm.get("date") or ""),
         }
     return plugins
 
@@ -95,6 +105,19 @@ def pills(counter):
         {"name": name, "slug": slugify(name), "count": n}
         for name, n in counter.most_common()
     ]
+
+
+def synced_at(dsh_dir):
+    """插件库自己记的 GitHub 同步时间（data/derived.json → stats.gh_synced_at）。
+    取不到就返回空串，页脚只显示本站的构建日期。"""
+    f = dsh_dir / "data" / "derived.json"
+    if not f.is_file():
+        return ""
+    try:
+        stats = json.loads(f.read_text(encoding="utf-8")).get("stats") or {}
+    except (json.JSONDecodeError, OSError):
+        return ""
+    return str(stats.get("gh_synced_at") or "")[:10]
 
 
 def main():
@@ -129,6 +152,27 @@ def main():
     plug_labels = {p["cat"]: p["label"] for p in plugins.values() if p["cat"]}
     plug_cats = len(plug_counts)
 
+    # 国内可直连：首页数字之一，按 access_note 里的口径统计，不在模板里重复算
+    direct = sum(1 for x in resources if "国内可直连" in (x.get("access_note") or ""))
+
+    # 最近更新：资源按 added_on、插件按 lastmod 各取 6 条，首页再把两块和札记混排。
+    # 日期统一成 YYYY-MM-DD 字符串，模板里才能用 sort 按字符串倒序。
+    def day(v):
+        s = str(v or "").strip()
+        return s[:10] if s else ""
+
+    res_recent = sorted(
+        (x for x in resources if day(x.get("added_on"))),
+        key=lambda x: day(x.get("added_on")),
+        reverse=True,
+    )[:6]
+
+    plug_recent = sorted(
+        (p for p in plugins.values() if day(p.get("date"))),
+        key=lambda p: day(p.get("date")),
+        reverse=True,
+    )[:6]
+
     zero_gate = all(
         x.get("need_realname") == "否"
         and x.get("need_credit_card") == "否"
@@ -142,6 +186,7 @@ def main():
         "free": {
             "count": len(resources),
             "cats": len(res_cats),
+            "direct": direct,
             "hint": hint,
             "pills": pills(res_cats),
             "rows": [
@@ -152,6 +197,16 @@ def main():
                     "desc": clip(x.get("quota"), 62),
                 }
                 for x in picked
+            ],
+            "recent": [
+                {
+                    "name": x["name"],
+                    "url": f"free/resources/{x['slug']}/",
+                    "label": x.get("type", ""),
+                    "desc": clip(x.get("quota"), 64),
+                    "date": day(x.get("added_on")),
+                }
+                for x in res_recent
             ],
         },
         "dsh": {
@@ -170,16 +225,45 @@ def main():
                 }
                 for p in picked_plugins
             ],
+            "recent": [
+                {
+                    "name": p["title"],
+                    "url": f"dsh/plugins/{p['id']}/",
+                    "label": p["label"],
+                    "desc": clip(p["desc"], 64),
+                    "date": day(p.get("date")),
+                }
+                for p in plug_recent
+            ],
+            # 页脚「数据更新」用：插件库自己记的同步时间比构建日期更可信
+            "synced": synced_at(dsh_dir),
         },
+        "generated": date.today().isoformat(),
     }
 
     OUT.write_text(
         yaml.safe_dump(data, allow_unicode=True, sort_keys=False, width=1000),
         encoding="utf-8",
     )
+
+    index = [
+        {
+            "id": p["id"],
+            "title": p["title"],
+            "label": p["label"],
+            "desc": clip(p["desc"], 80),
+        }
+        for p in sorted(plugins.values(), key=lambda p: p["title"].lower())
+    ]
+    DSH_INDEX.write_text(
+        yaml.safe_dump(index, allow_unicode=True, sort_keys=False, width=1000),
+        encoding="utf-8",
+    )
+
     print(f"✅ {OUT.relative_to(REPO)}：{len(resources)} 条资源 / {len(res_cats)} 类，"
           f"{len(plugins)} 个插件 / {plug_cats} 类，"
           f"精选 {len(picked)} + {len(picked_plugins)} 条")
+    print(f"✅ {DSH_INDEX.relative_to(REPO)}：{len(index)} 个插件（供 ⌘K 全站搜索）")
 
 
 if __name__ == "__main__":

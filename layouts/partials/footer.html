@@ -1,18 +1,58 @@
+{{- /* 全站统一页脚：四栏（品牌 / 逛 / 关于 / 联系）+ 底栏。
+       备案号只在 site.Params.icp 非空时输出，避免出现占位虚线。 */ -}}
+{{- $freeName := site.Params.freeName -}}
+{{- $blogName := site.Params.blogName -}}
+{{- $dshName := site.Params.dshName -}}
+{{- $freeCount := hugo.Data.portal.free.count -}}
+{{- $dshCount := hugo.Data.portal.dsh.count -}}
+{{- $noteCount := len (where site.RegularPages "Section" "blog") -}}
 <footer class="site-footer">
-  <div class="container footer-row">
-    <p class="copyright">Copyright © {{ now.Year }} <a href="{{ "free/" | relURL }}">{{ site.Params.siteName }}</a> · 保留所有权利</p>
-    <nav class="footer-links" aria-label="页面导航">
-      <a href="{{ "free/categories/" | relURL }}">分类</a>
-      <span class="sep">｜</span>
-      <a href="{{ "free/resources/" | relURL }}">全部资源</a>
-      <span class="sep">｜</span>
-      <a href="{{ "free/about/" | relURL }}">关于</a>
-      <span class="sep">｜</span>
-      <a href="{{ "free/submit/" | relURL }}">收录与纠错</a>
-      <span class="sep">｜</span>
-      <a href="{{ "free/disclaimer/" | relURL }}">免责声明</a>
-      <span class="sep">｜</span>
-      <a href="{{ "free/privacy/" | relURL }}">隐私政策</a>
-    </nav>
+  <div class="shell">
+    <div class="ft">
+      <div class="ft-brand">
+        <a class="brand" href="{{ "" | relURL }}">
+          <span class="mark" aria-hidden="true">凌</span>
+          <span>{{ site.Params.siteName }}</span>
+          <span class="brand-en">Limzero AI Hub</span>
+        </a>
+        <p>厂商官方开放的免费 AI 资源清单、DeepSeek 插件图谱，以及使用下来的札记。额度与规则以官网为准。</p>
+      </div>
+      <div>
+        <h3>逛</h3>
+        <ul>
+          <li><a href="{{ "free/" | relURL }}">{{ $freeName }}（{{ $freeCount }}）</a></li>
+          <li><a href="/dsh/">{{ $dshName }}（{{ $dshCount }}）</a></li>
+          <li><a href="{{ "blog/" | relURL }}">{{ $blogName }}（{{ $noteCount }}）</a></li>
+          <li><a href="{{ "free/resources/" | relURL }}">全部资源</a></li>
+          <li><a href="{{ "free/categories/" | relURL }}">分类总览</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关于</h3>
+        <ul>
+          <li><a href="{{ "about/" | relURL }}">关于本站</a></li>
+          <li><a href="{{ "free/submit/" | relURL }}">收录与纠错</a></li>
+          <li><a href="{{ "free/privacy/" | relURL }}">隐私与广告</a></li>
+          <li><a href="{{ "free/disclaimer/" | relURL }}">免责声明</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系</h3>
+        <ul>
+          <li><a href="mailto:me@nickyam.com">me@nickyam.com</a></li>
+          <li><a href="{{ "blog/index.xml" | relURL }}">{{ $blogName }} RSS</a></li>
+          <li><a href="{{ "sitemap.xml" | relURL }}">站点地图</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-b">
+      <span>© {{ now.Year }} {{ site.Params.siteName }} · {{ site.Params.siteEn }}</span>
+      <span class="sep">|</span>
+      <span>与各厂商、DeepSeek 及插件作者无隶属关系</span>
+      {{- with site.Params.icp }}
+      <span class="sep">|</span>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener nofollow">{{ . }}</a>
+      {{- end }}
+    </div>
   </div>
 </footer>

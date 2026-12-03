@@ -1,45 +1,70 @@
-# AGENTS.md — 拾零集（ai-limzero-hub）
+# AGENTS.md — 凌零集（ai-limzero-hub）
 
-凌零集（`ai.limzero.com`）的站点仓库。2026-12-03 起改成**单 Hugo 站、根域直接托管**：根域是门户首页与笔记，`/free/` 是免费 AI 资源子站「拾零集」。给 AI 协作者（和隔一段时间回来的自己）的执行说明。
+凌零集（`ai.limzero.com`）的站点仓库。2026-12-03 起是**单 Hugo 站、根域直接托管**，三个板块共用一套页头页脚、一套样式、一个站内搜索。给 AI 协作者（和隔一段时间回来的自己）的执行说明。
 
-命名口径（2026-11-30 定）：`ai.limzero.com` = **凌零集 · Limzero AI Hub**（母品牌）；`/free/` = **拾零集 · Limzero Free Hub**；`/dsh/` = **DSH 插件图谱**（另一个仓库）。三个名字不要混用。
+命名口径（2026-12-03 定，覆盖 11-30 版）：
+
+| 位置 | 名字 | 英文 |
+| --- | --- | --- |
+| 母品牌 | **凌零集** | **Limzero AI Hub** |
+| `/free/` | **AI 资源清单** | AI Resource List |
+| `/dsh/` | **DSH 插件图谱** | DSH Plugin Atlas |
+| `/blog/` | **札记** | Notes |
+
+旧名「拾零集」「笔记」「AI Hub」全部作废，不要再出现在页面、模板、文档或提交信息里。三个板块各回答一个问题：清单答「有什么」、图谱答「装哪个」、札记答「值不值得」。
 
 ## 站点结构
 
 | 路径 | 内容 | 源 |
 | --- | --- | --- |
-| `/` | 门户首页：两个子站的分类构成 + 精选条目 | `layouts/index.html`，数据 `data/portal.yaml` |
-| `/free/` | 拾零集（免费资源导航） | `content/free/` + `layouts/free-home.html` |
-| `/blog/` | 笔记：列表、文章、标签 | `content/blog/` + `layouts/blog/` |
+| `/` | 门户首页：三个板块入口 + 混排时间线 + 分类构成 | `layouts/index.html`，数据 `data/portal.yaml` |
+| `/free/` | AI 资源清单总览（9 个分类 + 最近收录） | `content/free/_index.md` + `layouts/free-home.html` |
+| `/free/resources/` | 全部 161 条检索台（6 维筛选） | `content/free/resources/_index.md`（`full_list: true`）+ `layouts/_default/section.html` |
+| `/free/categories/` | 分类总览 | `content/free/categories/_index.md` + `layouts/categories.html` |
+| `/free/about/` | 收录说明（口径与纠错） | `content/free/about.md` |
+| `/about/` | 全站「关于本站」 | `content/about.md` |
+| `/blog/` | 札记列表 / 文章 / 标签 | `content/blog/` + `layouts/blog/` |
+| `/search-index.json` | ⌘K 站内搜索索引（330 条） | `layouts/index.searchindex.json` |
 | `/dsh/` | DSH 插件图谱 | `dsh-plugin-hub` 仓库单独部署，本仓库不碰 |
 
-🔴 **根域是 Hugo 的 baseURL**（`config.toml`、`deploy.sh`、CI 三处必须一致）。`/free/` 是内容 section，不是独立站；不要再用「子路径站」的旧配置。
+🔴 **根域是 Hugo 的 baseURL**（`config.toml`、`deploy.sh`、CI 三处必须一致）。`/free/`、`/blog/` 都是内容 section，不是独立站；不要再用「子路径站」的旧配置。
+
+## 外壳（所有页面共用）
+
+- `layouts/_default/baseof.html` 是唯一外壳，按 `container` / `home` / `narrow`（札记）三档宽度切换，并加载 `site.js`、`cards.js`、`filters.js`。
+- `partials/header.html`：品牌（凌 + 凌零集 + Limzero AI Hub）→ 回 `/`；主导航只有三个板块；右侧 ⌘K 搜索 + 明暗切换；≤820px 收进抽屉 `#mnav`。
+- `partials/section-bar.html`：板块内次级导航（`/free/` 四页、`/blog/` 三页），别把板块内页面塞进主导航。
+- `partials/footer.html`：四列（品牌 / 逛 / 关于 / 联系）+ 底栏（© 年份、免责、备案号 `site.Params.icp`）。
+- 样式只有一份 `assets/css/main.css`（13 节，见文件内分节注释）；`blog.css`、`theme.js`、`modal.js` 已删，不要复活。
+- 搜索面板在 `partials/search-panel.html`，索引由 `layouts/index.searchindex.json` 在构建期生成（板块 3 + 资源 161 + 插件 154 + 札记 4 + 页面 8 = 330 条）。
 
 ## 首页（/）
 
-- 页面在 `layouts/index.html`，是独立完整 HTML（不走 `baseof`），设计/文案直接改这里。
-- 数字、分类胶囊、精选条目不能手写：源在 `data/resources.yaml`、`../dsh-plugin-hub/content/plugins/`，
-  选哪几条在 `data/featured.yaml`。
-- 构建前跑 `python3 scripts/gen_portal_data.py` 生成 `data/portal.yaml`；部署脚本会自动执行。
+- 六个区块：hero（标题 + 统计）→ 三块板块卡 → 混合时间线（资源 / 插件 / 札记按日期取前 7）→ 分类双列 → 页脚。hero 里**不放搜索框**（与右上角 ⌘K 重复）。
+- 数字、分类胶囊、条目行不能手写：源在 `data/resources.yaml`、`../dsh-plugin-hub/content/plugins/`，
+  精选哪几条在 `data/featured.yaml`。
+- 构建前跑 `python3 scripts/gen_portal_data.py` 生成 `data/portal.yaml` 与 `data/dsh_index.yaml`；部署脚本会自动执行。
   生成失败会沿用仓库里现有的 `data/portal.yaml`。
 
-## 免费资源（/free/）
+## AI 资源清单（/free/）
 
 - `data/resources.yaml` 是唯一内容源；`python3 scripts/gen_resources.py` 生成
   `content/free/resources/<slug>.md` 与 `content/free/categories/<type>/_index.md`（不入库）。
 - 资源详情页 front matter 由脚本写入 `type: resources`，命中 `layouts/resources/single.html`。
 - 分类页是 `content/free/categories/<slug>/_index.md`，`layout: category`，模板直接读 `hugo.Data.resources`。
-  分类**不再走 Hugo taxonomy**，`/free/categories/` 是实体 section 页面。
-- `/free/` 首页是 `content/free/_index.md`（`layout: free-home`）+ `layouts/free-home.html`。
+  分类**不走 Hugo taxonomy**，`/free/categories/` 是实体 section 页面；分类文案在 `partials/cat-blurb.html`。
+- **检索台的 6 个 `<select>` 的 `<option>` 由 Hugo 构建期渲染**（不再是 JS 注入），无 JS 时也能选；`filters.js` 只负责过滤。
+- 卡片整块可点（`data-href` + `cards.js`），不再有弹窗详情；`rel="noopener noreferrer nofollow"`。
 
-## 笔记（/blog/）
+## 札记（/blog/）
 
 - 一篇文章就是一个 `content/blog/<slug>.md`，`<slug>` 就是 URL 段（`/blog/<slug>/`，定下别改）。
-  front matter 写 `title` / `date` / `lastmod` / `summary` / `tags`，正文直接写 Markdown。
-- 列表页 `layouts/blog/list.html`，文章页 `layouts/blog/single.html`，共用 `layouts/blog/baseof.html`。
+  front matter 写 `title` / `date` / `lastmod` / `summary` / `tags` / `related_cat`，正文直接写 Markdown。
+- `related_cat` 填资源分类名（如 `云服务器·容器`），文章页会自动列出该分类下的条目，清单 ↔ 札记双向可达。
+- 列表页 `layouts/blog/list.html`，文章页 `layouts/blog/single.html`，共用 `baseof`（`narrow` 宽度）。
 - 标签走 Hugo taxonomy，`config.toml` 的 `[permalinks] tags = "/blog/tags/:slug/"` 把 term 页固定在
   `/blog/tags/<tag>/`；总览页是 `content/blog/tags/_index.md`（`layout: blog-tags`）。
-- **不足 3 篇的标签页 `noindex,follow` 且不进 sitemap**（`layouts/partials/blog/doc-start.html` 与
+- **不足 3 篇的标签页 `noindex,follow` 且不进 sitemap**（`layouts/blog/list.html` 与
   `layouts/sitemap.xml` 两处都判了，改规则要同时改）。满 3 篇自动转正。
 - `/tags/` 是 Hugo 自动生成的 taxonomy 总览，nginx 301 到 `/blog/tags/`；不要把它当入口。
 - 不写出处框：改写稿按本站文章对待，不要再加 `source_*` 字段或第三方署名。
@@ -49,10 +74,13 @@
 - 模板里站内链接用 `relURL`，**参数不能带前导斜杠**：
   `{{ "free/categories/" | relURL }}` → `/free/categories/`；
   `{{ "" | relURL }}` → `/`；不要写 `{{ "/free/" | relURL }}`。
-- `/free/` 下的页面必须显式带 `free/` 前缀；根门户/笔记用根路径。
+- `/free/` 下的页面必须显式带 `free/` 前缀；根门户 / 札记 / 关于用根路径。
 - `/dsh/` 是另一个子站，必须写死绝对路径 `/dsh/`，不能吃本站前缀。
+- Markdown 正文里**不能直接写 `{{ }}`**（Hugo 不解析 content 的模板语法，会原样输出）。
+  需要数字就调短码：`{{</* n free */>}}`、`{{</* n dsh */>}}`、`{{</* n dshcats */>}}`、
+  `{{</* n notes */>}}`、`{{</* n generated */>}}`、`{{</* n synced */>}}`（`layouts/shortcodes/n.html`）。
 - 新增页面/组件后扫一遍：
-  `grep -rhoE '(href|src)=/[A-Za-z][^ >"]*' public/`，只允许 `/free/`、`/blog/`、`/dsh/`
+  `grep -rhoE '(href|src)=/[A-Za-z][^ >"]*' public/`，只允许 `/free/`、`/blog/`、`/about/`、`/dsh/`
   与根静态资源（`/css/`、`/js/`、`/icons/`、`/favicon.svg` 等）。
 
 ## 环境
@@ -64,10 +92,10 @@
 
 ```bash
 python3 scripts/gen_resources.py     # data/resources.yaml → content/free/resources + categories
-python3 scripts/gen_portal_data.py   # 资源 + DSH 插件 → data/portal.yaml
+python3 scripts/gen_portal_data.py   # 资源 + DSH 插件 → data/portal.yaml + data/dsh_index.yaml
 python3 scripts/validate.py          # 构建前闸门
 hugo --minify                        # 本地构建（baseURL 已是根域）
-bash deploy/deploy.sh                # 部署（唯一上线路径）
+bash deploy/deploy.sh                # 部署（唯一上线路径，含线上 13 项检查）
 ```
 
 ## 文件边界
@@ -77,23 +105,26 @@ bash deploy/deploy.sh                # 部署（唯一上线路径）
 | `data/resources.yaml` | **唯一资源内容源**，手写 |
 | `data/featured.yaml` | 首页精选清单，只存 slug / id |
 | `data/portal.yaml` | `gen_portal_data.py` 产物，构建用 |
+| `data/dsh_index.yaml` | 同上，154 条插件摘要，只给站内搜索用 |
 | `content/free/resources/*.md`、`content/free/categories/*.md` | 生成物，**不入库** |
 | `content/free/{resources,categories}/_index.md` | 手写 section 首页，**必须入库** |
-| `content/blog/*.md` | 手写笔记，入库 |
+| `content/blog/*.md` | 手写札记，入库 |
+| `content/about.md` | 全站「关于本站」，入库 |
 | `public/` | 构建产物，不入库 |
 
 ## 铁律（违反 = 事故）
 
 1. **部署只走 `deploy/deploy.sh`，不经 GitHub；先上线再 push**（push 到 main 才触发 CI，Actions 延迟 2~3h）。
 2. **`--delete` 必须保护 `dsh/`**：站点根同时挂着另一个仓库的子站；GNU rsync 用 `P dsh/` 过滤，绝不能用 macOS 自带 openrsync。
-3. **不做核验状态机制**（`verify_status` 已删，勿再提）；资源失效直接删条目。
-4. **只收官方原生免费资源**，批量扩充必须人工 filter。
-5. **来源标注**：remark 不引公众号/自媒体作「核实」出处；统一 `official_url` / `rule_url` + `source_id`；额度一律标「以官网为准」。
-6. **元信息唯一出口 = `layouts/partials/seo.html` + `partials/schema.html`**，别在 baseof 硬写 description。
-7. **sitemap lastmod 由 `gen_resources.py` 写进 front matter**；禁 `now()`，别开 `enableGitInfo`（content 在 .gitignore，反而把 `.Date` 清零）。
-8. **`content/free/{resources,categories}/_index.md` 必须入库**（.gitignore 只放行这两个 `_index.md`）；prune 的 keep 集合要含它们。
-9. **首页不加载 AdSense**（`homePageAds=false`）；`/free/` 首页被 `free_home` 标记为列表首页，也不加载；详情 / 分类页照常。
-10. **stats 数字构建期静态渲染**（移动端 CLS 主因）；别改成客户端 JS 渲染。
+3. **`/about/` 不能被旧路径 301 吃掉**：nginx 那条 `^/(resources|categories|submit|privacy|disclaimer)` 正则里已经删掉 about，别再写回去。
+4. **不做核验状态机制**（`verify_status` 已删，勿再提）；资源失效直接删条目。
+5. **只收官方原生免费资源**，批量扩充必须人工 filter。
+6. **来源标注**：remark 不引公众号/自媒体作「核实」出处；统一 `official_url` / `rule_url` + `source_id`；额度一律标「以官网为准」。
+7. **元信息唯一出口 = `layouts/partials/seo.html` + `partials/schema.html`**，别在 baseof 硬写 description。
+8. **sitemap lastmod 由 `gen_resources.py` 写进 front matter**；禁 `now()`，别开 `enableGitInfo`（content 在 .gitignore，反而把 `.Date` 清零）。
+9. **`content/free/{resources,categories}/_index.md` 必须入库**（.gitignore 只放行这两个 `_index.md`）；prune 的 keep 集合要含它们。
+10. **首页与 `/free/` 首页不加载 AdSense**（`homePageAds=false`、`free_home` 标记）；详情 / 分类 / 札记页照常。
+11. **stats 数字构建期静态渲染**（移动端 CLS 主因）；别改成客户端 JS 渲染。
 
 ## 扩充流程
 
@@ -102,3 +133,7 @@ bash deploy/deploy.sh                # 部署（唯一上线路径）
 ## 图标
 
 `static/icons/<slug>.png`（域名根 `/icons/`），缺图回退首字母色块。
+
+## 对外口径
+
+站点面向读者，**不写内部维护流程**：不出现数据文件名、脚本名、构建命令、字段结构。要写就写读者能自己验证的东西（收录范围、信息来源、统计口径、免责说明）。仓库内部文档（本文件、`deploy/`、`scripts/`）不受此限。

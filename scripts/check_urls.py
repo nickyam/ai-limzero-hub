@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""拾零集 · 链接失效检测（只读报告，不修改 YAML）
+"""凌零集 · AI 资源清单 · 链接失效检测（只读报告，不修改 YAML）
 
 只检测 official_url / rule_url。判定规则：
   - 404 / 410                -> 失效（dead）

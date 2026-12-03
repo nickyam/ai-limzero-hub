@@ -2,43 +2,49 @@
    SEO 元信息统一出口
    ------------------------------------------------------------
    全站所有页面的 title / description / canonical / OpenGraph
-   都在这里生成，避免出现「163 个页面共用同一句 description」
-   这种模板化问题。
+   都在这里生成，避免出现「几百个页面共用同一句 description」。
 
    分支优先级：
-     1. 首页           → 站点级描述（含实时条目数、分类数）
-     2. 资源详情页     → 名称 + 免费类型 + 额度片段（来自数据本身，不编造）
-     3. 分类总览页     → 分类名 + 条数 + 该分类下前三个资源名
-     4. 全部资源页     → 与其他页差异化，说明是分组总览
-     5. 其余静态页     → 取正文 summary 前 110 字
+     1. 门户首页       → 站点级描述（三块内容 + 实时条目数）
+     2. AI 资源清单总览     → 免费资源口径
+     3. 全量检索台     → 六个筛选维度
+     4. 资源详情页     → 名称 + 免费类型 + 额度片段（来自数据本身）
+     5. 分类页         → 分类名 + 条数 + 前三个资源名
+     6. 分类总览页     → 全部分类
+     7. 其余静态页     → 取 description / summary 前 110 字
    ============================================================ */ -}}
 
 {{- $site := site -}}
 {{- $name := $site.Params.siteName -}}
+{{- $freeName := $site.Params.freeName -}}
 {{- $pageTitle := "" -}}
 {{- $desc := "" -}}
-{{- $ogType := "website" -}}
 
 {{- $isDetail := false -}}
 {{- with .Params.official_url }}{{ $isDetail = true }}{{ end -}}
 
-{{- /* 全站统计（构建期算一次，供首页与各页复用） */ -}}
 {{- $all := hugo.Data.resources -}}
 {{- $types := slice -}}
 {{- range $all -}}
   {{- if not (in $types .type) }}{{ $types = $types | append .type }}{{ end -}}
 {{- end -}}
+{{- $dshCount := hugo.Data.portal.dsh.count -}}
+{{- $noteCount := len (where site.RegularPages "Section" "blog") -}}
 
 {{- if .IsHome -}}
-  {{- $pageTitle = "凌零集 · Limzero AI Hub" -}}
-  {{- $desc = "凌零集收录厂商官方开放的免费 AI 资源与 DeepSeek 插件，逐条标注额度、有效期与领取门槛。" -}}
+  {{- $pageTitle = printf "%s · %s" $name $site.Params.siteEn -}}
+  {{- $desc = printf "%s 收录 %d 条厂商官方免费 AI 资源、%d 个 DeepSeek 插件与 %d 篇实测笔记，逐条标注额度、有效期与领取门槛，并提供全站搜索与按分类浏览。" $name (len $all) $dshCount $noteCount -}}
 
 {{- else if .Params.free_home -}}
-  {{- $pageTitle = printf "%s | %s" $name $site.Params.siteEn -}}
-  {{- $desc = printf "%s（%s）收录 %d 个官方免费 AI 开发资源，覆盖 %d 个分类：免费大模型 API、Token 额度、云服务器、静态托管、向量数据库与 AI 推理工具。每条均标注免费额度、有效期、是否需实名与信用卡、国内能否直连，可直接跳转厂商官方页面领取。" $name $site.Params.siteEn (len $all) (len $types) -}}
+  {{- $pageTitle = printf "%s | %s" $freeName $site.Params.freeEn -}}
+  {{- $desc = printf "%s（%s）收录 %d 个官方免费 AI 开发资源，覆盖 %d 个分类：免费大模型 API、Token 额度、云服务器、静态托管、向量数据库与 AI 推理工具。每条均标注免费额度、有效期、是否需实名与信用卡、国内能否直连，可直接跳转厂商官方页面领取。" $freeName $site.Params.freeEn (len $all) (len $types) -}}
+
+{{- else if .Params.full_list -}}
+  {{- $pageTitle = printf "全部 %d 条免费 AI 资源 | %s" (len $all) $freeName -}}
+  {{- $desc = printf "%s全部 %d 条免费 AI 资源，可按分类、免费类型、是否需实名、是否需信用卡、国内能否直连、OpenAI 兼容六个维度筛选，也可用关键词搜索名称、模型与标签。" $freeName (len $all) -}}
 
 {{- else if $isDetail -}}
-  {{- $pageTitle = printf "%s | %s" .Params.title $name -}}
+  {{- $pageTitle = printf "%s | %s" .Params.title $freeName -}}
   {{- $quota := .Params.quota | default "" | plainify -}}
   {{- $desc = printf "%s（%s · %s）。额度：%s 访问：%s。使用前请以官网实时规则为准。" .Params.title (.Params.resource_type | default "") (.Params.free_type | default "") ($quota | truncate 96 "…") (.Params.access_note | default "详见官网") -}}
 
@@ -47,27 +53,24 @@
   {{- $items := where $all "type" $cat -}}
   {{- $names := slice -}}
   {{- range first 3 $items }}{{ $names = $names | append .name }}{{ end -}}
-  {{- $pageTitle = printf "%s免费资源（%d 个）| %s" $cat (len $items) $name -}}
+  {{- $pageTitle = printf "%s免费资源（%d 个）| %s" $cat (len $items) $freeName -}}
   {{- $desc = printf "收录 %d 个官方免费%s资源，含 %s 等，逐条标注免费额度、有效期、是否需实名与信用卡、国内是否可直连，可直接跳转官方页面领取。" (len $items) $cat (delimit $names "、") -}}
 
 {{- else if eq .Type "categories" -}}
-  {{- $pageTitle = printf "资源分类（%d 类）| %s" (len $types) $name -}}
-  {{- $desc = printf "%s把 %d 个免费资源按用途分为 %d 类：%s。每类可单独浏览，逐条标注免费额度与领取门槛。" $name (len $all) (len $types) (delimit $types "、") -}}
-
-{{- else if and (eq .Type "resources") (not $isDetail) -}}
-  {{- $pageTitle = printf "全部资源总览（%d 个）| %s" (len $all) $name -}}
-  {{- $desc = printf "%s全部 %d 个免费 AI 开发资源，按 %d 个分类分组列出，便于通读与横向比较。首页提供筛选与搜索，本页按分类汇总。" $name (len $all) (len $types) -}}
+  {{- $pageTitle = printf "资源分类（%d 类）| %s" (len $types) $freeName -}}
+  {{- $desc = printf "%s把 %d 个免费资源按用途分为 %d 类：%s。每类可单独浏览，逐条标注免费额度与领取门槛。" $freeName (len $all) (len $types) (delimit $types "、") -}}
 
 {{- else -}}
-  {{- /* 页标题已含站名时不再追加，避免「关于拾零集 | 拾零集」这种重复 */ -}}
+  {{- /* 页标题已含站名时不再追加，避免「关于凌零集 | 凌零集」这种重复 */ -}}
   {{- if in .Title $name -}}
     {{- $pageTitle = .Title -}}
   {{- else -}}
     {{- $pageTitle = printf "%s | %s" .Title $name -}}
   {{- end -}}
   {{- $raw := "" -}}
-  {{- with .Summary }}{{ $raw = . | plainify }}{{ end -}}
-  {{- if not $raw }}{{ $raw = printf "%s - %s，%s" .Title $name $site.Params.slogan }}{{ end -}}
+  {{- with .Params.description }}{{ $raw = . }}{{ end -}}
+  {{- if not $raw }}{{ with .Summary }}{{ $raw = . | plainify }}{{ end }}{{ end -}}
+  {{- if not $raw }}{{ $raw = printf "%s - %s" .Title $name }}{{ end -}}
   {{- $desc = $raw | truncate 110 "…" -}}
 {{- end -}}
 
@@ -81,7 +84,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="{{ $pageTitle }}">
 <meta property="og:description" content="{{ $desc }}">
-<meta property="og:type" content="{{ $ogType }}">
+<meta property="og:type" content="website">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:image" content="{{ "og-image.png" | absURL }}">
 <meta property="og:image:width" content="1200">
@@ -91,6 +94,6 @@
 <meta name="twitter:description" content="{{ $desc }}">
 <meta name="twitter:image" content="{{ "og-image.png" | absURL }}">
 
-<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0c10" media="(prefers-color-scheme: dark)">
 <meta name="format-detection" content="telephone=no">

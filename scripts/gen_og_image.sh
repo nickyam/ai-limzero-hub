@@ -12,6 +12,8 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 YAML="${ROOT}/data/resources.yaml"
+DSH="${ROOT}/data/dsh_index.yaml"
+BLOG="${ROOT}/content/blog"
 TPL="${ROOT}/scripts/og-template.html"
 OUT="${ROOT}/static/og-image.png"
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -20,8 +22,8 @@ CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 [ -f "${TPL}" ]  || { echo "找不到 ${TPL}"; exit 1; }
 [ -x "${CHROME}" ] || { echo "找不到 Chrome：${CHROME}"; exit 1; }
 
-# 统计口径与 layouts/free-home.html 一致：
-# 总数取条目数，分类数取 type 去重，国内可直连用子串匹配（access_note 可能带括号后缀）。
+# 统计口径与首页一致：资源取条目数，插件取 data/dsh_index.yaml，札记取 content/blog 下的实际文章，
+# 国内可直连用子串匹配（access_note 可能带括号后缀）。
 read -r TOTAL TYPES DIRECT <<<"$(python3 - "${YAML}" <<'PY'
 import sys, yaml
 rows = yaml.safe_load(open(sys.argv[1], encoding="utf-8"))
@@ -32,12 +34,17 @@ print(total, types, direct)
 PY
 )"
 
-echo "数据：总数 ${TOTAL} / 分类 ${TYPES} / 国内可直连 ${DIRECT}"
+PLUG="$(python3 -c "import sys,yaml;print(len(yaml.safe_load(open(sys.argv[1],encoding='utf-8'))))" "${DSH}" 2>/dev/null || echo 0)"
+NOTES="$(find "${BLOG}" -maxdepth 1 -name '*.md' ! -name '_index.md' | wc -l | tr -d ' ')"
+
+echo "数据：资源 ${TOTAL} / 插件 ${PLUG} / 札记 ${NOTES} / 分类 ${TYPES} / 国内可直连 ${DIRECT}"
 
 TMP_HTML="$(mktemp -t og-template).html"
 sed -e "s/{{TOTAL}}/${TOTAL}/g" \
     -e "s/{{TYPES}}/${TYPES}/g" \
     -e "s/{{DIRECT}}/${DIRECT}/g" \
+    -e "s/{{PLUG}}/${PLUG}/g" \
+    -e "s/{{NOTES}}/${NOTES}/g" \
     "${TPL}" > "${TMP_HTML}"
 
 # 每次用独立 user-data-dir：复用会导致 headless 静默退出且不写文件。
