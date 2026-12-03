@@ -97,30 +97,37 @@
    2026-12-03 视觉统一第一版曾把它压成 336px / 16px 内距 / --shadow，
    与旧版对比明显局促，已按旧版尺度恢复，只在布局上跟主站对齐。 */
 .hero-panel { background: var(--card); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-hi); overflow: hidden; }
-.hero-panel-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: 10px 20px; border-bottom: 1px solid var(--border); background: var(--bg-soft); font-size: 11.6px; letter-spacing: .04em; color: var(--muted); }
+.hero-panel-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: 8px 20px; border-bottom: 1px solid var(--border); background: var(--bg-soft); font-size: 11.6px; letter-spacing: .04em; color: var(--muted); }
 .hero-panel-bar kbd { font-family: var(--mono); font-size: 10.5px; color: var(--muted); border: 1px solid var(--border); background: var(--card); border-radius: 5px; padding: 1px 6px; }
-.hero-panel-body { padding: 18px; }
-.hero-panel-search { display: flex; align-items: center; gap: var(--space-sm); background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 10px 14px; color: var(--fg); font-size: var(--text-sm); }
+.hero-panel-body { padding: 12px 18px; }
+.hero-panel-search { display: flex; align-items: center; gap: var(--space-sm); background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 8px 14px; color: var(--fg); font-size: var(--text-sm); }
 .hero-panel-search svg { flex-shrink: 0; color: var(--muted); }
 .hero-panel-search span { min-width: 0; font-family: var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hero-panel-caps { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.hero-panel-caps { display: flex; flex-wrap: wrap; gap: 8px; margin: 7px 0; }
 .hero-panel-cap { font-size: 11.6px; color: var(--muted); background: var(--bg-soft); border: 1px solid var(--border); border-radius: 999px; padding: 4px 11px; white-space: nowrap; }
 .hero-panel-cap--on { color: var(--accent); background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 32%, var(--border)); }
 /* 示例每刷轮换，结果区钉两行标题 + 两行说明的高度，避免文字长短不同把首屏撑得忽高忽低。
    2026-12-03：整卡从 400×~295 收到 400×~255，横向长方形更耐看（原比例接近正方形）。 */
-.hero-panel-result { display: flex; flex-direction: column; justify-content: center; gap: 3px; height: 72px; padding: 10px 14px; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--r-sm); background: var(--card); }
+.hero-panel-result { display: flex; flex-direction: column; justify-content: center; gap: 3px; height: 68px; padding: 8px 14px; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--r-sm); background: var(--card); }
 .hero-panel-row-k { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-family: var(--mono); font-size: var(--text-sm); font-weight: 500; line-height: 1.5; color: var(--fg); overflow-wrap: anywhere; overflow: hidden; }
 .hero-panel-row-v { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: var(--text-xs); line-height: 1.55; color: var(--muted); overflow: hidden; }
-.hero-panel-foot { margin: 12px 0 0; font-size: var(--text-xs); color: var(--muted); }
+.hero-panel-foot { margin: 4px 0 0; font-size: var(--text-xs); color: var(--muted); }
 
 /* 插件板块的右栏给到 400px：336px 下「dsh-memory-plugin（OpenViking 记忆）」会被截成省略号。
    只在 901px 以上生效，窄屏仍由 .page-hero.split 的断点收成单列。 */
 @media (min-width: 901px) {
   .page-hero.split.dsh-hero { grid-template-columns: minmax(0, 1fr) 400px; gap: 48px; }
-  /* 右栏下移，让卡片顶边与左栏导语的第一行对齐（而不是与 eyebrow 标题对齐）。
-     偏移量跟着 h1 的字号走：eyebrow 行高 ~17 + h1 上边距 14 + h1 行盒 1.2em + 导语上边距 14。
-     h1 是 clamp(27,3.8vw,42)，所以这里也用同一个 clamp，窗口变窄时不会错位。 */
-  .page-hero.split.dsh-hero .ph-side { margin-top: calc(50px + clamp(27px, 3.8vw, 42px) * 1.2); }
+  /* 右栏不计 margin-top，改成「贴着左栏底部」摆（ph-side 拉满整行、内容 align-items:flex-end）。
+     这样卡片的底边固定在左栏最后一行小字上，而它的自然高度（400×~248）刚好让
+     顶边落在导语第一行——上下两条边同时对得上，不必给高度写死数值。
+     margin-bottom 5px 是那行小字 line-height:1.75 的半行留白补偿（盒子底比字形底低约 5px）。 */
+  .page-hero.split.dsh-hero .ph-side {
+    align-self: stretch;
+    display: flex;
+    align-items: flex-end;
+    min-height: 0;
+    margin-bottom: 5px;
+  }
 }
 
 /* 导语里的小代码片：与主站长文的 code 同一手感（等宽 + 浅底 + 细边） */
