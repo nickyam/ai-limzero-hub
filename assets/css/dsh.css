@@ -97,20 +97,21 @@
    2026-12-03 视觉统一第一版曾把它压成 336px / 16px 内距 / --shadow，
    与旧版对比明显局促，已按旧版尺度恢复，只在布局上跟主站对齐。 */
 .hero-panel { background: var(--card); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-hi); overflow: hidden; }
-.hero-panel-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: 11px 22px; border-bottom: 1px solid var(--border); background: var(--bg-soft); font-size: 11.6px; letter-spacing: .04em; color: var(--muted); }
+.hero-panel-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: 10px 20px; border-bottom: 1px solid var(--border); background: var(--bg-soft); font-size: 11.6px; letter-spacing: .04em; color: var(--muted); }
 .hero-panel-bar kbd { font-family: var(--mono); font-size: 10.5px; color: var(--muted); border: 1px solid var(--border); background: var(--card); border-radius: 5px; padding: 1px 6px; }
-.hero-panel-body { padding: 22px; }
-.hero-panel-search { display: flex; align-items: center; gap: var(--space-sm); background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 12px 16px; color: var(--fg); font-size: var(--text-sm); }
+.hero-panel-body { padding: 18px; }
+.hero-panel-search { display: flex; align-items: center; gap: var(--space-sm); background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 10px 14px; color: var(--fg); font-size: var(--text-sm); }
 .hero-panel-search svg { flex-shrink: 0; color: var(--muted); }
 .hero-panel-search span { min-width: 0; font-family: var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hero-panel-caps { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.hero-panel-caps { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
 .hero-panel-cap { font-size: 11.6px; color: var(--muted); background: var(--bg-soft); border: 1px solid var(--border); border-radius: 999px; padding: 4px 11px; white-space: nowrap; }
 .hero-panel-cap--on { color: var(--accent); background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 32%, var(--border)); }
-/* 示例每刷轮换，结果区钉两行标题 + 两行说明的高度，避免文字长短不同把首屏撑得忽高忽低。 */
-.hero-panel-result { display: flex; flex-direction: column; justify-content: center; gap: 3px; height: 97px; padding: 12px 16px; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--r-sm); background: var(--card); }
+/* 示例每刷轮换，结果区钉两行标题 + 两行说明的高度，避免文字长短不同把首屏撑得忽高忽低。
+   2026-12-03：整卡从 400×~295 收到 400×~255，横向长方形更耐看（原比例接近正方形）。 */
+.hero-panel-result { display: flex; flex-direction: column; justify-content: center; gap: 3px; height: 72px; padding: 10px 14px; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--r-sm); background: var(--card); }
 .hero-panel-row-k { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-family: var(--mono); font-size: var(--text-sm); font-weight: 500; line-height: 1.5; color: var(--fg); overflow-wrap: anywhere; overflow: hidden; }
 .hero-panel-row-v { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: var(--text-xs); line-height: 1.55; color: var(--muted); overflow: hidden; }
-.hero-panel-foot { margin: 16px 0 0; font-size: var(--text-xs); color: var(--muted); }
+.hero-panel-foot { margin: 12px 0 0; font-size: var(--text-xs); color: var(--muted); }
 
 /* 插件板块的右栏给到 400px：336px 下「dsh-memory-plugin（OpenViking 记忆）」会被截成省略号。
    只在 901px 以上生效，窄屏仍由 .page-hero.split 的断点收成单列。 */
@@ -124,14 +125,18 @@
 
 /* ── Toolbar ────────────────────────────────────────── */
 #catalog { padding-top: 30px; }
-.toolbar { margin-bottom: 0; }
+/* main.css 的 .toolbar 是给资源清单那套「小搜索框 + 两个下拉」写的：display:flex + flex-wrap。
+   插件板块是「一条通栏大搜索框」，直接继承会让搜索框缩成 170px、筛选折成两行、右侧箭头消失。
+   这里显式退回块级，让 .searchbox 自然铺满。 */
+.toolbar { display: block; position: static; z-index: auto; background: none; box-shadow: none; padding: 0; margin: 0; }
+.searchbox { width: 100%; }
 .searchbox kbd { font-family: var(--font-outlier); border: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-2); border-radius: 6px; padding: 1px 7px; font-size: 11px; color: var(--color-muted); }
 .searchbox { display: flex; align-items: center; gap: var(--space-sm); background: var(--color-sheet); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-control); padding: 0 var(--space-md); color: var(--color-muted); box-shadow: var(--shadow-card); transition: border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
 .searchbox:focus-within { border-color: var(--color-accent); box-shadow: var(--shadow-focus), var(--shadow-card); }
 .searchbox input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; padding: 13px 0; font-size: var(--text-md); color: var(--color-ink); font-family: var(--font-body); }
 .filters-wrap { position: sticky; top: var(--header-real-h, 66px); z-index: 200; background: var(--color-paper); margin-bottom: var(--space-lg); }
 .filters-wrap.is-stuck { box-shadow: inset 0 -1px 0 var(--color-rule), 0 12px 22px -20px var(--color-shadow-strong); }
-.filters { display: flex; gap: var(--space-xs); overflow-x: auto; padding: var(--space-md) 0 var(--space-xs); scrollbar-width: thin; scroll-behavior: smooth; }
+.filters { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-xs); overflow-x: auto; padding: 14px 0 8px; scrollbar-width: thin; scroll-behavior: smooth; }
 .filters::-webkit-scrollbar { height: 4px; }
 .filters-wrap::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 156px; pointer-events: none; background: linear-gradient(to right, transparent 0%, color-mix(in srgb, var(--color-paper) 55%, transparent) 42%, var(--color-paper) 72%); opacity: 0; transition: opacity var(--dur-short) var(--ease-out); }
 .filters-wrap.has-more::after { opacity: 1; }
