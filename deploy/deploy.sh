@@ -14,8 +14,10 @@
 #   /about/        ← 关于本站（content/about.md）
 #   /search-index.json ← 全站搜索索引（主站 ⌘K 与 /dsh/ 浮层共用同一份）
 #
-# DSH 并入后只有一次构建、一次 rsync。rsync 仍然保留 --filter='P dsh/' 保护规则，
-# 等合并产物确认上线后再撤（顺序反了会一条命令删掉整个 /dsh/）。
+# DSH 并入后只有一次构建、一次 rsync。合并当天的上线分两步走：
+#   ① 先带着 --filter='P dsh/' 部署，确认主站与各跳转都正常（/dsh/ 保持旧产物）；
+#   ② 再撤掉保护、重新部署，让 --delete 清掉旧站残留（search.json / sitemap.xml / 旧 css/js）。
+# 现在这一步已经做完，/dsh/ 与其他 section 一样由 public/ 全量覆盖。
 #
 # 【目录约定（1Panel 静态网站）】
 #   宿主机：/opt/1panel/apps/openresty/openresty/www/sites/ai.limzero.com/index
@@ -94,11 +96,9 @@ log "同步到 ${REMOTE_HOST}:${SITE_ROOT}"
 ssh -i "${SSH_KEY}" -o StrictHostKeyChecking=no "${REMOTE_HOST}" \
   "mkdir -p '${SITE_ROOT}'"
 
-# 🔴 --delete 必须只作用于本站产物；dsh/ 是另一个仓库的部署目录，用 protect 规则挡住。
-#    .well-known/ 留给证书/校验文件，别被清掉。
+# --delete 只作用于本站产物。dsh/ 自 2026-12-03 起也是本仓库产物，不再需要保护规则；
+# 但 .well-known/ 留给证书与校验文件，必须挡住。
 "${RSYNC_BIN}" -az --delete \
-  --filter='P dsh/' \
-  --filter='P dsh/***' \
   --filter='P .well-known/' \
   --exclude '.DS_Store' \
   -e "ssh -i ${SSH_KEY} -o StrictHostKeyChecking=no" \
