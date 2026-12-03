@@ -116,11 +116,13 @@
   </section>
   {{- end }}
 
-  {{- /* 札记关联分两层：
-         ① 精准层 related_slug —— 札记 front matter 里 related_slug 等于本资源 slug，
-            这条札记讲的就是眼前这个服务，置顶单独成块；
-         ② 分类层 related_cat —— 指向本资源分类的所有札记（已含精准那篇），
-            精准命中时把本篇摘出去，避免和置顶块重复。 */ -}}
+  {{- /* 札记关联（两层，互斥）：
+         ① 精准层 related_slug —— 札记 front matter 里 related_slug 等于本资源
+            slug，这条札记讲的就是眼前这个服务，置顶单独成「本站札记」块；
+         ② 分类层 related_cat —— 指向本资源分类的所有札记，做成「相关的札记」
+            兜底列表。
+         精准块与分类列表二选一：有精准块（$exact 非空）时不再渲染分类列表，
+         避免同一页出现两个札记入口。 */ -}}
   {{- $exact := slice -}}
   {{- $catPosts := slice -}}
   {{- range where site.RegularPages "Section" "blog" -}}
@@ -140,11 +142,12 @@
     {{ end }}
   </section>
   {{- end }}
-  {{- with $catPosts }}
+  {{- /* 有精准「本站札记」块时不再铺分类级列表，避免同一页出现两个札记入口 */ -}}
+  {{- if and $catPosts (not $exact) }}
   <section class="related">
     <h2>相关的{{ $blogName }}</h2>
     <ul class="related-list">
-      {{ range first 4 . }}
+      {{ range first 4 $catPosts }}
       <li>
         <a href="{{ .RelPermalink }}">{{ .Title }}</a>
         <span class="related-meta">{{ .Date.Format "01-02" }}</span>

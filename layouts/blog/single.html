@@ -17,13 +17,36 @@
 {{ .Content }}
 </article>
 
-{{- /* 同类资源：札记在 front matter 用 related_cat 指向清单里的分类。
-       只做分类级关联，不对具体工具做关键词匹配——札记里的工具本轮还没收进清单，
-       硬凑链接会变成假关联。 */ -}}
+{{- /* 资源关联分两层（与资源详情页对称）：
+       ① 精准层 related_slug —— 本札记 front matter 里 related_slug 指向清
+          单里某条资源的 slug，说明这篇讲的就是那个服务，置顶单独成块；
+       ② 分类层 related_cat —— 同分类的其它资源做兜底列表，已含精准那条的
+          要摘出去，避免和置顶块重复。 */ -}}
+{{- $slug := .Params.related_slug -}}
+{{- with $slug }}
+  {{- $exact := where hugo.Data.resources "slug" . -}}
+  {{- with $exact }}
+    {{- $r := index . 0 -}}
+  <section class="note-pick">
+    <span class="note-pick-k">这篇札记对应的资源</span>
+    <a class="note-pick-card" href="{{ printf "free/resources/%s/" $r.slug | relURL }}">
+      <b>{{ $r.name }}</b>
+      <p>{{ $r.quota | truncate 90 "…" }}</p>
+      <span class="note-pick-go">看资源条目 →</span>
+    </a>
+  </section>
+  {{- end }}
+{{- end }}
+
+{{- /* 分类级兜底列表：精准命中时把本篇摘出去，避免重复 */ -}}
 {{- with .Params.related_cat }}
 {{- $cat := . }}
-{{- $items := first 6 (where hugo.Data.resources "type" $cat) }}
-{{- with $items }}
+{{- $all := where hugo.Data.resources "type" $cat -}}
+{{- $items := slice -}}
+{{- range $all -}}
+  {{- if ne .slug $slug }}{{ $items = $items | append . -}}{{ end -}}
+{{- end -}}
+{{- with first 6 $items }}
 <section class="related">
   <h2>{{ $freeName }}里同类的免费资源</h2>
   <ul class="related-list">
