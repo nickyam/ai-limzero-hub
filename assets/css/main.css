@@ -31,6 +31,7 @@
   --shadow:0 1px 2px rgba(16,24,40,.04), 0 8px 24px -12px rgba(16,24,40,.18);
   --shadow-hi:0 2px 4px rgba(16,24,40,.05), 0 18px 40px -18px rgba(16,24,40,.28);
   --r:14px; --r-sm:9px;
+  --w:1240px;
   --mono:ui-monospace,SFMono-Regular,Menlo,"Cascadia Code",monospace;
 }
 [data-theme="dark"]{
@@ -55,8 +56,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 img{max-width:100%}
 ::selection{background:color-mix(in srgb,var(--accent) 28%,transparent)}
 .visually-hidden{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
-.shell{max-width:1120px;margin:0 auto;padding:0 22px;width:100%}
-.container{max-width:1080px;margin:0 auto;padding:0 22px;width:100%}
+/* 页头与内容共用同一栏宽（--w），左边缘才能对齐。
+   1200 以上窗口留白太宽会显得内容被挤在中间，1240 是"铺满但不贴边"的折中。 */
+.shell{max-width:var(--w);margin:0 auto;padding:0 22px;width:100%}
+.container{max-width:var(--w);margin:0 auto;padding:0 22px;width:100%}
 .narrow{max-width:760px;margin:0 auto;padding:0 22px;width:100%}
 main{flex:1 0 auto}
 kbd{font:inherit;font-size:11px;padding:1px 5px;border-radius:5px;border:1px solid var(--border);background:var(--bg-soft);color:var(--muted)}
@@ -72,11 +75,13 @@ kbd{font:inherit;font-size:11px;padding:1px 5px;border-radius:5px;border:1px sol
 /* ── 2. 页头 ─────────────────────────────────────── */
 .hd{
   position:sticky;top:0;z-index:60;
-  backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);
-  background:color-mix(in srgb,var(--bg) 78%,transparent);
-  border-bottom:1px solid transparent;transition:border-color .25s,background .25s;
+  /* 不用 backdrop-filter：毛玻璃层贴着 sticky 时，滚动要重绘整块模糊，
+     macOS 上会明显滞后——页头停在旧位置、下面空出一截，看着像被截断。
+     实底重绘最便宜，视觉上又和纸面同色，看不出差别。 */
+  background:var(--bg);
+  border-bottom:1px solid transparent;transition:border-color .2s;
 }
-.hd.stuck{border-bottom-color:var(--border);background:color-mix(in srgb,var(--bg) 94%,transparent)}
+.hd.stuck{border-bottom-color:var(--border)}
 .hd-in{display:flex;align-items:center;gap:14px;height:60px;flex-wrap:nowrap}
 .brand{display:flex;align-items:center;gap:9px;font-weight:650;letter-spacing:.01em;white-space:nowrap;flex:0 0 auto}
 .mark{
@@ -291,17 +296,42 @@ section.blk{margin-top:64px}
 /* ── 6. 板块页头 ─────────────────────────────────── */
 .page-hero{position:relative;padding:44px 0 8px;overflow:hidden}
 .page-hero::before{
-  content:"";position:absolute;inset:-120px -10% auto;height:340px;pointer-events:none;
-  background:radial-gradient(520px 240px at 22% 40%,var(--glow),transparent 72%);
-  filter:blur(4px);
+  content:"";position:absolute;inset:-120px -6% auto;height:360px;pointer-events:none;
+  background:
+    radial-gradient(520px 240px at 18% 42%,var(--glow),transparent 72%),
+    radial-gradient(460px 220px at 88% 16%,color-mix(in srgb,var(--accent-2) 16%,transparent),transparent 72%);
 }
 .page-hero>*{position:relative}
-.page-hero h1{margin:14px 0 0;font-size:clamp(26px,3.6vw,38px);line-height:1.22;letter-spacing:-.02em;font-weight:700}
+.page-hero h1{margin:14px 0 0;font-size:clamp(27px,3.8vw,42px);line-height:1.2;letter-spacing:-.022em;font-weight:700}
 .page-hero .lede{margin-top:14px;font-size:14.8px}
 .page-hero .statrow{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px}
 .page-hero .statrow div{display:flex;align-items:baseline;gap:6px}
 .page-hero .statrow b{font-size:22px;font-weight:650;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
 .page-hero .statrow span{font-size:12.4px;color:var(--muted)}
+
+/* 板块页头双栏：左文案、右速览卡。
+   单栏时标题只占左半屏、右半屏一片空白，看着像没铺满。 */
+.page-hero.split{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:56px;align-items:start;padding-top:40px}
+.page-hero.split .ph-main{min-width:0}
+.page-hero.split .lede{max-width:38em}
+.ph-facts{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:2px 20px 4px;box-shadow:var(--shadow);
+}
+.ph-fact{display:flex;align-items:baseline;gap:10px;padding:15px 0;border-bottom:1px solid var(--border)}
+.ph-fact b{font-size:26px;font-weight:650;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.ph-fact span{font-size:12.6px;color:var(--muted)}
+.ph-note{margin:13px 0 13px;font-size:12.4px;line-height:1.72;color:var(--muted)}
+.ph-note a{color:var(--accent)}
+.ph-note a:hover{text-decoration:underline}
+@media(max-width:900px){
+  .page-hero.split{grid-template-columns:1fr;gap:24px;padding-top:32px}
+  /* 窄屏把速览卡压成一条三格横带，不占整屏 */
+  .ph-facts{display:grid;grid-template-columns:repeat(3,1fr);padding:14px 16px}
+  .ph-fact{flex-direction:column;align-items:flex-start;gap:2px;padding:0;border-bottom:0}
+  .ph-fact b{font-size:22px}
+  .ph-note{grid-column:1/-1;margin:12px 0 0;padding-top:11px;border-top:1px solid var(--border)}
+}
 
 /* ── 7. 检索台 ───────────────────────────────────── */
 .toolbar{

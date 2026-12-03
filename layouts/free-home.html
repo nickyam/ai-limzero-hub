@@ -6,21 +6,24 @@
 {{- $free := hugo.Data.portal.free -}}
 {{- $freeName := site.Params.freeName -}}
 
-<section class="page-hero">
-  <div class="kicker">AI Resource List</div>
-  <h1>{{ $freeName }}</h1>
-  <p class="lede">{{ $free.count }} 条厂商官方开放的免费 AI 资源，逐条标注免费额度、有效期、是否需实名与信用卡、国内能否直连。先按方向挑，或直接进全量检索台按条件筛。</p>
-  <div class="statrow">
-    <div><b>{{ $free.count }}</b><span>条资源</span></div>
-    <div><b>{{ $free.cats }}</b><span>个分类</span></div>
-    <div><b>{{ $free.direct }}</b><span>条国内可直连</span></div>
+<section class="page-hero split">
+  <div class="ph-main">
+    <div class="kicker">AI Resource List</div>
+    <h1>{{ $freeName }}</h1>
+    <p class="lede">{{ $free.count }} 条厂商官方开放的免费 AI 资源，逐条标注免费额度、有效期、是否需实名与信用卡、国内能否直连。先按方向挑，或直接进全量检索台按条件筛。</p>
+    <div class="head-actions">
+      <a class="btn primary big" href="{{ "free/resources/" | relURL }}">查看全部 {{ $free.count }} 条
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn ghost big" href="{{ "free/categories/" | relURL }}">按分类浏览</a>
+    </div>
   </div>
-  <div class="head-actions">
-    <a class="btn primary big" href="{{ "free/resources/" | relURL }}">查看全部 {{ $free.count }} 条
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    </a>
-    <a class="btn ghost big" href="{{ "free/categories/" | relURL }}">按分类浏览</a>
-  </div>
+  <aside class="ph-facts" aria-label="清单速览">
+    <div class="ph-fact"><b>{{ $free.count }}</b><span>条厂商官方免费资源</span></div>
+    <div class="ph-fact"><b>{{ $free.cats }}</b><span>个方向分类</span></div>
+    <div class="ph-fact"><b>{{ $free.direct }}</b><span>条国内可直连</span></div>
+    <p class="ph-note">免费额度、有效期、是否需实名与信用卡逐条标注。收录标准与核对方法见 <a href="{{ "free/about/" | relURL }}">收录说明</a>。</p>
+  </aside>
 </section>
 
 <section class="blk">
