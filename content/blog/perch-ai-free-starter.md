@@ -35,4 +35,4 @@ GitHub 上有个 perch2api，把内部接口包成 OpenAI 兼容网关，本地�
 
 **账号风险自己扛。** 上面那个第三方网关，官方的态度已经说得很明白，要用就拿小号试。
 
-官网：https://www.perchai.app/pricing
+官网：[perchai.app/pricing](https://www.perchai.app/pricing)

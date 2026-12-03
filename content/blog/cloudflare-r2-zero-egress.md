@@ -40,4 +40,4 @@ tags:
 
 两家都兼容 S3，代码改个 endpoint 就能换，不存在绑死的问题。
 
-官网：https://dash.cloudflare.com/ → R2 对象存储
+官网：[dash.cloudflare.com → R2 对象存储](https://dash.cloudflare.com/)

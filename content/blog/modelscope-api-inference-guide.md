@@ -48,5 +48,5 @@ opencode 在 `opencode.jsonc` 的 `providers` 里加一项，package 填 `aisdk:
 
 生图是另一套入口：AIGC 专区（`modelscope.cn/aigc/models`）的文生图模型，网页上先试效果，要接进日常工具可以挂一个 MCP 服务，让 AI 直接调 `modelscope_image_generate` 生成并保存到本地。这部分同样消耗魔粒。
 
-官网：https://modelscope.cn/models
-魔粒规则：https://modelscope.cn/docs/magicube/intro
+官网：[modelscope.cn/models](https://modelscope.cn/models)
+魔粒规则：[modelscope.cn/docs/magicube/intro](https://modelscope.cn/docs/magicube/intro)

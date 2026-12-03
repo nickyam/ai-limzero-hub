@@ -1,11 +1,10 @@
 {{- /* 全站统一页脚：四栏（品牌 / 逛 / 关于 / 联系）+ 底栏。
+       2026-12-03 精简：逛栏只留板块级入口，去掉计数与二级视图
+       （全部资源 / 分类总览，/free/ 首页已有按钮）；站点地图仅 robots.txt 声明，不进页脚。
        备案号只在 site.Params.icp 非空时输出，避免出现占位虚线。 */ -}}
 {{- $freeName := site.Params.freeName -}}
 {{- $blogName := site.Params.blogName -}}
 {{- $dshName := site.Params.dshName -}}
-{{- $freeCount := hugo.Data.portal.free.count -}}
-{{- $dshCount := hugo.Data.portal.dsh.count -}}
-{{- $noteCount := len (where site.RegularPages "Section" "blog") -}}
 {{- /* /dsh/ 板块的二级页面（全部插件 / 别装错 / 按分类 / 按标签 / 怎么装）
        不再单独占一条二级导航带，入口由本页脚承担；其余板块仍指向全站入口。 */ -}}
 {{- $isDsh := eq .Section "dsh" -}}
@@ -26,19 +25,17 @@
         <h3>逛</h3>
         <ul>
           {{- if $isDsh }}
-          <li><a href="/dsh/plugins/">全部插件（{{ $dshCount }}）</a></li>
+          <li><a href="/dsh/plugins/">全部插件</a></li>
           <li><a href="/dsh/confusions/">别装错</a></li>
           <li><a href="/dsh/categories/">按分类</a></li>
           <li><a href="/dsh/tags/">按标签</a></li>
           <li><a href="{{ "free/" | relURL }}">{{ $freeName }}</a></li>
           <li><a href="{{ "blog/" | relURL }}">{{ $blogName }}</a></li>
           {{- else }}
-          <li><a href="{{ "free/" | relURL }}">{{ $freeName }}（{{ $freeCount }}）</a></li>
-          <li><a href="/dsh/">{{ $dshName }}（{{ $dshCount }}）</a></li>
-          <li><a href="{{ "blog/" | relURL }}">{{ $blogName }}（{{ $noteCount }}）</a></li>
-          <li><a href="{{ "blog/tags/" | relURL }}">札记标签</a></li>
-          <li><a href="{{ "free/resources/" | relURL }}">全部资源</a></li>
-          <li><a href="{{ "free/categories/" | relURL }}">分类总览</a></li>
+          <li><a href="{{ "free/" | relURL }}">{{ $freeName }}</a></li>
+          <li><a href="/dsh/">{{ $dshName }}</a></li>
+          <li><a href="{{ "blog/" | relURL }}">{{ $blogName }}</a></li>
+          <li><a href="{{ "blog/tags/" | relURL }}">{{ $blogName }}标签</a></li>
           {{- end }}
         </ul>
       </div>
@@ -62,7 +59,6 @@
         <ul>
           <li><a href="mailto:me@nickyam.com">me@nickyam.com</a></li>
           <li><a href="{{ "blog/index.xml" | relURL }}">{{ $blogName }} RSS</a></li>
-          <li><a href="{{ "sitemap.xml" | relURL }}">站点地图</a></li>
         </ul>
       </div>
     </div>

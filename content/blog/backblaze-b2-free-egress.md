@@ -33,4 +33,4 @@ tags:
 
 拿来放照片备份、代码仓库的 dump、静态站的图片，或者不常读但要留着的归档，都合适。高频小文件读写、要求强一致性的场景别用它——它是对象存储，不是文件系统。
 
-官网：https://www.backblaze.com/cloud-storage
+官网：[backblaze.com/cloud-storage](https://www.backblaze.com/cloud-storage)

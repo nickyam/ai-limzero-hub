@@ -45,5 +45,5 @@ console.altare.gg 注册，邮箱或 Discord 都行。控制台 Home 页的 Plan
 
 有一点要如实说：我核查的当下 console.altare.gg 返回 503，没能亲自走一遍注册流程，「不要卡」这条来自原作者的实测和官网 FAQ（写着 Every team starts on the Always Free plan、Plus is entirely optional），没有官方页面明示，以官网为准。
 
-官网：https://altare.gg
-定价页：https://altare.gg/en/pricing
+官网：[altare.gg](https://altare.gg)
+定价页：[altare.gg/en/pricing](https://altare.gg/en/pricing)
