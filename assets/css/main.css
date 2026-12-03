@@ -75,7 +75,7 @@ body.is-page::before{
   mask-image:radial-gradient(800px 470px at 50% 6%,#000 18%,transparent 78%);
 }
 /* 内容必须压在网格之上；页头本身 z-index:60，不用管 */
-body.is-page #main,body.is-page .subnav,body.is-page .site-footer{position:relative;z-index:1}
+body.is-page #main,body.is-page .site-footer{position:relative;z-index:1}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 img{max-width:100%}
@@ -145,14 +145,6 @@ kbd{font:inherit;font-size:11px;padding:1px 5px;border-radius:5px;border:1px sol
 .mnav a:last-child{border-bottom:0}
 .mnav a[aria-current]{color:var(--accent);font-weight:600}
 .mnav .mnav-search{display:flex;align-items:center;gap:9px;color:var(--muted);width:100%;text-align:left}
-
-/* 板块内次级导航（拾零集：分类 / 全部资源；笔记：全部标签） */
-.subnav{border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--bg-soft) 55%,transparent)}
-.subnav-in{display:flex;gap:2px;align-items:center;height:42px;overflow-x:auto;scrollbar-width:none}
-.subnav-in::-webkit-scrollbar{display:none}
-.subnav a{font-size:13px;color:var(--muted);padding:5px 11px;border-radius:8px;white-space:nowrap;transition:.16s}
-.subnav a:hover{color:var(--fg);background:var(--bg-soft)}
-.subnav a[aria-current]{color:var(--accent);background:var(--accent-soft);font-weight:600}
 
 /* ── 3. 页脚 ─────────────────────────────────────── */
 .site-footer{margin-top:56px;border-top:1px solid var(--border);background:var(--bg-soft);flex-shrink:0}
