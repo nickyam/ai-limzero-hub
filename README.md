@@ -107,17 +107,17 @@ ai-limzero-hub/
 │   ├── blog/                   # 札记列表 / 文章 / 标签总览
 │   ├── resources/single.html   # 资源详情
 │   ├── partials/               # header / footer / search-panel / seo / schema…
-│   ├── partials/dsh/           # DSH 板块自己的 header/footer/card/schema/ad…
+│   ├── partials/dsh/           # DSH 板块的 card/schema/ad/doc-head|foot（页头页脚已并入主站）
 │   ├── dsh/                    # 板块首页、插件库列表、分类/标签索引（layout 指定）
 │   ├── plugins/single.html     # 插件详情
 │   ├── confusions/single.html  # 易混名单
 │   ├── {plugin_tags,categories}/{term,terms}.html  # 两套 taxonomy
 │   ├── shortcodes/n.html       # 正文里取数字用（Markdown 不解析 Hugo 模板）
-│   └── index.searchindex.json  # ⌘K 搜索索引（主站与 /dsh/ 共用）
+│   └── index.searchindex.json  # ⌘K 搜索索引（全站唯一一份，site.js 消费）
 ├── assets/
-│   ├── css/main.css            # 主站样式表（含 chroma 代码高亮配色）
-│   ├── css/dsh.css             # DSH 板块样式表（同一套 chroma 配色）
-│   └── js/{site,cards,filters}.js + {dsh-site,dsh-search}.js
+│   ├── css/main.css            # ★ 全站唯一样式表：变量、页头页脚、卡片、长文、chroma
+│   ├── css/dsh.css             # 插件板块组件层：变量全部别名到 main.css，只留卡片/筛选/速览
+│   └── js/{site,cards,filters}.js + dsh-site.js
 ├── static/                     # robots.txt、favicon.svg、ads.txt、icons/
 ├── scripts/
 │   ├── dev.py                  # ★ 本地开发服务器（校验+生成+构建+自动刷新）

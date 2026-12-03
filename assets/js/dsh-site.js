@@ -1,41 +1,8 @@
 /* 首页筛选 / 本地搜索 / 分类吸顶 / 复制命令，零依赖 */
 
-/* ── 明暗切换：全站都要跑，必须放在下面 `if (!input) return` 之前 ── */
-(function () {
-  var root = document.documentElement;
-  var btn = document.querySelector('[data-theme-toggle]');
-  var meta = document.querySelector('meta[data-theme-color]');
-  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-
-  function apply(theme, save) {
-    root.dataset.theme = theme;
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b1120' : '#ffffff');
-    if (btn) {
-      var name = theme === 'dark' ? '切换到浅色模式' : '切换到暗色模式';
-      btn.setAttribute('aria-label', name);
-      btn.setAttribute('title', name);
-      btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-    }
-    if (save) { try { localStorage.setItem('dsh-theme', theme); } catch (e) {} }
-  }
-
-  apply(root.dataset.theme === 'dark' ? 'dark' : 'light', false);
-
-  if (btn) btn.addEventListener('click', function () {
-    apply(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
-  });
-
-  /* 系统主题变化只在用户没手动点过时跟随；点过之后以 localStorage 为准。 */
-  if (mq) {
-    var onChange = function (e) {
-      var saved = null;
-      try { saved = localStorage.getItem('dsh-theme'); } catch (err) {}
-      if (saved !== 'light' && saved !== 'dark') apply(e.matches ? 'dark' : 'light', false);
-    };
-    if (mq.addEventListener) mq.addEventListener('change', onChange);
-    else if (mq.addListener) mq.addListener(onChange);
-  }
-})();
+/* 2026-12-03 视觉统一：明暗切换与 localStorage 键（lz-theme）全部交给主站 site.js，
+   这里不再重复实现，否则两个脚本会互相覆盖 root.dataset.theme。
+   本文件只负责插件板块自己的交互：筛选、分页、整卡可点、复制命令、吸顶偏移。 */
 
 /* ── 整卡可点：点卡片任意空白/摘要/页脚进详情页（2026-11-30） ──
    卡片出现在首页 / 分类页 / 标签页，里面只有两个链接：标题（进详情）与
@@ -256,8 +223,9 @@
   var active = 'all';
   var PAGE_SIZE = 24;
   var filtersWrap = document.querySelector('.filters-wrap');
-  var headerEl = document.querySelector('.site-header');
-  function headerH() { return headerEl ? headerEl.offsetHeight : 64; }
+  /* 吸顶偏移读主站页头（.hd 的 id 是 hd），合并前这里读的是 DSH 自己的 .site-header */
+  var headerEl = document.getElementById('hd');
+  function headerH() { return headerEl ? headerEl.offsetHeight : 60; }
   var page = 1;
   var visible = []; // 当前筛选下命中的卡片（按页面顺序）
 

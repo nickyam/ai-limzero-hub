@@ -1,8 +1,12 @@
-{{ partial "dsh/footer.html" . }}
-  {{ partial "dsh/search-dialog.html" . }}
+{{/* 2026-12-03 视觉统一：页脚、全站搜索面板、主题切换全部换成主站那一套。
+     页脚按 .Section == "dsh" 自动换成插件板块的入口（全部插件 / 别装错 / 按分类 / 按标签）。
+     搜索不再单独开一个「只搜插件」的浮层，改由 site.js 唤起主站 ⌘K 面板，
+     索引是同一份 /search-index.json，插件条目照常能搜到。 */}}
+{{ partial "footer.html" . }}
+{{ partial "search-panel.html" . }}
+  {{- $sjs := resources.Get "js/site.js" | minify | fingerprint -}}
+  <script src="{{ $sjs.RelPermalink }}" integrity="{{ $sjs.Data.Integrity }}" defer></script>
   {{- $js := resources.Get "js/dsh-site.js" | minify | fingerprint -}}
   <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
-  {{- $sjs := resources.Get "js/dsh-search.js" | minify | fingerprint -}}
-  <script src="{{ $sjs.RelPermalink }}" integrity="{{ $sjs.Data.Integrity }}" defer></script>
 </body>
 </html>

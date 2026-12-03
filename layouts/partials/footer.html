@@ -6,6 +6,9 @@
 {{- $freeCount := hugo.Data.portal.free.count -}}
 {{- $dshCount := hugo.Data.portal.dsh.count -}}
 {{- $noteCount := len (where site.RegularPages "Section" "blog") -}}
+{{- /* /dsh/ 板块的二级页面（全部插件 / 别装错 / 按分类 / 按标签 / 怎么装）
+       不再单独占一条二级导航带，入口由本页脚承担；其余板块仍指向全站入口。 */ -}}
+{{- $isDsh := eq .Section "dsh" -}}
 <footer class="site-footer">
   <div class="shell">
     <div class="ft">
@@ -20,20 +23,36 @@
       <div>
         <h3>逛</h3>
         <ul>
+          {{- if $isDsh }}
+          <li><a href="/dsh/plugins/">全部插件（{{ $dshCount }}）</a></li>
+          <li><a href="/dsh/confusions/">别装错</a></li>
+          <li><a href="/dsh/categories/">按分类</a></li>
+          <li><a href="/dsh/tags/">按标签</a></li>
+          <li><a href="{{ "free/" | relURL }}">{{ $freeName }}</a></li>
+          <li><a href="{{ "blog/" | relURL }}">{{ $blogName }}</a></li>
+          {{- else }}
           <li><a href="{{ "free/" | relURL }}">{{ $freeName }}（{{ $freeCount }}）</a></li>
           <li><a href="/dsh/">{{ $dshName }}（{{ $dshCount }}）</a></li>
           <li><a href="{{ "blog/" | relURL }}">{{ $blogName }}（{{ $noteCount }}）</a></li>
           <li><a href="{{ "blog/tags/" | relURL }}">札记标签</a></li>
           <li><a href="{{ "free/resources/" | relURL }}">全部资源</a></li>
           <li><a href="{{ "free/categories/" | relURL }}">分类总览</a></li>
+          {{- end }}
         </ul>
       </div>
       <div>
         <h3>关于</h3>
         <ul>
+          {{- if $isDsh }}
+          <li><a href="/dsh/about/">关于本站</a></li>
+          <li><a href="/dsh/guide/">怎么装插件</a></li>
+          <li><a href="/dsh/privacy/">广告与隐私</a></li>
+          <li><a href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener noreferrer">DSH 官方仓库</a></li>
+          {{- else }}
           <li><a href="{{ "about/" | relURL }}">关于本站</a></li>
           <li><a href="{{ "free/privacy/" | relURL }}">隐私与广告</a></li>
           <li><a href="{{ "free/disclaimer/" | relURL }}">免责声明</a></li>
+          {{- end }}
         </ul>
       </div>
       <div>

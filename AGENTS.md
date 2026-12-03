@@ -36,7 +36,10 @@
 - 板块内不再有二级导航（`section-bar` 已于 2026-12-03 删除，`/blog/` 的标题区也删了）；
   板块内页面的入口一律靠「板块首页内联按钮 + 页脚」，新增页面必须先在这两处铺入口。
 - `partials/footer.html`：四列（品牌 / 逛 / 关于 / 联系）+ 底栏（© 年份、免责、备案号 `site.Params.icp`）。
-- 样式只有一份 `assets/css/main.css`（13 节，见文件内分节注释）；`blog.css`、`theme.js`、`modal.js` 已删，不要复活。
+- 样式以 `assets/css/main.css` 为唯一基础层（13 节，见文件内分节注释）：变量、页头页脚、卡片、检索台、长文、chroma 全在这里。
+  插件板块另有一层 `assets/css/dsh.css`，**只放插件特有组件**，所有 `--color-*` 都别名到 main.css 的 `--bg/--fg/--accent/--r/--w`，
+  不再有第二套色板、第二套字体、第二个暗色块。页面加载顺序必须是 main.css → dsh.css。
+  已删除且不要复活：`blog.css`、`theme.js`、`modal.js`、`dsh-search.js`、`partials/dsh/{header,footer,search-dialog}.html`、`static/fonts/*`（Hanken Grotesk / Plex Mono / Newsreader 全部下线，改走 system 栈）。
 - 搜索面板在 `partials/search-panel.html`，索引由 `layouts/index.searchindex.json` 在构建期生成（板块 3 + 全部资源 + 插件 154 + 札记 4 + 页面 7）。
 
 ## 首页（/）
@@ -121,7 +124,7 @@ bash deploy/deploy.sh                # 部署（唯一上线路径，串起上�
 ## 铁律（违反 = 事故）
 
 1. **部署只走 `deploy/deploy.sh`，不经 GitHub；先上线再 push**（push 到 main 才触发 CI，Actions 延迟 2~3h）。
-2. **`--delete` 目前仍保护 `dsh/`**：2026-12-03 合并后 `/dsh/` 已经是本仓库产物，但保护规则 `P dsh/` 要等合并产物确认上线后才撤——顺序反了会一条命令删掉整个板块。必须用 GNU rsync，macOS 自带 openrsync 会静默忽略 protect 规则。
+2. **`--delete` 只保留 `P .well-known/` 一条保护规则**：`/dsh/` 自 2026-12-03 起也是本仓库产物，原有的 `P dsh/` 已在合并上线确认后撤掉（撤之前必须先带保护跑一轮，顺序反了会一条命令删掉整个板块）。必须用 GNU rsync（`/opt/homebrew/bin/rsync`），macOS 自带 openrsync 会静默忽略 protect 规则。
 3. **`/about/` 不能被旧路径 301 吃掉**：nginx 那条 `^/(resources|categories|submit|privacy|disclaimer)` 正则里已经删掉 about，别再写回去。
 4. **不做核验状态机制**（`verify_status` 已删，勿再提）；资源失效直接删条目。
 5. **只收官方原生免费资源**，批量扩充必须人工 filter。
@@ -134,6 +137,9 @@ bash deploy/deploy.sh                # 部署（唯一上线路径，串起上�
 12. **DSH 的 baseof 五份同内容**：Hugo 只按 `.Type` 找 baseof，板块用到的 type 有 5 个（dsh / plugins / confusions / plugin_tags / categories）。头尾都在 `layouts/partials/dsh/doc-head.html` 与 `doc-foot.html`，那五个文件各三行，改样式只动 partial。
 13. **插件标签用 `plugin_tags` 而不是 `tags`**：`tags` 是札记的，permalink 绑在 `/blog/tags/`；一个 taxonomy 只有一套 URL 规则。新增分类/标签体系前先看 `config.toml` 的 `[taxonomies]` 三行注释。
 14. **`/dsh/` 不投 Auto Ads**：主站 `params.adsense.enabled=true` 是给内容页的，DSH 的 baseof 只认 `fixed.enabled`，别把 `enabled` 的判断加回去，否则插件页会被自动插位。
+15. **一套观感，不做板块专属皮肤**（2026-12-03 起）：四个板块共用页头、页脚、⌘K 面板、字体栈、栏宽（1240/22）、卡片与长文规范。
+    新增样式先看 main.css 有没有现成的（`.btn .cat-card .taglist .page-hero .prose .fields`），没有再往 dsh.css 加，且只能用 `var(--color-*)` 别名引用颜色。
+    反例（已删，勿复活）：DSH 自己的 `.site-header` / `.footer-grid` / `.btn` 定义 / `@font-face` / 搜索浮层。
 
 ## 扩充流程
 

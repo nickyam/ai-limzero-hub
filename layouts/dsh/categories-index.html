@@ -9,15 +9,20 @@
     <h1>{{ .Title }}</h1>
     <p>{{ .Description }}</p>
   </header>
-  <div class="category-grid">
+  {{/* 2026-12-03 视觉统一：卡片直接复用主站 /free/categories/ 的 .cat-grid / .cat-card
+       （标题 17px、右上角计数胶囊、底部「查看 N 个 →」），不再自己画一套 .category-card。 */}}
+  <div class="cat-grid">
     {{ range hugo.Data.dsh.derived.categories }}
       {{ $term := .id }}{{ $label := .label }}{{ $desc := .desc }}
       {{ $cnt := 0 }}{{ with index $tax $term }}{{ $cnt = len . }}{{ end }}
       {{ with site.GetPage (printf "/categories/%s" $term) }}
-      <a class="category-card" href="{{ .RelPermalink }}">
-        <h2>{{ $label }}</h2>
-        <p>{{ $desc }}</p>
-        <span>{{ $cnt }} 个插件</span>
+      <a class="cat-card" href="{{ .RelPermalink }}">
+        <div class="cat-card-head">
+          <h2>{{ $label }}</h2>
+          <span class="cat-count">{{ $cnt }}</span>
+        </div>
+        <p class="cat-blurb">{{ $desc }}</p>
+        <span class="cat-more">查看 {{ $cnt }} 个 →</span>
       </a>
       {{ end }}
     {{ end }}

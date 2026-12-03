@@ -17,7 +17,7 @@
     </a>
     <nav class="nav" aria-label="主导航">
       <a href="{{ "free/" | relURL }}"{{ if eq $sec "free" }} aria-current="page"{{ end }}>{{ $freeName }}</a>
-      <a href="/dsh/">{{ $dshName }}</a>
+      <a href="/dsh/"{{ if eq $sec "dsh" }} aria-current="page"{{ end }}>{{ $dshName }}</a>
       <a href="{{ "blog/" | relURL }}"{{ if eq $sec "blog" }} aria-current="page"{{ end }}>{{ $blogName }}</a>
     </nav>
     <div class="hd-r">
@@ -40,7 +40,7 @@
       搜索全站
     </button>
     <a href="{{ "free/" | relURL }}"{{ if eq $sec "free" }} aria-current="page"{{ end }}>{{ $freeName }} · {{ $freeCount }} 条</a>
-    <a href="/dsh/">{{ $dshName }} · {{ $dshCount }} 个</a>
+    <a href="/dsh/"{{ if eq $sec "dsh" }} aria-current="page"{{ end }}>{{ $dshName }} · {{ $dshCount }} 个</a>
     <a href="{{ "blog/" | relURL }}"{{ if eq $sec "blog" }} aria-current="page"{{ end }}>{{ $blogName }} · {{ $noteCount }} 篇</a>
     <a href="{{ "about/" | relURL }}">关于本站</a>
   </div>

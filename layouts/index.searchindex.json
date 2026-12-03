@@ -1,6 +1,7 @@
 {{- /* 全站搜索索引：/search-index.json
-       由 assets/js/site.js（主站 ⌘K）与 assets/js/dsh-search.js（/dsh/ 板块浮层）
-       共用同一份。条目结构：t=类型 n=名称 m=副标 u=地址 k=关键词（供模糊匹配）
+       由 assets/js/site.js 一处消费（⌘K 面板）。2026-12-03 视觉统一后，
+       /dsh/ 不再有自己的搜索浮层，也就没有第二个消费者了。条目结构：
+       t=类型 n=名称 m=副标 u=地址 k=关键词（供模糊匹配）
 
        2026-12-03 并入 DSH 后，插件不再是「另一仓库的数据」：
        直接遍历本站 type=plugins 的页面，字段取 params.plugin。

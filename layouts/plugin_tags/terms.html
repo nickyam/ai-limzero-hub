@@ -6,22 +6,26 @@
     <p>{{ if eq .Data.Plural "categories" }}本站把插件分成 {{ len .Pages }} 类；分类是本站整理视角，不是官方分类。{{ else }}只列挂满 3 个条目以上的标签，太窄的不单独建页。{{ end }}</p>
   </header>
   {{ if eq .Data.Plural "categories" }}
-  <div class="category-grid">
+  {{/* 2026-12-03 视觉统一：改用主站 /free/categories/ 的 .cat-grid / .cat-card */}}
+  <div class="cat-grid">
     {{ range .Pages }}
     {{ $term := .Data.Term }}
     {{ $label := $term }}{{ with index hugo.Data.dsh.derived.category_map $term }}{{ $label = . }}{{ end }}
     {{ $desc := "" }}{{ range hugo.Data.dsh.derived.categories }}{{ if eq .id $term }}{{ $desc = .desc }}{{ end }}{{ end }}
-    <a class="category-card" href="{{ .RelPermalink }}">
-      <h2>{{ $label }}</h2>
-      <p>{{ $desc }}</p>
-      <span>{{ len .Pages }} 个插件</span>
+    <a class="cat-card" href="{{ .RelPermalink }}">
+      <div class="cat-card-head">
+        <h2>{{ $label }}</h2>
+        <span class="cat-count">{{ len .Pages }}</span>
+      </div>
+      <p class="cat-blurb">{{ $desc }}</p>
+      <span class="cat-more">查看 {{ len .Pages }} 个 →</span>
     </a>
     {{ end }}
   </div>
   {{ else }}
-  <div class="tag-cloud">
+  <div class="taglist">
     {{ $shown := 0 }}
-    {{ range .Pages }}{{ if ge (len .Pages) 3 }}{{ $shown = add $shown 1 }}<a class="tag tag-lg" href="{{ .RelPermalink }}">{{ .Title }} <span>{{ len .Pages }}</span></a>{{ end }}{{ end }}
+    {{ range .Pages }}{{ if ge (len .Pages) 3 }}{{ $shown = add $shown 1 }}<a href="{{ .RelPermalink }}">{{ .Title }} <span>{{ len .Pages }}</span></a>{{ end }}{{ end }}
   </div>
   {{ if eq $shown 0 }}<p class="muted">暂时还没有挂满 3 个条目的标签。</p>{{ end }}
   {{ end }}

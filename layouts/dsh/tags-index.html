@@ -13,12 +13,13 @@
     <h1>{{ .Title }}</h1>
     <p>{{ .Description }}</p>
   </header>
+  {{/* 与札记标签页同一个 .taglist 组件（胶囊 + 等宽计数），不另起一套 .tag-cloud */}}
   {{ if $items }}
-  <div class="tag-cloud">
+  <div class="taglist">
     {{ range sort $items "n" "desc" }}
       {{ $term := .term }}{{ $n := .n }}
       {{ with site.GetPage (printf "/plugin_tags/%s" $term) }}
-      <a class="tag tag-lg" href="{{ .RelPermalink }}">{{ $term }} <span>{{ $n }}</span></a>
+      <a href="{{ .RelPermalink }}">{{ $term }} <span>{{ $n }}</span></a>
       {{ end }}
     {{ end }}
   </div>

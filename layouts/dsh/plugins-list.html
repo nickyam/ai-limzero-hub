@@ -6,18 +6,18 @@
     {{ with .Description }}<p>{{ . }}</p>{{ end }}
   </header>
 
-  {{ if eq .Type "plugins" }}
-    {{/* 固定广告位：卡片流上方响应式横幅，列表页统一落点。 */}}
-    {{ partial "dsh/ad.html" (dict "slot" site.Params.adsense.fixed.slot_list "class" "ad-list" "label" "列表广告") }}
+  {{/* 固定广告位：卡片流上方响应式横幅，列表页统一落点。 */}}
+  {{ partial "dsh/ad.html" (dict "slot" site.Params.adsense.fixed.slot_list "class" "ad-list" "label" "列表广告") }}
 
-    {{/* 2026-11-21：原来是 133 张卡一次性输出（164KB、无分页），改成 Hugo 真分页，每页 36 条。 */}}
-    {{ $pag := .Paginate (sort .Pages "Weight" "desc") 36 }}
-    <div class="cards">
-      {{ range $pag.Pages }}{{ partial "dsh/card.html" (dict "page" .) }}{{ end }}
-    </div>
-    {{ partial "dsh/list-pager.html" $pag }}
-  {{ else }}
-    <ul class="plain-list">{{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
-  {{ end }}
+  {{/* 2026-11-21：原来是 133 张卡一次性输出（164KB、无分页），改成 Hugo 真分页，每页 36 条。
+       2026-12-03 修：合并前这里是 `if eq .Type "plugins"` —— 旧的 /plugins/ 是顶层 section，
+       .Type 天然等于 plugins；并入 content/dsh/ 之后 section 变成 dsh，条件永不成立，
+       于是 154 条全掉进 else 的纯文字清单（无分页、无卡片）。
+       本模板只被 content/dsh/plugins/_index.md 使用，条件本身多余，删掉直接渲染卡片流。 */}}
+  {{ $pag := .Paginate (sort .Pages "Weight" "desc") 36 }}
+  <div class="cards">
+    {{ range $pag.Pages }}{{ partial "dsh/card.html" (dict "page" .) }}{{ end }}
+  </div>
+  {{ partial "dsh/list-pager.html" $pag }}
 </div>
 {{ end }}
