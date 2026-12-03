@@ -18,7 +18,7 @@
 | 路径 | 内容 | 源 |
 | --- | --- | --- |
 | `/` | 门户首页：三个板块入口 + 混排时间线 + 分类构成 | `layouts/index.html`，数据 `data/portal.yaml` |
-| `/free/` | AI 资源清单总览（9 个分类 + 最近收录） | `content/free/_index.md` + `layouts/free-home.html` |
+| `/free/` | AI 资源清单总览（分类卡片 + 最近收录，分类数由数据现算） | `content/free/_index.md` + `layouts/free-home.html` |
 | `/free/resources/` | 全部条目检索台（6 维筛选，条数由 `hugo.Data.resources` 现算） | `content/free/resources/_index.md`（`full_list: true`）+ `layouts/_default/section.html` |
 | `/free/categories/` | 分类总览 | `content/free/categories/_index.md` + `layouts/categories.html` |
 | `/free/about/` | 收录说明（口径与纠错） | `content/free/about.md` |

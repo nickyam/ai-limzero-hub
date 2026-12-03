@@ -93,6 +93,19 @@ sources:
       Mistral console.mistral.ai、Cohere dashboard.cohere.com、Cerebras cloud.cerebras.ai、
       Together together.ai/pricing、HuggingFace Inference。多数需海外网络，收录时标「需要特殊网络」。
 
+  - id: vendor-ai-observability
+    name: "AI 观测与评测平台定价页"
+    layer: vendor
+    kind: html-links
+    url: https://langfuse.com/pricing
+    enabled: false
+    trust: high
+    note: >
+      LLM 追踪 / 评测平台定价页合集：Langfuse、LangSmith、Arize AX、Braintrust、Opik、
+      LangWatch、Latitude、Maxim、Future AGI、telemetry.dev、evalship。
+      坑：这类平台的免费档按 span / trace / unit / credit / event 计，单位各家不统一，
+      收录时必须写清「按什么计、免费多少、留几天」，只写「有免费档」等于没说。
+
   - id: vendor-infra
     name: "海外基础设施免费档"
     layer: vendor

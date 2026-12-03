@@ -3006,3 +3006,206 @@
   remark: 注册免费档无需绑卡。单项目超出免费额度后按每项目最低 $5/月计费，不用就删项目；新用户另有 $250 六个月额度（领这个要绑卡）。
   source_id: free-for-dev
   tags: [国内可访问, 每月免费]
+
+# ============ AI观测·评测 ============
+# 这一类不收「模型」，收的是「看着模型跑得怎么样」的平台：追踪（trace）、评测（eval）、
+# 模拟压测、生产监控。计量单位各家不同（span / trace / unit / credit / event），
+# 收录时一律写清「按什么计、免费多少、留多久」，只写「有免费档」等于没说。
+
+- name: Langfuse
+  slug: langfuse
+  added_on: "2026-12-03"
+  type: AI观测·评测
+  model_name: LLM 追踪 · 提示词管理 · 评测
+  free_type: 永久免费
+  quota: Cloud Hobby 档 $0、无需信用卡：每月 50,000 units（一次观测计 1 unit）、2 个用户、数据保留 30 天、摄取限 1,000 请求/分钟；MIT 许可能自托管，自托管不计用量
+  validity: 长期有效（免费档常设，官方未标注截止日期）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: "https://langfuse.com/"
+  rule_url: "https://langfuse.com/pricing"
+  remark: 真正不限量得自托管，Cloud 免费档 30 天就删数据；Hobby 只有 2 个席位，团队一上人就得升 Core（$29/月）。MIT 开源，但被 ClickHouse 收购后的路线值得留意。
+  source_id: vendor-ai-observability
+  tags: [海外服务, 国内可访问, 永久免费, 开源, 可自托管]
+
+- name: LangSmith
+  slug: langsmith
+  added_on: "2026-12-03"
+  type: AI观测·评测
+  model_name: Agent 追踪 · 评测 · LangGraph 部署
+  free_type: 永久免费
+  quota: Developer 档 $0/席位：1 个席位、每月 5,000 条 base trace，超量按 $0.005/条计；base trace 默认只保留 14 天，开启在线评测会自动延长留存
+  validity: 长期有效（免费档常设）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: "https://smith.langchain.com/"
+  rule_url: "https://www.langchain.com/pricing"
+  remark: 按 trace 计费、不按 span 计，多步 Agent 一次运行算 1 条，这点比按 span 计的同行省。但 1 个席位 + 14 天留存，只够单人调试；自托管只在 Enterprise 且要 license。
+  source_id: vendor-ai-observability
+  tags: [海外服务, 国内可访问, 永久免费]
+
+- name: Arize AX / Phoenix
+  slug: arize
+  added_on: "2026-12-03"
+  type: AI观测·评测
+  model_name: AX 托管云 + Phoenix 开源自托管
+  free_type: 永久免费
+  quota: AX Free $0、无需信用卡：每月 25,000 个 trace span、1 GB 摄取量、15 天留存，用户数与评测次数不限；Phoenix 可自托管，用量只受自己机器限制
+  validity: 长期有效（免费档常设，官方未标注截止日期）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: "https://arize.com/"
+  rule_url: "https://arize.com/pricing/"
+  remark: Phoenix 是 Elastic License 2.0 的「源码可见」项目，不是 OSI 开源，别拿它对外提供托管服务。25k span 在 Agent 场景烧得很快，一次请求通常就 8–15 个 span。
+  source_id: vendor-ai-observability
+  tags: [海外服务, 国内可访问, 永久免费, 可自托管]
+
+- name: Braintrust
+  slug: braintrust
+  added_on: "2026-12-03"
+  type: AI观测·评测
+  model_name: 评测 · 数据集 · 生产追踪
+  free_type: 每月重置
+  quota: Starter $0、无需信用卡：每月 10,000 次评分（scores）、1 GB 处理后数据、14 天留存，另含每月 $10 模型额度；用户、项目、数据集与实验数量不限
+  validity: 每月重置、长期有效
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: "https://www.braintrust.dev/"
+  rule_url: "https://www.braintrust.dev/pricing"
+  remark: 免费档不限席位是最大优势——产品经理、领域专家都能进来看结果，不用按人头买许可。代价是 14 天留存做不了月度回归对比，下一档直接 $249/月。
+  source_id: vendor-ai-observability
+  tags: [海外服务, 国内可访问, 每月免费]
+
+- name: Opik（Comet）
+  slug: opik-comet
+  added_on: "2026-12-03"
+  type: AI观测·评测
+  model_name: 追踪 · 评测 · 提示词自动优化
+  free_type: 每月重置
+  quota: Cloud 免费档 $0、无需信用卡：每月 25,000 spans、最多 10 名成员、60 天数据留存；Pro $19/月提到 100k spans；Apache 2.0 自托管不限量
+  validity: 每月重置、长期有效
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: "https://www.comet.com/site/products/opik/"
+  rule_url: "https://www.comet.com/site/pricing/"
+  remark: 自托管跑的是完整产品，不是阉割版，这点比多数「开源自托管只给社区版」的同行实在。云免费档 60 天留存也比 Langfuse 慷慨；但仍按 span 计，多步 Agent 要自己估量。
+  source_id: vendor-ai-observability
+  tags: [海外服务, 国内可访问, 每月免费, 开源, 可自托管]
+
+- name: LangWatch
+  slug: langwatch
+  added_on: "2026-12-03"
+  type: AI观测·评测
+  model_name: 追踪 · 评测 · Agent 模拟压测
+  free_type: 每月重置
+  quota: Developer 免费档：每月 50,000 events、2 个用户、14 天数据访问，另含各 3 个场景 / 模拟 / 自定义评测；无需信用卡
+  validity: 每月重置、长期有效
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: "https://langwatch.ai/"
+  rule_url: "https://langwatch.ai/pricing"
+  remark: 特色是用 AI 扮演用户跑多轮对话压测，上线前找漏洞比人肉点强。免费档 14 天 + 2 席位只够验证；正式团队要 Growth（按席位 + 事件计费）。自托管不加 license 也能跑基础功能，SSO/RBAC 才要 Enterprise。
+  source_id: vendor-ai-observability
+  tags: [海外服务, 国内可访问, 每月免费, 可自托管]
+
+- name: Latitude
+  slug: latitude
+  added_on: "2026-12-03"
+  type: AI观测·评测
+  model_name: 生产追踪 · 故障聚类 · 评测数据集
+  free_type: 每月重置
+  quota: Starter $0：每月 20,000 credits、30 天数据留存、席位不限（超额硬截断、不自动扣费）；Pro $99/月给 100k credits；MIT 许可能自托管
+  validity: 每月重置、长期有效
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: "https://latitude.so/"
+  rule_url: "https://latitude.so/pricing"
+  remark: 强项在事后：把相似的失败会话聚成一个 issue，再派 Claude Code / Cursor 去改并开 PR。数据托管在欧洲（西班牙公司），在意数据出境的可以看这条。
+  source_id: vendor-ai-observability
+  tags: [海外服务, 国内可访问, 每月免费, 开源, 可自托管]
+
+- name: Maxim AI
+  slug: maxim-ai
+  added_on: "2026-12-03"
+  type: AI观测·评测
+  model_name: 评测 · Agent 模拟 · 生产观测
+  free_type: 永久免费
+  quota: Developer 档 Free Forever：最多 3 个席位、1 个工作区、每月 10,000 条日志、3 天数据留存；模拟运行与在线评测不含在免费档，需 Professional（$29/席/月起）
+  validity: 长期有效（官方标 Free Forever）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: "https://www.getmaxim.ai/evals"
+  rule_url: "https://www.getmaxim.ai/evals/pricing"
+  remark: 免费档给的是日志 + 基础实验，3 天留存基本只能当调试窗口，压测和在线评测都在付费档。官网首页现在主推 Bifrost 网关，评测平台的定价要进 /evals/pricing 才看得到。
+  source_id: vendor-ai-observability
+  tags: [海外服务, 国内可访问, 永久免费]
+
+- name: Future AGI
+  slug: future-agi
+  added_on: "2026-12-03"
+  type: AI观测·评测
+  model_name: 追踪 · 评测 · 网关 · 护栏
+  free_type: 每月重置
+  quota: 免费档无卡：每月 50 GB trace 存储、2,000 AI credits、10 万次网关请求、100 万文本模拟 token + 60 分钟语音模拟，30 天留存，成员与项目不限
+  validity: 每月重置、长期有效
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: "https://futureagi.com/"
+  rule_url: "https://futureagi.com/pricing"
+  remark: 把追踪、评测、网关、护栏、模拟塞进一条流水线，不想拼五个工具的小团队可以看。核心 Apache 2.0，Docker Compose 可自托管。2,000 credits 只够轻量跑，LLM 评审走 BYOK 才不烧额度。
+  source_id: vendor-ai-observability
+  tags: [海外服务, 国内可访问, 每月免费, 开源, 可自托管]
+
+- name: telemetry.dev
+  slug: telemetry-dev
+  added_on: "2026-12-03"
+  type: AI观测·评测
+  model_name: OpenTelemetry 追踪 · 成本 · MCP 分析
+  free_type: 每月重置
+  quota: Free $0、无需信用卡：每月 30,000 个摄取单元（每个 span / 日志 / 指标各算 1 个）、14 天留存、1 个项目、2 个席位；用量到 36,000 单元即拒收
+  validity: 每月重置、长期有效
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: "https://telemetry.dev/"
+  rule_url: "https://telemetry.dev/pricing"
+  remark: 按 span 计的单位，一条 5 个 span 的 trace 就是 5 个单元，接生产前先算量。超限不是扣费而是返回 429 拒收，数据就断了。纯 OTLP 接入，已有 OpenTelemetry 体系的话迁移成本最低。
+  source_id: vendor-ai-observability
+  tags: [海外服务, 国内可访问, 每月免费]
+
+- name: evalship
+  slug: evalship
+  added_on: "2026-12-03"
+  type: AI观测·评测
+  model_name: PR 级评测门禁 · 生产调用监控
+  free_type: 永久免费
+  quota: Free $0：公开仓库不限量免费；私有仓库 1 个、2 个用户、30 天评测历史，每月评测事件额度官网定价页标为 25 万条（该数字近期调整过，下单前以官网为准）
+  validity: 长期有效（免费档常设）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: "https://evalship.com/"
+  rule_url: "https://evalship.com/docs/pricing"
+  remark: 它不做追踪面板，只管「这次改动弄坏了哪些 eval」，靠 GitHub App 在每个 PR 上留评论、必要时卡住合并，和 Langfuse / Braintrust 并存而不是替代。eval 跑在你自己的机器或 CI 上，模型 Key 不用交给它。
+  source_id: vendor-ai-observability
+  tags: [海外服务, 国内可访问, 永久免费]
