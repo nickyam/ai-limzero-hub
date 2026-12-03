@@ -1,7 +1,7 @@
 free:
-  count: 187
+  count: 190
   cats: 10
-  direct: 86
+  direct: 89
   hint: 以下条目均无需实名认证、无需绑定信用卡，中国大陆可直接访问。
   pills:
   - name: 大模型API
@@ -24,7 +24,7 @@ free:
     count: 16
   - name: AI观测·评测
     slug: ai观测评测
-    count: 11
+    count: 14
   - name: 存储·CDN
     slug: 存储cdn
     count: 8

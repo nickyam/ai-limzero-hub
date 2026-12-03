@@ -3209,3 +3209,57 @@
   remark: 它不做追踪面板，只管「这次改动弄坏了哪些 eval」，靠 GitHub App 在每个 PR 上留评论、必要时卡住合并，和 Langfuse / Braintrust 并存而不是替代。eval 跑在你自己的机器或 CI 上，模型 Key 不用交给它。
   source_id: vendor-ai-observability
   tags: [海外服务, 国内可访问, 永久免费]
+
+- name: AgentOps
+  slug: agentops
+  added_on: "2026-12-03"
+  type: AI观测·评测
+  model_name: 智能体追踪 · 会话回放 · 成本追踪
+  free_type: 每月重置
+  quota: Basic $0、无需信用卡：每月 5,000 events（一次 LLM 调用、工具调用或多智能体交互各计 1 个），含框架无关 SDK、400+ 模型的调用成本追踪、会话回放与分析；日志留存与导出要升 Pro
+  validity: 每月重置、长期有效
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: "https://www.agentops.ai/"
+  rule_url: "https://www.agentops.ai/#pricing"
+  remark: 按「事件」不按请求计，一次多智能体运行几十个事件是常态，5,000/月认真开发两三天就见底，当评估档用、别当免费额度用。强项是多智能体时间线回放，CrewAI / AutoGen / LangGraph 是一等公民；只有单次 LLM 调用的话用它偏浪费。
+  source_id: vendor-ai-observability
+  tags: [海外服务, 国内可访问, 每月免费]
+
+- name: Weights & Biases Weave
+  slug: weave
+  added_on: "2026-12-03"
+  type: AI观测·评测
+  model_name: 追踪 · 评估 · 评分器（挂在 W&B 平台内）
+  free_type: 永久免费
+  quota: Free 档 $0（官方定位个人开发）：每月 1 GB Weave 数据摄取、5 GB 存储、最多 5 个 model seats，含追踪、评估、scorer 与生产监控；超出摄取按 $0.10/MB 计，Pro $60/月起给 1.5 GB 摄取与 100 GB 存储
+  validity: 长期有效（免费档常设）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: "https://wandb.ai/site/weave/"
+  rule_url: "https://wandb.ai/site/pricing"
+  remark: 免费额度按「摄取字节」算而不是按条数，1 GB 在真实流量下很快见底，超量 $0.10/MB 折合 $100/GB——这才是把人推去 Pro 的真正原因。已经在 W&B 里记实验的团队接入几乎零成本，评估结果就落在原来那堆 run 旁边；不用的团队，单为追踪引入一整套平台偏重。2026 年被 CoreWeave 收购，定价与品牌正向 CoreWeave Forge 迁移，下单前看清合同主体。
+  source_id: vendor-ai-observability
+  tags: [海外服务, 国内可访问, 永久免费]
+
+- name: Confident AI（DeepEval）
+  slug: confident-ai
+  added_on: "2026-12-03"
+  type: AI观测·评测
+  model_name: LLM 评测 · 回归测试 · 追踪看板
+  free_type: 永久免费
+  quota: Free Forever $0：2 个用户席位、1 个项目、每周 5 次测试运行（超出锁定）、1 GB-month trace spans（超出丢弃）；配套的 DeepEval 是 Apache-2.0 开源库，本地与 CI 里跑评测不限次数
+  validity: 长期有效（免费档常设）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: "https://www.confident-ai.com/"
+  rule_url: "https://www.confident-ai.com/pricing"
+  remark: 免费档的价值主要在 DeepEval 这个库本身——开源、能塞进 pytest，评测在你自己的机器或 CI 上跑，只有要把结果推到云端看板才受「每周 5 次」限制。云端下一档直接 $200/月，中间没有档位，个人和小团队基本就停在免费档。多数指标要调 LLM 打分，那部分 token 钱自付。
+  source_id: vendor-ai-observability
+  tags: [海外服务, 国内可访问, 永久免费]
