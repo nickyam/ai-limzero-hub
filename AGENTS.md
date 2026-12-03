@@ -19,12 +19,12 @@
 | --- | --- | --- |
 | `/` | 门户首页：三个板块入口 + 混排时间线 + 分类构成 | `layouts/index.html`，数据 `data/portal.yaml` |
 | `/free/` | AI 资源清单总览（9 个分类 + 最近收录） | `content/free/_index.md` + `layouts/free-home.html` |
-| `/free/resources/` | 全部 161 条检索台（6 维筛选） | `content/free/resources/_index.md`（`full_list: true`）+ `layouts/_default/section.html` |
+| `/free/resources/` | 全部条目检索台（6 维筛选，条数由 `hugo.Data.resources` 现算） | `content/free/resources/_index.md`（`full_list: true`）+ `layouts/_default/section.html` |
 | `/free/categories/` | 分类总览 | `content/free/categories/_index.md` + `layouts/categories.html` |
 | `/free/about/` | 收录说明（口径与纠错） | `content/free/about.md` |
 | `/about/` | 全站「关于本站」 | `content/about.md` |
 | `/blog/` | 札记列表 / 文章 / 标签 | `content/blog/` + `layouts/blog/` |
-| `/search-index.json` | ⌘K 站内搜索索引（330 条） | `layouts/index.searchindex.json` |
+| `/search-index.json` | ⌘K 站内搜索索引（构建期生成） | `layouts/index.searchindex.json` |
 | `/dsh/` | DSH 插件图谱 | `dsh-plugin-hub` 仓库单独部署，本仓库不碰 |
 
 🔴 **根域是 Hugo 的 baseURL**（`config.toml`、`deploy.sh`、CI 三处必须一致）。`/free/`、`/blog/` 都是内容 section，不是独立站；不要再用「子路径站」的旧配置。
@@ -33,10 +33,11 @@
 
 - `layouts/_default/baseof.html` 是唯一外壳，按 `container` / `home` / `narrow`（札记）三档宽度切换，并加载 `site.js`、`cards.js`、`filters.js`。
 - `partials/header.html`：品牌（凌 + 凌零集 + Limzero AI Hub）→ 回 `/`；主导航只有三个板块；右侧 ⌘K 搜索 + 明暗切换；≤820px 收进抽屉 `#mnav`。
-- `partials/section-bar.html`：板块内次级导航（`/free/` 四页、`/blog/` 三页），别把板块内页面塞进主导航。
+- 板块内不再有二级导航（`section-bar` 已于 2026-12-03 删除，`/blog/` 的标题区也删了）；
+  板块内页面的入口一律靠「板块首页内联按钮 + 页脚」，新增页面必须先在这两处铺入口。
 - `partials/footer.html`：四列（品牌 / 逛 / 关于 / 联系）+ 底栏（© 年份、免责、备案号 `site.Params.icp`）。
 - 样式只有一份 `assets/css/main.css`（13 节，见文件内分节注释）；`blog.css`、`theme.js`、`modal.js` 已删，不要复活。
-- 搜索面板在 `partials/search-panel.html`，索引由 `layouts/index.searchindex.json` 在构建期生成（板块 3 + 资源 161 + 插件 154 + 札记 4 + 页面 8 = 330 条）。
+- 搜索面板在 `partials/search-panel.html`，索引由 `layouts/index.searchindex.json` 在构建期生成（板块 3 + 全部资源 + 插件 154 + 札记 4 + 页面 7）。
 
 ## 首页（/）
 

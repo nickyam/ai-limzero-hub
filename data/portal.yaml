@@ -1,27 +1,27 @@
 free:
-  count: 161
+  count: 176
   cats: 9
-  direct: 60
+  direct: 75
   hint: 以下条目均无需实名认证、无需绑定信用卡，中国大陆可直接访问。
   pills:
   - name: 大模型API
     slug: 大模型api
-    count: 41
+    count: 42
   - name: AI推理工具
     slug: ai推理工具
-    count: 35
-  - name: AI编程助手
-    slug: ai编程助手
-    count: 18
+    count: 36
   - name: 免费API
     slug: 免费api
-    count: 17
-  - name: 后端·数据库
-    slug: 后端数据库
-    count: 15
+    count: 26
+  - name: AI编程助手
+    slug: ai编程助手
+    count: 19
   - name: 云服务器·容器
     slug: 云服务器容器
-    count: 14
+    count: 16
+  - name: 后端·数据库
+    slug: 后端数据库
+    count: 16
   - name: 存储·CDN
     slug: 存储cdn
     count: 8
@@ -49,21 +49,36 @@ free:
     type: 免费API
     desc: 免费 API Key 默认每小时 200 次、每月 20,000 次请求，可商用免署名；在应用内标注来源可申请提额（以官网为…
   recent:
-  - name: 云知声 U Plan
-    url: free/resources/unisound-uplan/
-    label: 大模型API
-    desc: Free 档 ¥0/月，每周 2,500 积分（另 5 小时动态窗口 500 积分），覆盖 U2-Flash / U2-Med…
-    date: '2026-11-17'
-  - name: 商汤日日新 SenseNova Token Plan
-    url: free/resources/sensenova-token-plan/
-    label: 大模型API
-    desc: Free 公测档 ¥0/月，每模型每 5 小时 1,500 次调用（特殊模型除外），最多 20 个 API Key…
-    date: '2026-11-06'
-  - name: 美团 LongCat API 开放平台
-    url: free/resources/longcat-api/
-    label: 大模型API
-    desc: 官方开放平台提供每日免费 Token 额度、按自然日刷新；官方 ChangeLog 记载额度可经有效反馈提升…
-    date: '2026-11-06'
+  - name: Firecrawl
+    url: free/resources/firecrawl/
+    label: 免费API
+    desc: Free 档每月 1,000 积分，1 积分约等于 1 页基础抓取（Search 每 10 条结果 2 积分…
+    date: '2026-12-03'
+  - name: Context.dev
+    url: free/resources/context-dev/
+    label: 免费API
+    desc: Free 档每月 1,000 积分（标准抓取 1 积分/次，带 JSON 抽取 5 积分/页），2 个并发、10 次/分钟…
+    date: '2026-12-03'
+  - name: Brave Search API
+    url: free/resources/brave-search-api/
+    label: 免费API
+    desc: Free 档每月 $5 额度（Search 按 $5 / 1,000 次请求计，约 1,000 次/月）…
+    date: '2026-12-03'
+  - name: Algolia
+    url: free/resources/algolia/
+    label: 免费API
+    desc: Free 档每月 10,000 次搜索请求、50,000 条记录、5,000 次推荐请求、5,000 次爬取，无需信用卡…
+    date: '2026-12-03'
+  - name: Geekflare API
+    url: free/resources/geekflare-api/
+    label: 免费API
+    desc: Free 档每月 500 积分、1 名成员、1 次/秒，失败请求不计费；网页抓取 0.25–1 积分/页，搜索 2 积分…
+    date: '2026-12-03'
+  - name: IPstack
+    url: free/resources/ipstack/
+    label: 免费API
+    desc: Free 档每月 100 次请求，仅返回地理位置字段，不含时区 / 货币 / 连接与威胁模块，不支持商业用途，具体以官网为准
+    date: '2026-12-03'
 dsh:
   count: 154
   cats: 13

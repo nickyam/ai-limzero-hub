@@ -2734,3 +2734,275 @@
   remark: "国产 MaaS 平台（云知声旗下），Free 档 OpenAI 兼容：Base URL 填 https://maas-api.unisound.com/v1 、模型名 u2-flash，可直接用 OpenAI SDK；官方 quickstart 写明支持 Codex / Claude Code / OpenCode / Trae 等工具接入。领取后在「控制台 > 订阅管理 > U Plan」拿套餐专属 API Key（每账户一把、不可自建）。平台注册需实名认证（官方 U2-Decision 页写明「注册、实名认证、获取 API KEY」流程），免费档无需绑卡。官方订阅概要载明当前限时免除忙时加倍消耗、积分按输入/输出 Token 系数抵扣；Free 档官方未标注到期时间，但周积分 7 天刷新、未用完不结转，本站按「每月重置」中性标注、以官网实时页面为准。医疗模型 U2-Med / U2-RadiMed 是云知声强项，做普通对话/编程用 U2-Flash 即可。"
   source_id: vendor-cn-llm
   tags: [国内可访问, OpenAI兼容, 每月免费, 实名认证]
+
+# ============ 新增（脚本追加，来源见 source_id）============
+
+- name: Firecrawl
+  slug: firecrawl
+  added_on: "2026-12-03"
+  type: 免费API
+  model_name: 网页抓取 / 站点爬取，输出 LLM 可直接用的 Markdown
+  free_type: 每月重置
+  quota: "Free 档每月 1,000 积分，1 积分约等于 1 页基础抓取（Search 每 10 条结果 2 积分，JSON 抽取每页 5 积分），2 个并发浏览器，抓取 / 映射 / 搜索 10 次/分钟，无需绑卡，具体以官网为准"
+  validity: 每月刷新、长期有效（官方未标注截止）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: "https://www.firecrawl.dev/"
+  rule_url: "https://www.firecrawl.dev/pricing"
+  remark: "官方定价页写明失败请求不计费、积分不结转、超出后按 $5 加购 1,000 积分（仅付费档）。开源版可自托管，适合给 RAG 与 agent 抓网页。"
+  source_id: free-for-dev
+  tags: [国内可访问, 每月免费]
+
+- name: Context.dev
+  slug: context-dev
+  added_on: "2026-12-03"
+  type: 免费API
+  model_name: 网页抓取 / 搜索 / 站点地图，返回结构化数据
+  free_type: 每月重置
+  quota: "Free 档每月 1,000 积分（标准抓取 1 积分/次，带 JSON 抽取 5 积分/页），2 个并发、10 次/分钟，包含 JS 渲染与代理，具体以官网为准"
+  validity: 每月刷新、长期有效（官方未标注截止）
+  need_realname: 否
+  need_credit_card: 以官网为准
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: "https://www.context.dev/"
+  rule_url: "https://www.context.dev/pricing"
+  remark: 官方定价页未说明是否需绑卡，以注册流程为准。按积分统一计费，搜索、爬取、品牌信息、人物检索共用同一池。
+  source_id: free-for-dev
+  tags: [国内可访问, 每月免费]
+
+- name: Brave Search API
+  slug: brave-search-api
+  added_on: "2026-12-03"
+  type: 免费API
+  model_name: 独立索引的网页 / 新闻 / 图片搜索，适合 RAG 与 agent
+  free_type: 每月重置
+  quota: "Free 档每月 $5 额度（Search 按 $5 / 1,000 次请求计，约 1,000 次/月），Search 接口 50 次/秒；需绑定信用卡做身份验证，按预付费额度扣减，具体以官网为准"
+  validity: 每月刷新，官方未标注截止
+  need_realname: 否
+  need_credit_card: 是
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: "https://brave.com/search/api/"
+  rule_url: "https://brave.com/search/api/"
+  remark: 官方页面同时出现「每月 $5 免费额度」与「每月最高 $20 免费调用」两种说法，实际额度以控制台为准；绑卡是为防滥用，不是订阅，不用不会扣费。
+  source_id: free-for-dev
+  tags: [国内可访问, 每月免费, 海外服务]
+
+- name: Algolia
+  slug: algolia
+  added_on: "2026-12-03"
+  type: 免费API
+  model_name: 托管搜索（拼写容错 / 相关性 / 前端组件库）
+  free_type: 每月重置
+  quota: "Free 档每月 10,000 次搜索请求、50,000 条记录、5,000 次推荐请求、5,000 次爬取，无需信用卡，具体以官网为准"
+  validity: 每月刷新、长期有效（官方标注无到期）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: "https://www.algolia.com/"
+  rule_url: "https://www.algolia.com/pricing"
+  remark: "超出后搜索按 $0.50 / 1,000 次起、记录按 $0.40 / 1,000 条计（Grow 档）。NeuralSearch 与 AI 排序在付费档（Grow Plus 及以上），免费档是关键词搜索。"
+  source_id: free-for-dev
+  tags: [国内可访问, 每月免费]
+
+- name: Geekflare API
+  slug: geekflare-api
+  added_on: "2026-12-03"
+  type: 免费API
+  model_name: 网页抓取 / 搜索 / 截图 / DNS 查询，共 16 个接口
+  free_type: 每月重置
+  quota: Free 档每月 500 积分、1 名成员、1 次/秒，失败请求不计费；网页抓取 0.25–1 积分/页，搜索 2 积分，截图 / PDF 5 积分，元数据 / DNS 0.5 积分，具体以官网为准
+  validity: 每月刷新、长期有效（官方 FAQ 写明每月重置）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: "https://geekflare.com/api/"
+  rule_url: "https://geekflare.com/api/"
+  remark: 16 个接口共用一个积分池、一把 Key，可直接当 MCP 服务给 Claude / ChatGPT / Cursor 用；免费档日志保留 7 天。
+  source_id: free-for-dev
+  tags: [国内可访问, 每月免费]
+
+- name: IPstack
+  slug: ipstack
+  added_on: "2026-12-03"
+  type: 免费API
+  model_name: IP 地理位置查询
+  free_type: 每月重置
+  quota: Free 档每月 100 次请求，仅返回地理位置字段，不含时区 / 货币 / 连接与威胁模块，不支持商业用途，具体以官网为准
+  validity: 每月刷新、长期有效（官方标注无需信用卡）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: "https://ipstack.com/"
+  rule_url: "https://ipstack.com/pricing"
+  remark: "免费档限非商业使用；要商用或要完整字段需 Basic 档（$12.99/月、50,000 次）。也可作为 MCP 工具接进 agent。"
+  source_id: free-for-dev
+  tags: [国内可访问, 每月免费]
+
+- name: Browse AI
+  slug: browse-ai
+  added_on: "2026-12-03"
+  type: 免费API
+  model_name: 网页数据抽取与监控（无代码 / REST API）
+  free_type: 每月重置
+  quota: Free 档每月 50 积分（约 50 页或 500 行数据），1 个域名，robots 不限，REST API 与 webhook 同享；无需绑卡、长期有效，具体以官网为准
+  validity: 每月刷新、长期有效（官方明确不是试用）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: "https://www.browse.ai/"
+  rule_url: "https://www.browse.ai/pricing"
+  remark: 计费规则是「一页算一积分、十行算一积分，取大者」；监控每跑一次都计积分，数据保留 90 天。
+  source_id: free-for-dev
+  tags: [国内可访问, 每月免费]
+
+- name: Pantry
+  slug: pantry
+  added_on: "2026-12-03"
+  type: 后端·数据库
+  model_name: 云端 JSON 存储（CRUD API）
+  free_type: 永久免费
+  quota: 免费：100 个 basket（JSON 对象），每个最大 1.44 MB，合计约 100 MB 存储；无需自建数据库，具体以官网为准
+  validity: 长期免费（项目开源，官方未设到期）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: "https://getpantry.cloud/"
+  rule_url: "https://getpantry.cloud/"
+  remark: 适合小项目、hackathon 与原型；提供 CRUD API、只读公开 URL、可选 JSON Schema 校验；不提供 SQL 与事务。
+  source_id: free-for-dev
+  tags: [国内可访问, 永久免费, 免Key]
+
+- name: Agent Data Hub
+  slug: agent-data-hub
+  added_on: "2026-12-03"
+  type: 免费API
+  model_name: 官方统计数据 / 汇率 / 央行利率（只读数据连接器）
+  free_type: 每日重置
+  quota: "免费：每个 IP 每天 1,000 次数据调用（全部工具共享，UTC 0 点重置），无需账号与 API Key，具体以官网为准"
+  validity: 长期有效（官方未标注截止）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: "https://api.agentdatahub.de/"
+  rule_url: "https://api.agentdatahub.de/docs"
+  remark: "只读连接器，覆盖 466 个端点、4 万余条目录（World Bank / Eurostat / Destatis / ECB / OECD 等），每条结果带来源、许可证与数据新鲜度；MCP 地址 https://api.agentdatahub.de/mcp。"
+  source_id: free-for-dev
+  tags: [国内可访问, 每日免费, 免Key]
+
+- name: XposedOrNot
+  slug: xposedornot
+  added_on: "2026-12-03"
+  type: 免费API
+  model_name: 邮箱 / 域名泄露查询
+  free_type: 每日重置
+  quota: 免费：按 IP 限流，社区 API 单工具每小时 25–100 次、每天 50–500 次（邮箱泄露查询为 100 次/天），无需账号与 Key，具体以官网为准
+  validity: 长期有效（官方 FAQ 说明免费档长期开放）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: "https://xposedornot.com/"
+  rule_url: "https://xposedornot.com/mcp"
+  remark: "MCP 端点 https://api.xposedornot.com/mcp，可直接接 Claude / Cursor / Cline；要更高并发需付费 xonAPI+。"
+  source_id: free-for-dev
+  tags: [国内可访问, 每日免费, 免Key]
+
+- name: Voxell Forge
+  slug: voxell-forge
+  added_on: "2026-12-03"
+  type: 大模型API
+  model_name: Turbo 文本嵌入（1024 维）、Pro（2560 维）
+  free_type: 永久免费
+  quota: Turbo 文本嵌入模型免费使用、无需绑卡；Pro（2560 维）为付费。官方未公布免费档的速率与配额，具体以官网为准
+  validity: 长期有效（官方文档标注 Turbo 免费）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 是
+  access_note: 国内可直连
+  official_url: "https://voxell.ai/"
+  rule_url: "https://voxell.ai/docs/"
+  remark: "OpenAI 兼容，base URL 填 https://api.voxell.ai/v1，用 Google 账号登录后拿 Key。同站还有 RAG（Answers）与自托管实时同步（Lux），那些不是免费档。"
+  source_id: free-for-dev
+  tags: [国内可访问, 永久免费, OpenAI兼容]
+
+- name: v0
+  slug: v0
+  added_on: "2026-12-03"
+  type: AI编程助手
+  model_name: React / shadcn-ui / Tailwind 界面生成（Vercel 出品）
+  free_type: 每日重置
+  quota: Free 档新用户一次性 $5 额度，另有每天 7 条消息上限；支持 Design Mode 与 GitHub 同步，具体以官网为准
+  validity: 每日额度长期有效（官方未标注截止），新用户额度一次性
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: "https://v0.app/"
+  rule_url: "https://v0.app/pricing"
+  remark: 生成的是可复制粘贴的 React 代码，可直接部署到 Vercel。付费 Plus $30/月含每月 $30 额度与每日登录 $2 额度。
+  source_id: free-for-dev
+  tags: [国内可访问, 每日免费]
+
+- name: Roboflow
+  slug: roboflow
+  added_on: "2026-12-03"
+  type: AI推理工具
+  model_name: 视觉模型训练与推理（RF-DETR / YOLO / SAM / Qwen3-VL 等 50+）
+  free_type: 每月重置
+  quota: "Free 档每月 10 积分，约可训练 30 个模型或跑 80,000 次推理；20 个项目，工作区与模型默认私有，具体以官网为准"
+  validity: 每月刷新、长期有效（官方未标注截止）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: "https://roboflow.com/"
+  rule_url: "https://roboflow.com/pricing"
+  remark: 训练、推理、标注都消耗积分；自托管 Inference 免费，模型权重可下载（部分模型商用需额外许可）。数据默认私有，可选择性发布到 Roboflow Universe。
+  source_id: free-for-dev
+  tags: [国内可访问, 每月免费]
+
+- name: Modal
+  slug: modal
+  added_on: "2026-12-03"
+  type: 云服务器·容器
+  model_name: Serverless GPU / CPU 容器，按秒计费
+  free_type: 每月重置
+  quota: Starter 档 $0 起、按用量计费，每月含 $30 免费额度；3 个席位、250 个容器 / 10 个 GPU 并发、每月 1 TiB 出网，具体以官网为准
+  validity: 每月发放、长期有效（官方未标注截止）
+  need_realname: 否
+  need_credit_card: 以官网为准
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: "https://modal.com/"
+  rule_url: "https://modal.com/pricing"
+  remark: "只按实际计算时间计费，闲置不计费；H100 约 $0.001192/秒、CPU 约 $0.0000131/核/秒。学术用户可申请最高 $10,000 额度，初创另有 credit 计划。"
+  source_id: free-for-dev
+  tags: [国内可访问, 每月免费]
+
+- name: Catalyst by Zoho
+  slug: catalyst-zoho
+  added_on: "2026-12-03"
+  type: 云服务器·容器
+  model_name: Serverless 函数 / 容器 / 数据库 / 前端托管 / QuickML
+  free_type: 每月重置
+  quota: "免费档每月自动重置、长期有效：Functions 25,000 GB-秒、AppSail 900 GB-分钟、Data Store 2 GB、Stratus 文件存储 5 GB、Web Client 托管 30 万次请求、QuickML 100 万输入 / 50 万输出 token、Zia 各接口 100 次，具体以官网为准"
+  validity: 每月重置、长期有效（官方 FAQ 明确无到期）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: "https://catalyst.zoho.com/"
+  rule_url: "https://catalyst.zoho.com/free-tier.html"
+  remark: 注册免费档无需绑卡。单项目超出免费额度后按每项目最低 $5/月计费，不用就删项目；新用户另有 $250 六个月额度（领这个要绑卡）。
+  source_id: free-for-dev
+  tags: [国内可访问, 每月免费]

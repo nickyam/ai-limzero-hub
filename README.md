@@ -25,11 +25,11 @@
 | 站点路径 | 内容 | 由谁维护 |
 | --- | --- | --- |
 | `/` | 门户首页（三板块入口 + 混排时间线 + 分类构成） | `layouts/index.html`，数据来自 `data/portal.yaml` |
-| `/free/` | AI 资源清单：总览 / 分类 / 全部 161 条检索台 | `content/free/`，资源页由脚本生成 |
+| `/free/` | AI 资源清单：总览 / 分类 / 全部条目检索台 | `content/free/`，资源页由脚本生成 |
 | `/blog/` | 札记：列表 / 文章 / 标签 | `content/blog/`、`layouts/blog/` |
 | `/about/` | 全站「关于本站」 | `content/about.md` |
 | `/dsh/` | DSH 插件图谱 | `dsh-plugin-hub` 仓库，单独部署 |
-| `/search-index.json` | ⌘K 站内搜索索引（构建期生成，330 条） | `layouts/index.searchindex.json` |
+| `/search-index.json` | ⌘K 站内搜索索引（构建期生成） | `layouts/index.searchindex.json` |
 
 ```
 data/resources.yaml                   ← 唯一数据源（手工/流水线维护）
@@ -58,7 +58,7 @@ bash deploy/deploy.sh
 
 | 角色 | 说明 |
 |---|---|
-| **保险箱** | 版本历史与备份。161 条核实的额度数据是本站最值钱的资产，务必定期 push |
+| **保险箱** | 版本历史与备份。全部已核实条目的额度数据是本站最值钱的资产，务必定期 push |
 | **数据体检 CI** | `build.yml` 每次 push 跑 `validate.py`，坏数据进不了 main |
 | ~~部署通道~~ | **不参与**。Actions 只出 `public/` artifact 供人工抽查，不会推送到服务器 |
 
@@ -91,10 +91,10 @@ ai-limzero-hub/
 │   ├── _default/baseof.html    # ★ 全站唯一外壳（页头 / 二级导航 / 页脚 / 搜索面板）
 │   ├── index.html              # 门户首页六区块
 │   ├── free-home.html          # /free/ 总览
-│   ├── _default/section.html   # 全部 161 条检索台（服务端渲染筛选项）
+│   ├── _default/section.html   # 全量检索台（服务端渲染筛选项）
 │   ├── blog/                   # 札记列表 / 文章 / 标签总览
 │   ├── resources/single.html   # 资源详情
-│   ├── partials/               # header / footer / section-bar / search-panel / seo / schema…
+│   ├── partials/               # header / footer / search-panel / seo / schema…
 │   ├── shortcodes/n.html       # 正文里取数字用（Markdown 不解析 Hugo 模板）
 │   └── index.searchindex.json  # ⌘K 搜索索引
 ├── assets/
