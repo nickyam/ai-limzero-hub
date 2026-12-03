@@ -106,9 +106,10 @@
 .hero-panel-caps { display: flex; flex-wrap: wrap; gap: 8px; margin: 7px 0; }
 .hero-panel-cap { font-size: 11.6px; color: var(--muted); background: var(--bg-soft); border: 1px solid var(--border); border-radius: 999px; padding: 4px 11px; white-space: nowrap; }
 .hero-panel-cap--on { color: var(--accent); background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 32%, var(--border)); }
-/* 示例每刷轮换，结果区钉两行标题 + 两行说明的高度，避免文字长短不同把首屏撑得忽高忽低。
-   2026-12-03：整卡从 400×~295 收到 400×~255，横向长方形更耐看（原比例接近正方形）。 */
-.hero-panel-result { display: flex; flex-direction: column; justify-content: center; gap: 3px; height: 68px; padding: 8px 14px; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--r-sm); background: var(--card); }
+/* 示例每刷轮换：给一个最小高度让短例子不塌，长例子（版本要求会折两行）自行撑开。
+   卡片是底边锚定的，撑高只会让顶边上移几像素，不会把下面的检索台顶下去。
+   2026-12-03：整卡收到 400×~240（横向长方形），底边锚在左栏末行小字上，顶边自然落在导语首行。 */
+.hero-panel-result { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-height: 72px; padding: 8px 14px; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--r-sm); background: var(--card); }
 .hero-panel-row-k { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-family: var(--mono); font-size: var(--text-sm); font-weight: 500; line-height: 1.5; color: var(--fg); overflow-wrap: anywhere; overflow: hidden; }
 .hero-panel-row-v { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: var(--text-xs); line-height: 1.55; color: var(--muted); overflow: hidden; }
 .hero-panel-foot { margin: 4px 0 0; font-size: var(--text-xs); color: var(--muted); }
