@@ -555,17 +555,17 @@
   type: 存储·CDN
   model_name: ""
   free_type: 永久免费
-  quota: 前 10 GB 存储免费，每天 1 GB 下载流量免费（与 Cloudflare 合作时经 CF 出网不计费），具体额度以官网为准
-  validity: 长期
-  need_credit_card: "以官网为准"
+  quota: 前 10 GB 存储永久免费；每月免费出网额度 = 月均存储量的 3 倍（存 10 GB 可免费用 30 GB 出网），经 Cloudflare 等 CDN 伙伴回源出网不计流量费。超出 3 倍后按 $0.01/GB，存储超出免费额度按 $6.95/TB/月起。Class A/B/C 请求免费，Class D 每万次 $0.004、每天前 2500 次免费，具体以官网为准
+  validity: 长期（每月按平均存储量重算出网额度）
+  need_credit_card: "否"
   need_realname: 否
   openai_compatible: 否
   access_note: 需要特殊网络（境外服务，大陆访问不稳定）
   official_url: "https://www.backblaze.com/cloud-storage"
   rule_url: "https://www.backblaze.com/cloud-storage/pricing"
-  remark: S3 兼容的老牌低价对象存储，1 GB/天的免费下载量适合小流量站点。与 Cloudflare 有 Bandwidth Alliance 合作，经 CF 回源出网免费，是 R2 之外的低成本备选。
+  remark: 注册只要邮箱、不要求信用卡，这点与 Cloudflare R2 相反（R2 出网永久零费用但要留卡）。注意 $6.95/TB 是存储单价，不是出网单价——出网超额按 $0.01/GB 计（约 $10/TB）。Class D 是列表类操作，批量扫文件时留意每天前 2500 次免费额度。适合备份、图床、归档；不适合高频小文件读写与强一致性场景。S3 兼容，换 endpoint 即可迁移。
   source_id: vendor-infra
-  tags: [海外服务, 需科学上网, 永久免费, S3兼容]
+  tags: [海外服务, 需科学上网, 永久免费, 免信用卡, S3兼容]
 
 - name: Supabase
   slug: supabase
