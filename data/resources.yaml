@@ -538,17 +538,17 @@
   type: 存储·CDN
   model_name: ""
   free_type: 永久免费
-  quota: 每月 10 GB 存储、100 万次 A 类操作（写）、1000 万次 B 类操作（读），出网流量完全免费，具体额度以官网为准
+  quota: 每月 10 GB 存储、100 万次 A 类操作（写）、1000 万次 B 类操作（读），出网流量永久零费用；免费层只适用于 Standard 存储类，Infrequent Access 不计免费额度。超出后 Standard 存储 $0.015/GB·月、A 类 $4.50/百万次、B 类 $0.36/百万次，具体以官网为准
   validity: 长期（每月重置）
-  need_credit_card: "否"
+  need_credit_card: "是"
   need_realname: 否
   openai_compatible: 否
   access_note: 需要特殊网络（Cloudflare 在大陆访问不稳定）
   official_url: "https://www.cloudflare.com/developer-platform/r2/"
   rule_url: "https://developers.cloudflare.com/r2/pricing/"
-  remark: 核心卖点：出网流量零费用（S3 每 TB 约 $90，R2 为 0），做图床/文件分发最省钱。兼容 S3 API，现有代码改个 endpoint 即可。需先在控制台手动启用 R2 才会计费生效。10 GB 大约放 2 万张压缩图。
+  remark: 核心卖点：出网流量零费用（S3 每 GB 约 $0.09，R2 为 0），做图床/文件分发最省钱。开通要在控制台走一遍 checkout 添加 R2 订阅，需留 PayPal 或银行卡（Visa / Mastercard / Amex）与账单地址，免费层 $0 不会扣钱，但要授权超出部分按月扣款——所以是「不用花钱，但要留卡」。Infrequent Access 存储类另有 $0.01/GB 检索费与 30 天最短存储期。兼容 S3 API，现有代码改个 endpoint 即可。
   source_id: vendor-infra
-  tags: [海外服务, 需科学上网, 永久免费, 零出网费, S3兼容]
+  tags: [海外服务, 需科学上网, 永久免费, 需绑卡, 零出网费, S3兼容]
 
 - name: Backblaze B2
   slug: backblaze-b2
