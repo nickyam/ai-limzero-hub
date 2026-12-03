@@ -1,0 +1,30 @@
+{{ define "main" }}
+{{- /* 2026-12-03 并入主站后，/dsh/tags/ 不再是 taxonomy 总览页（那个还在根级
+       /plugin_tags/，由 nginx 301 指过来），而是 content/dsh/tags/_index.md 这个实体 section 页。
+       所以这里自己从 site.Taxonomies 取数据并按条目数排序，不再依赖 .Pages。 */ -}}
+{{ $tax := site.Taxonomies.plugin_tags }}
+{{ $items := slice }}
+{{ range $term, $w := $tax }}
+  {{ if ge (len $w) 3 }}{{ $items = $items | append (dict "term" $term "n" (len $w)) }}{{ end }}
+{{ end }}
+<div class="wrap list-page">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="{{ "/dsh/" | relURL }}">DSH 插件图谱</a><span>/</span><span>{{ .Title }}</span></nav>
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Description }}</p>
+  </header>
+  {{ if $items }}
+  <div class="tag-cloud">
+    {{ range sort $items "n" "desc" }}
+      {{ $term := .term }}{{ $n := .n }}
+      {{ with site.GetPage (printf "/plugin_tags/%s" $term) }}
+      <a class="tag tag-lg" href="{{ .RelPermalink }}">{{ $term }} <span>{{ $n }}</span></a>
+      {{ end }}
+    {{ end }}
+  </div>
+  {{ else }}
+  <p class="muted">暂时还没有挂满 3 个条目的标签。</p>
+  {{ end }}
+  <p class="back-link"><a href="{{ "/dsh/plugins/" | relURL }}">回到全部插件</a></p>
+</div>
+{{ end }}

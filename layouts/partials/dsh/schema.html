@@ -1,0 +1,70 @@
+{{/* 结构化数据：首页给 WebSite + 站内搜索，插件页给 SoftwareApplication + 面包屑，
+   列表/分类/标签页给 CollectionPage + ItemList。只写页面上真实存在的信息，不编评分、不编价格。 */}}
+{{- $ld := dict -}}
+{{- /* 并入主站后 /dsh/ 是 section 不是 home，site.Home 指向门户首页，
+       所以本板块的「站」要显式取 /dsh/ 那一页。 */ -}}
+{{- $dsh := site.GetPage "/dsh" -}}
+{{- $dshHome := $dsh.Permalink -}}
+{{- if eq .RelPermalink "/dsh/" -}}
+  {{- $siteDesc := or .Description site.Params.dshDescription -}}
+  {{- $ld = dict
+      "@context" "https://schema.org"
+      "@type" "WebSite"
+      "name" site.Params.dshName
+      "alternateName" "DSH 插件图谱"
+      "url" $dshHome
+      "description" $siteDesc
+      "inLanguage" "zh-CN"
+      "potentialAction" (dict
+        "@type" "SearchAction"
+        "target" (dict "@type" "EntryPoint" "urlTemplate" (printf "%s?q={search_term_string}" $dshHome))
+        "query-input" "required name=search_term_string") -}}
+{{- else if and (eq .Type "plugins") .IsPage -}}
+  {{- $p := .Params.plugin -}}
+  {{- $app := dict
+      "@type" "SoftwareApplication"
+      "name" $p.name
+      "description" $p.summary
+      "url" .Permalink
+      "applicationCategory" "DeveloperApplication"
+      "operatingSystem" (or $p.os "macOS, Windows, Linux")
+      "inLanguage" "zh-CN" -}}
+  {{- with $p.repo }}{{ $app = merge $app (dict "codeRepository" .) }}{{ end -}}
+  {{- with $p.install }}{{ $app = merge $app (dict "softwareHelp" (dict "@type" "CreativeWork" "text" .)) }}{{ end -}}
+  {{- $crumbs := slice
+      (dict "@type" "ListItem" "position" 1 "name" "凌零集 · DSH 插件图谱" "item" $dshHome)
+      (dict "@type" "ListItem" "position" 2 "name" "插件库" "item" (printf "%splugins/" $dshHome))
+      (dict "@type" "ListItem" "position" 3 "name" $p.category_label "item" (printf "%scategories/%s/" $dshHome $p.category))
+      (dict "@type" "ListItem" "position" 4 "name" $p.name "item" .Permalink) -}}
+  {{- $ld = slice
+      (merge (dict "@context" "https://schema.org") $app)
+      (dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $crumbs) -}}
+{{- else if or (eq .Type "categories") (eq .Type "plugin_tags") (and (eq .Kind "section") (eq .Section "dsh")) -}}
+  {{- $name := .Title -}}
+  {{- if and (eq .Type "categories") .Data.Term }}{{ with index hugo.Data.dsh.derived.category_map .Data.Term }}{{ $name = . }}{{ end }}{{ end -}}
+  {{- $items := slice -}}
+  {{- range first 20 .Pages -}}
+    {{- $items = $items | append (dict "@type" "ListItem" "position" (add (len $items) 1) "name" .Title "url" .Permalink) -}}
+  {{- end -}}
+  {{- $ld = dict
+      "@context" "https://schema.org"
+      "@type" "CollectionPage"
+      "name" $name
+      "description" (or .Description site.Params.dshDescription)
+      "url" .Permalink
+      "inLanguage" "zh-CN"
+      "isPartOf" (dict "@type" "WebSite" "name" site.Params.dshName "url" $dshHome)
+      "mainEntity" (dict "@type" "ItemList" "numberOfItems" (len .Pages) "itemListElement" $items) -}}
+{{- else -}}
+  {{- $ld = dict
+      "@context" "https://schema.org"
+      "@type" "WebPage"
+      "name" .Title
+      "description" .Description
+      "url" .Permalink
+      "inLanguage" "zh-CN"
+      "isPartOf" (dict "@type" "WebSite" "name" site.Params.dshName "url" $dshHome) -}}
+{{- end -}}
+{{- if $ld }}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{- end }}

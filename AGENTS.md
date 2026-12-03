@@ -25,7 +25,7 @@
 | `/about/` | 全站「关于本站」 | `content/about.md` |
 | `/blog/` | 札记列表 / 文章 / 标签 | `content/blog/` + `layouts/blog/` |
 | `/search-index.json` | ⌘K 站内搜索索引（构建期生成） | `layouts/index.searchindex.json` |
-| `/dsh/` | DSH 插件图谱 | `dsh-plugin-hub` 仓库单独部署，本仓库不碰 |
+| `/dsh/` | DSH 插件图谱：首页、插件库（分页）、插件详情、分类/标签、易混名单 | `content/dsh/` + `layouts/dsh/`、`layouts/plugins/`、`layouts/plugin_tags/`、`layouts/categories/` |
 
 🔴 **根域是 Hugo 的 baseURL**（`config.toml`、`deploy.sh`、CI 三处必须一致）。`/free/`、`/blog/` 都是内容 section，不是独立站；不要再用「子路径站」的旧配置。
 
@@ -92,11 +92,12 @@
 ## 命令
 
 ```bash
+python3 scripts/validate.py          # 构建前闸门（资源数据）
 python3 scripts/gen_resources.py     # data/resources.yaml → content/free/resources + categories
-python3 scripts/gen_portal_data.py   # 资源 + DSH 插件 → data/portal.yaml + data/dsh_index.yaml
-python3 scripts/validate.py          # 构建前闸门
+python3 tools/dsh/build_data.py      # data/dsh/*.yaml → content/dsh/plugins/*.md + data/dsh/derived.json
+python3 scripts/gen_portal_data.py   # 资源 + 插件 → data/portal.yaml（首页统计与精选）
 hugo --minify                        # 本地构建（baseURL 已是根域）
-bash deploy/deploy.sh                # 部署（唯一上线路径，含线上 13 项检查）
+bash deploy/deploy.sh                # 部署（唯一上线路径，串起上面全部步骤 + 线上 22 项检查）
 ```
 
 ## 文件边界
@@ -106,7 +107,11 @@ bash deploy/deploy.sh                # 部署（唯一上线路径，含线上 1
 | `data/resources.yaml` | **唯一资源内容源**，手写 |
 | `data/featured.yaml` | 首页精选清单，只存 slug / id |
 | `data/portal.yaml` | `gen_portal_data.py` 产物，构建用 |
-| `data/dsh_index.yaml` | 同上，154 条插件摘要，只给站内搜索用 |
+| `data/dsh/{plugins,categories,confusions,sources}.yaml` | **DSH 唯一内容源**，手写 |
+| `data/dsh/{derived,entry_updated}.json`、`data/dsh/repo_stats.json` | `tools/dsh/` 产物，入库（线上构建不必装 Python） |
+| `content/dsh/plugins/*.md` | `build_data.py` 产物，入库（与 DSH 原仓库口径一致） |
+| `content/dsh/{_index,about,guide,privacy,confusions}.md` | 手写，入库 |
+| `content/dsh/{tags,categories}/_index.md` | 手写 section 首页（占住 `/dsh/tags/`、`/dsh/categories/`），入库 |
 | `content/free/resources/*.md`、`content/free/categories/*.md` | 生成物，**不入库** |
 | `content/free/{resources,categories}/_index.md` | 手写 section 首页，**必须入库** |
 | `content/blog/*.md` | 手写札记，入库 |
@@ -116,16 +121,19 @@ bash deploy/deploy.sh                # 部署（唯一上线路径，含线上 1
 ## 铁律（违反 = 事故）
 
 1. **部署只走 `deploy/deploy.sh`，不经 GitHub；先上线再 push**（push 到 main 才触发 CI，Actions 延迟 2~3h）。
-2. **`--delete` 必须保护 `dsh/`**：站点根同时挂着另一个仓库的子站；GNU rsync 用 `P dsh/` 过滤，绝不能用 macOS 自带 openrsync。
+2. **`--delete` 目前仍保护 `dsh/`**：2026-12-03 合并后 `/dsh/` 已经是本仓库产物，但保护规则 `P dsh/` 要等合并产物确认上线后才撤——顺序反了会一条命令删掉整个板块。必须用 GNU rsync，macOS 自带 openrsync 会静默忽略 protect 规则。
 3. **`/about/` 不能被旧路径 301 吃掉**：nginx 那条 `^/(resources|categories|submit|privacy|disclaimer)` 正则里已经删掉 about，别再写回去。
 4. **不做核验状态机制**（`verify_status` 已删，勿再提）；资源失效直接删条目。
 5. **只收官方原生免费资源**，批量扩充必须人工 filter。
 6. **来源标注**：remark 不引公众号/自媒体作「核实」出处；统一 `official_url` / `rule_url` + `source_id`；额度一律标「以官网为准」。
 7. **元信息唯一出口 = `layouts/partials/seo.html` + `partials/schema.html`**，别在 baseof 硬写 description。
-8. **sitemap lastmod 由 `gen_resources.py` 写进 front matter**；禁 `now()`，别开 `enableGitInfo`（content 在 .gitignore，反而把 `.Date` 清零）。
+8. **sitemap lastmod 由 `gen_resources.py`（资源）与 `tools/dsh/build_data.py`（插件）写进 front matter**；禁 `now()`，别开 `enableGitInfo`（资源 content 在 .gitignore，反而把 `.Date` 清零）。
 9. **`content/free/{resources,categories}/_index.md` 必须入库**（.gitignore 只放行这两个 `_index.md`）；prune 的 keep 集合要含它们。
 10. **首页与 `/free/` 首页不加载 AdSense**（`homePageAds=false`、`free_home` 标记）；详情 / 分类 / 札记页照常。
 11. **stats 数字构建期静态渲染**（移动端 CLS 主因）；别改成客户端 JS 渲染。
+12. **DSH 的 baseof 五份同内容**：Hugo 只按 `.Type` 找 baseof，板块用到的 type 有 5 个（dsh / plugins / confusions / plugin_tags / categories）。头尾都在 `layouts/partials/dsh/doc-head.html` 与 `doc-foot.html`，那五个文件各三行，改样式只动 partial。
+13. **插件标签用 `plugin_tags` 而不是 `tags`**：`tags` 是札记的，permalink 绑在 `/blog/tags/`；一个 taxonomy 只有一套 URL 规则。新增分类/标签体系前先看 `config.toml` 的 `[taxonomies]` 三行注释。
+14. **`/dsh/` 不投 Auto Ads**：主站 `params.adsense.enabled=true` 是给内容页的，DSH 的 baseof 只认 `fixed.enabled`，别把 `enabled` 的判断加回去，否则插件页会被自动插位。
 
 ## 扩充流程
 

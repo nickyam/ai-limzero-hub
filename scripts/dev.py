@@ -129,7 +129,11 @@ def build(port):
     ok = run_step("生成资源页", [sys.executable, "scripts/gen_resources.py"])
     if not ok:
         return False
-    # 首页数据包含同级 dsh 仓库；本地开发时现取，取不到就沿用已有 data/portal.yaml
+    # DSH 板块：插件数据在本仓库里（2026-12-03 并入），每次重生成一遍，
+    # 改 data/dsh/plugins.yaml 后浏览器刷新就能看到。
+    ok = run_step("生成插件页", [sys.executable, "tools/dsh/build_data.py"])
+    if not ok:
+        return False
     run_step("汇总门户数据", [sys.executable, "scripts/gen_portal_data.py"])
     ok = run_step(
         "Hugo 构建",

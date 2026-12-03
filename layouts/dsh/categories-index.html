@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{- /* 与 tags-index.html 同理：/dsh/categories/ 现在是实体 section 页，
+       数据从 site.Taxonomies.categories 取，顺序按 categories.yaml 的原始次序，
+       这样和首页筛选条、详情页面包屑里的分类顺序保持一致。 */ -}}
+{{ $tax := site.Taxonomies.categories }}
+<div class="wrap list-page">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="{{ "/dsh/" | relURL }}">DSH 插件图谱</a><span>/</span><span>{{ .Title }}</span></nav>
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Description }}</p>
+  </header>
+  <div class="category-grid">
+    {{ range hugo.Data.dsh.derived.categories }}
+      {{ $term := .id }}{{ $label := .label }}{{ $desc := .desc }}
+      {{ $cnt := 0 }}{{ with index $tax $term }}{{ $cnt = len . }}{{ end }}
+      {{ with site.GetPage (printf "/categories/%s" $term) }}
+      <a class="category-card" href="{{ .RelPermalink }}">
+        <h2>{{ $label }}</h2>
+        <p>{{ $desc }}</p>
+        <span>{{ $cnt }} 个插件</span>
+      </a>
+      {{ end }}
+    {{ end }}
+  </div>
+  <p class="back-link"><a href="{{ "/dsh/plugins/" | relURL }}">回到全部插件</a></p>
+</div>
+{{ end }}

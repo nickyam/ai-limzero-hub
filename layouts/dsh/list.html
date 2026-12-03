@@ -1,0 +1,186 @@
+{{ define "main" }}
+{{ $stats := hugo.Data.dsh.derived.stats }}
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      {{/* 2026-12-03：h1 归位为板块名「DSH 插件图谱」，原来那句 slogan 降为副题。
+           以前进站第一眼看到的是一句口号，不知道自己在凌零集的哪个板块里。 */}}
+      <h1>DSH 插件图谱<small>同名插件满天飞，先确认你要装的是哪一个</small></h1>
+      <p class="hero-sub">生态里同一族东西常常共用一个名字：有的叫 <code>dsh-web-ui-all</code>，有的叫 <code>@linxin666/dsh-web-all</code>，其实是一回事；而 <code>dsh-git-graph</code> 和 <code>dsh-git-graph-readonly</code> 却是两个完全不同的项目。本站 {{ $stats.plugins }} 条全部读过官方 GitHub 仓库的 README，把<strong>同名、近名、易错包名、宿主版本要求</strong>都标在卡片上——装之前先看一眼。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#catalog">浏览 {{ $stats.plugins }} 个插件</a>
+        <a class="btn btn-ghost" href="{{ "/dsh/confusions/" | relURL }}">别装错：{{ $stats.confusions.same_name }} 组同名 + {{ $stats.confusions.package_name }} 个易错包名</a>
+      </div>
+      <p class="hero-note">DeepSeek Harness（DSH）是 DeepSeek 开源的 Agent 运行框架，主打「一切皆插件」。本站只做资料整理，不是插件市场，也不是官方目录。</p>
+    </div>
+    {{/* 2026-11-30：换肤后 hero 从「档案卡」改成官网取向的圆角搜索面板。
+        只示意本站真正做的那件事——按名字确认是不是同一个插件；不画假浏览器窗口，
+        不放编造的命令或数字。aria-hidden：纯装饰，正文已把信息说完。
+        2026-11-30 16:1x：示例改为每次刷新轮换，候选全部取自站内已有台账，
+        用 sessionStorage 避开上一条，保证连续刷新不会抽到同一条。 */}}
+    {{ $examples := slice }}
+    {{ range hugo.Data.dsh.confusions.same_name }}
+      {{ $examples = $examples | append (dict "id" (printf "same:%s" .key) "q" .key "kind" "同名消解" "title" .key "desc" .lead) }}
+    {{ end }}
+    {{ range hugo.Data.dsh.confusions.package_name }}
+      {{ $examples = $examples | append (dict "id" (printf "pkg:%s" .id) "q" .warn "kind" "易错包名" "title" (printf "%s → %s" .warn .use) "desc" .why) }}
+    {{ end }}
+    {{ range hugo.Data.dsh.plugins }}
+      {{ $plug := . }}
+      {{ with .dsh_host }}
+        {{ $examples = $examples | append (dict "id" (printf "host:%s" $plug.id) "q" $plug.name "kind" "宿主版本" "title" $plug.name "desc" (printf "要求 DSH %s，装前先对版本" .)) }}
+      {{ end }}
+    {{ end }}
+    <aside class="hero-panel" aria-hidden="true">
+      <div class="hero-panel-bar"><span>按名字找插件</span><kbd>⌘K</kbd></div>
+      <div class="hero-panel-body">
+        <div class="hero-panel-search">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>dsh-git-graph</span>
+        </div>
+        <div class="hero-panel-caps">
+          <span class="hero-panel-cap hero-panel-cap--on">同名消解</span>
+          <span class="hero-panel-cap">宿主版本</span>
+          <span class="hero-panel-cap">易错包名</span>
+        </div>
+        <div class="hero-panel-result">
+          <span class="hero-panel-row-k">dsh-git-graph / dsh-git-graph-readonly</span>
+          <span class="hero-panel-row-v">名字只差一个词，却是两个完全不同的项目</span>
+        </div>
+        <p class="hero-panel-foot">内容以官方仓库 README 为准</p>
+      </div>
+    </aside>
+    <script>
+    (function () {
+      var ex = JSON.parse({{ $examples | jsonify }});
+      if (!ex || !ex.length) return;
+      var panel = document.querySelector('.hero-panel');
+      if (!panel) return;
+      var key = 'dsh-hero-example', prev = null;
+      try { prev = sessionStorage.getItem(key); } catch (e) {}
+      var pool = ex;
+      if (prev) {
+        var rest = ex.filter(function (x) { return x.id !== prev; });
+        if (rest.length) pool = rest;
+      }
+      var pick = pool[Math.floor(Math.random() * pool.length)];
+      if (!pick) return;
+      var q = panel.querySelector('.hero-panel-search span');
+      var caps = panel.querySelectorAll('.hero-panel-cap');
+      var k = panel.querySelector('.hero-panel-row-k');
+      var v = panel.querySelector('.hero-panel-row-v');
+      if (q) q.textContent = pick.q;
+      if (k) k.textContent = pick.title;
+      if (v) v.textContent = pick.desc;
+      Array.prototype.forEach.call(caps, function (cap) {
+        cap.classList.toggle('hero-panel-cap--on', cap.textContent.trim() === pick.kind);
+      });
+      try { sessionStorage.setItem(key, pick.id); } catch (e) {}
+    })();
+    </script>
+  </div>
+</section>
+
+<div class="wrap" id="catalog">
+  <div class="toolbar">
+    <div class="searchbox">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="只筛卡片（名字 / 别名 / 简介 / 标签）。想连功能亮点和安装命令一起搜，按 ⌘K。" autocomplete="off" aria-label="搜索插件：只筛卡片（名字 / 别名 / 简介 / 标签）；想连功能亮点和安装命令一起搜，按 ⌘K">
+      <kbd>/</kbd>
+    </div>
+  </div>
+
+  <div class="filters-wrap">
+    <div class="filters" role="group" aria-label="按分类筛选">
+      <button class="filter is-active" data-filter="all">全部 <span>{{ $stats.plugins }}</span></button>
+      {{ range hugo.Data.dsh.derived.categories }}
+      <button class="filter" data-filter="{{ .id }}">{{ .label }} <span>{{ .count }}</span></button>
+      {{ end }}
+    </div>
+    <button class="filters-next" type="button" aria-label="查看更多分类" title="向右查看更多分类">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <div class="columns">
+    <div class="col-main">
+      <h2 class="visually-hidden">插件列表</h2>
+      <div class="result-bar">
+        <span id="result-count">{{ $stats.plugins }} 个插件</span>
+        <span class="result-tools">
+          {{/* 2026-11-29：按宿主版本筛。只隐藏「README 写了区间、且区间不含这个版本」的条目；
+             没声明版本的照常显示——数据不全时宁可多给，不可少给。 */}}
+          <label class="host-pick" id="host-pick" title="填你本机的 DSH 版本（如 0.2.2），只保留 README 声明支持它的条目。没声明版本要求的条目仍会显示。">
+            <span class="host-pick-label">我的 DSH</span>
+            <input type="text" id="host-ver" inputmode="decimal" placeholder="0.2.2" autocomplete="off" spellcheck="false" aria-label="你本机的 DSH 版本">
+            <button type="button" class="host-clear" id="host-clear" aria-label="清除版本筛选" hidden>×</button>
+          </label>
+          {{/* 2026-11-29：一键装筛选。{{ $stats.plain_count }} 条安装命令就是裸包名，
+             其余 {{ sub $stats.plugins $stats.plain_count }} 条要带 scope / 从 Git / 下 tgz / 先构建。 */}}
+          <label class="only-plain" title="只留下「安装命令就是一个包名、复制就能装」的条目">
+            <input type="checkbox" id="only-plain">
+            <span>只看一键装</span>
+            <span class="only-plain-num">{{ $stats.plain_count }}</span>
+          </label>
+        </span>
+      </div>
+      <div class="cards" id="cards">
+        {{/* 第 24 张之后先输出成 hidden：首帧只画一页，不再先铺满 133 张再收起来 */}}
+        {{ range $i, $e := sort (where site.RegularPages "Type" "plugins") "Weight" "desc" }}
+          {{ partial "dsh/card.html" (dict "page" $e "hide" (ge $i 24)) }}
+        {{ end }}
+      </div>
+      <p class="no-result" id="no-result" hidden>没找到匹配的插件。试试别名，或者换个说法（例如「全家桶」「桌宠」「记账」）。</p>
+      <noscript><p class="noscript-hint">没开 JavaScript 时，这里只显示前 24 条，分类筛选和翻页也用不了——<a href="{{ "/dsh/plugins/" | relURL }}">去插件库</a>看全部 {{ $stats.plugins }} 条。</p></noscript>
+      <nav class="pager" id="pager" aria-label="插件分页" hidden>
+        <button class="pager-btn" type="button" data-page="prev" aria-label="上一页">‹</button>
+        <span class="pager-pages" id="pager-pages"></span>
+        <button class="pager-btn" type="button" data-page="next" aria-label="下一页">›</button>
+      </nav>
+    </div>
+
+    <aside class="col-side">
+      {{ partial "dsh/ad.html" (dict "slot" site.Params.adsense.fixed.slot_side "class" "ad-side" "label" "侧栏广告") }}
+      <section class="side-box">
+        <h2>卡片上的标记</h2>
+        <ul class="legend">
+          <li><span class="card-gh"><span aria-hidden="true">★</span> 622</span> 仓库星标数（抓取快照）</li>
+          <li><span class="mini-tag">3 天前有提交</span> 仓库最近一次提交</li>
+          <li><span class="badge badge-ghost">久未更新</span> 半年以上没提交了</li>
+          <li><span class="badge badge-green">官方发布</span> 官方团队维护</li>
+          <li><span class="badge badge-orange">从 Git 装</span> 不能直接抄命令，得按说明来（装法分 {{ $stats.install_kinds.named }} 条精确包名 / {{ $stats.install_kinds.git }} 条 Git / {{ $stats.install_kinds.manual }} 条多步等）</li>
+          <li><span class="mini-tag mini-tag-warn">提示</span> 名称 / 版本 / 兼容性需留意</li>
+          <li><span class="mini-tag mini-tag-host">DSH ≥0.2.2</span> README 声明的宿主版本下限（{{ $stats.host_ranges }} 条有区间，{{ $stats.host_notes }} 条只给了版本对照）；在结果条填版本就能筛掉不兼容的</li>
+        </ul>
+      </section>
+      <section class="side-box side-box-alert">
+        <h2>同名插件，别装错</h2>
+        <p class="side-note">一个名字被几个人分别用过，装完才发现不是你要的那个——这事在 DSH 里很常见。已把核对过的同名与易错包名整理成一页：</p>
+        <p class="side-note"><a href="{{ "/dsh/confusions/" | relURL }}">→ 看易混名单（{{ hugo.Data.dsh.derived.stats.confusions.same_name }} 组同名 / {{ hugo.Data.dsh.derived.stats.confusions.package_name }} 个易错包名）</a></p>
+      </section>
+      <section class="side-box">
+        <h2>收录说明</h2>
+        <p class="side-note">每个插件都回到官方 GitHub 仓库读 README 整理，只写它自己是什么、怎么装、能干嘛；不转载文章正文，也不复制原文图片。</p>
+      </section>
+      <section class="side-box">
+        <h2>怎么用</h2>
+        <ul class="legend">
+          <li>按分类筛一轮，先挑你要解决的事</li>
+          <li>搜别名最快，比如「全家桶」「桌宠」；<kbd>/</kbd> 或 <kbd>⌘K</kbd> 随时唤起搜索</li>
+          <li>点进卡片看安装命令，装前回仓库核一遍</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <section class="howto">
+    <h2>这些卡片是怎么来的</h2>
+    <div class="steps">
+      <div class="step"><span>01</span><h3>找到官方仓库</h3><p>按插件名字去 GitHub 搜，确认仓库确实是它、维护者确实是这批人。查不到可信仓库的名字，一律不建条目。</p></div>
+      <div class="step"><span>02</span><h3>读 README</h3><p>确认它怎么装、依赖什么、能干嘛，以及有没有停止维护、只支持某个平台之类的限制。</p></div>
+      <div class="step"><span>03</span><h3>写成卡片</h3><p>只写 README 里有的内容，链回官方仓库；不写宣传话，也不转述第三方评测。</p></div>
+    </div>
+    <p class="howto-foot">只收需要自己动手安装的插件，官方开箱即用的内置能力不建条目。</p>
+  </section>
+</div>
+{{ end }}

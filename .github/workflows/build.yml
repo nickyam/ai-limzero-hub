@@ -61,7 +61,15 @@ jobs:
       - name: Generate resource pages from YAML
         run: python3 scripts/gen_resources.py
 
-      # 首页数据在仓库里已有一份；CI 读不到同级 dsh 仓库，不重新汇总。
+      # DSH 板块：2026-12-03 并入本仓库后，插件数据与主站数据在同一个 checkout 里，
+      # CI 能完整跑通这条链（并入前读不到同级的 dsh-plugin-hub，只能跳过汇总）。
+      # build_data.py 自己会校验插件数据，字段缺失/重复 id 会 exit 1，等同于第二道闸门。
+      # entry_updated.py 要完整 git 历史，CI 是浅克隆，跳过——entry_updated.json 已入库。
+      - name: Generate DSH plugin pages
+        run: python3 tools/dsh/build_data.py
+
+      - name: Aggregate portal data
+        run: python3 scripts/gen_portal_data.py
 
       # --cleanDestinationDir：清空 public/ 后重建，避免旧指纹产物（css/js）累积
       - name: Build static site

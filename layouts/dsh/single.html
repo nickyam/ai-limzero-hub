@@ -1,0 +1,10 @@
+{{ define "main" }}
+<div class="wrap prose-page">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="{{ "/dsh/" | relURL }}">DSH 插件图谱</a><span>/</span><span>{{ .Title }}</span></nav>
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+  </header>
+  <div class="prose">{{ .Content }}</div>
+</div>
+{{ end }}

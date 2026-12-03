@@ -1,0 +1,133 @@
+# 易混插件台账（2026-11-29 新增）
+#
+# 只回答一个问题：**你要装的那个，到底是哪一个。**
+# 内容全部来自 data/plugins.yaml 各条目的 notes / flag，不新增判断、不编造。
+# build_data.py 会校验这里引用的每个 id 都存在于 plugins.yaml。
+#
+# same_name     ：同一个名字对应多个真实项目，装错就是另一个东西。
+# package_name  ：项目没错，但包名少一个作用域 / 用错版本，照着敲装不上。
+
+same_name:
+  - key: dsh-git-graph
+    lead: 两个都叫 dsh-git-graph。npm 上那个会真的改仓库，另一个只读、只能从 Release 装。
+    items:
+      - id: dsh-git-graph
+        note: enoughpower 版，npm 包 dsh-git-graph，可暂存 / 提交 / 推送
+      - id: dsh-git-graph-readonly
+        note: WhitePlusMS 版，只读，从 GitHub Release 的 tgz 安装
+    also: 只想看提交历史的话，dsh-better-sidebar 已内置只读提交图，不必再加。
+
+  - key: dsh-imagegen / dsh-image-gen
+    lead: 两个都做生图，名字只差一个连字符，但不是同一个插件。
+    items:
+      - id: dsh-imagegen
+        note: dickpy 版（@dickpy/dsh-imagegen），文章里叫 VisioWork，支持选图反推提示词 + 无限画布
+      - id: dsh-image-gen
+        note: shanliuling 版，对话里直接生图，没有画布
+    also: 另有 say007go/dsh-imagegen 也是 OpenAI 风格生图，但没有画布与提示词反推，站内未收。
+
+  - key: dsh-browser
+    lead: 三个都叫 dsh-browser，一个是真浏览器、一个是桥接扩展、还有一个是旧的无作用域包。
+    items:
+      - id: dsh-browser
+        note: CJYLZS 版，npm 包是 scoped 的 @cjylzs/dsh-browser，让模型操作真实浏览器
+      - id: dsh-browser-bridge
+        note: omdsh-dev 版（原 Lum1104 仓已 301），浏览器扩展桥接，只能走安装脚本，没发 npm 包
+    also: npm 上无作用域的 dsh-browser 属于另一个项目——就是上面 @cjylzs 那个，装前先 remove 旧键。
+
+  - key: dsh-memory-plugin / dsh-openviking
+    lead: 都跟 OpenViking 记忆有关，但一个是火山引擎官方包、一个是社区侧对接层，裸名还有一个完全不同的包。
+    items:
+      - id: dsh-memory-plugin
+        note: 火山引擎 OpenViking 官方发布的 scoped 包 @openviking/dsh-memory-plugin，要自备 OpenViking 服务端
+      - id: dsh-openviking
+        note: Rxiain 的社区侧对接层，与火山官方包不是同一项目
+    also: npm 上裸名 dsh-memory-plugin 是 Culeot/dsh-memory（走 ctx.storage 的本地记忆），装错就完全不是这个功能。
+
+  - key: 大肥鱼桌宠
+    lead: 至少四个项目都叫「大肥鱼」，从纯陪伴到状态演出到八色换肤都有，别混着装重了。
+    items:
+      - id: dsh-bigfish
+        note: gosomea 版，主打跟着任务状态演出，101 类动作 + 角色包
+      - id: dsh-pet-indesktop
+        note: Gjs9178U 版，网页右下角八色皮肤桌宠，蓝头发鲸鱼尾
+      - id: dsh-pet
+        note: PC2005-cloud 版，纯陪伴，明确不轮询、不插桩、不感知任务
+      - id: dsh-nekowhale-stickers
+        note: 表情包知识库，附带一只跑在独立 iframe 里的网页桌宠
+    also: 另有 MerZlin/dsh-pet-indesktop 是基于 PySide6 的独立桌面宠物，不是 DSH 网页插件。
+
+  - key: voice-call / dsh-voice-mode
+    lead: 语音类插件名字互相咬，一个是通话、一个是全双工语音模式。
+    items:
+      - id: voice-call
+        note: crease123 版，npm 包就叫 voice-call，整句上传识别，像打电话
+      - id: dsh-voice-mode
+        note: qishuilalala 版，流式识别进草稿 + 按句朗读 + 开口打断
+    also: npm 上的 dsh-voice-call 是第三个插件（全程本机合成、以接听 / 拒接介入），跟这两个都不同。
+
+  - key: dsh-devops / dsh-ops
+    lead: 名字只差一个后缀，做的事完全不同，搜错一个就装错用途。
+    items:
+      - id: dsh-devops
+        note: bigbigtooth 版，运维巡检与部署，会碰生产服务器写操作
+      - id: dsh-ops
+        note: T-Auto 版，省 token 的工具优化，不碰服务器
+
+  - key: dsh-remote-control
+    lead: 两个同名实现，通信思路不同，装之前先认清是哪一个。
+    items:
+      - id: dsh-remote-control
+        note: stjq12 版，明文 ws:// 加 token，必须套 Tailscale / SSH / WireGuard 加密隧道
+    also: 另有 icrefin/dsh-remote-control 走 relay 中转、配对令牌一次性，站内未收。
+
+package_name:
+  - id: dsh-rewind
+    warn: dsh-rewind
+    use: dsh-rewind-plugin
+    why: npm 上的 dsh-rewind 属于另一位作者，README 明确警告装错包会出事。
+
+  - id: dsh-codex-ui
+    warn: dsh-codex-ui
+    use: "@michengai/dsh-codex-ui"
+    why: 漏掉作用域装不上，npm 全名带 @michengai/。
+
+  - id: dsh-our-free-model
+    warn: dsh-our-free-model
+    use: "@ebony-vinyl/dsh-our-free-model"
+    why: 裸名不是本仓库发布，必须装带 scope 的包。
+
+  - id: dsh-qqbot
+    warn: dsh-qqbot
+    use: "@tencent-connect/dsh-qqbot"
+    why: 腾讯官方包带作用域，漏掉会撞上社区同名包。
+
+  - id: dsh-devops
+    warn: dsh-devops
+    use: "@bigbigtooth/dsh-devops"
+    why: npm 上裸名只有他人预留的 0.0.1 占位包，装不上；npm 路径不行就改用 Release tgz。
+
+  - id: dsh-api-balance
+    warn: dsh-api-balance
+    use: dsh-api-balance-plugin
+    why: 实际发布名带 -plugin 后缀，直接加裸名找不到包。
+
+  - id: dsh-imagegen
+    warn: dsh-imagegen
+    use: "@dickpy/dsh-imagegen"
+    why: 发布在 dickpy 作用域下，裸名对应的是别的实现。
+
+  - id: dsh-memory-plugin
+    warn: dsh-memory-plugin
+    use: "@openviking/dsh-memory-plugin"
+    why: 裸名是 Culeot 的另一个记忆插件，功能完全不同。
+
+  - id: dsh-browser
+    warn: dsh-browser
+    use: "@cjylzs/dsh-browser"
+    why: 裸名在 npm 上属于另一个项目；profile 里留有旧键要先 remove 再装。
+
+  - id: dsh-bili-scroll
+    warn: dsh plugin add dsh-bili-scroll
+    use: 从 Release 下载 tgz
+    why: npm 包停在 0.1.7，作者账号在申诉，照常见写法会装到缺参数的旧版。

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1200px;height:630px;overflow:hidden}
+  body{
+    background:#ffffff;
+    font-family:"PingFang SC","Hiragino Sans GB",-apple-system,"Helvetica Neue",sans-serif;
+    color:#0f172a; padding:56px 68px; position:relative;
+    display:flex; flex-direction:column;
+  }
+  /* 右上角蓝白渐变柔光，和首页 .hero 同一套材质 */
+  body::before{
+    content:""; position:absolute; right:-140px; top:-200px; width:760px; height:620px;
+    background:radial-gradient(circle at 50% 50%,rgba(60,93,255,.10) 0%,rgba(60,93,255,.035) 45%,transparent 72%);
+  }
+  .brand{display:flex; align-items:center; gap:16px; position:relative}
+  .mark{
+    width:58px; height:58px; border-radius:16px;
+    background:linear-gradient(135deg,#3C5DFF 0%,#0D28F3 100%);
+    display:flex; align-items:center; justify-content:center;
+    font-family:"Helvetica Neue",sans-serif; font-size:19px; font-weight:700; color:#fff; line-height:1;
+    box-shadow:0 8px 20px -8px rgba(60,93,255,.55);
+  }
+  .brand-text{display:flex; flex-direction:column; gap:6px}
+  .brand-cn{font-size:29px; font-weight:700; letter-spacing:.01em; line-height:1}
+  .brand-en{font-size:12.5px; font-weight:500; color:#64748b; line-height:1; letter-spacing:.02em}
+  .site{position:absolute; right:68px; top:66px; font-size:16px; font-weight:500; color:#3C5DFF; letter-spacing:.01em}
+  h1{
+    margin-top:56px; font-size:56px; line-height:1.28; font-weight:800;
+    letter-spacing:-.015em; position:relative;
+  }
+  h1 .hl{color:#3C5DFF}
+  .sub{margin-top:22px; font-size:21px; color:#475569; line-height:1.7; position:relative; max-width:940px}
+  .stats{margin-top:40px; display:flex; gap:16px; position:relative}
+  .stat{
+    background:#fff; border:1px solid #e2e8f0; border-radius:16px;
+    padding:15px 30px 13px; text-align:center; min-width:150px;
+    box-shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px -14px rgba(15,23,42,.16);
+  }
+  .stat b{display:block; font-size:34px; font-weight:800; line-height:1.1; letter-spacing:-.02em; color:#0f172a}
+  .stat span{display:block; font-size:13px; color:#64748b; margin-top:5px}
+  .foot{
+    position:absolute; left:68px; bottom:32px;
+    font-size:14px; color:#94a3b8; line-height:1.6;
+  }
+</style>
+</head>
+<body>
+  <div class="brand">
+    <div class="mark">DSH</div>
+    <div class="brand-text">
+      <div class="brand-cn">插件图谱</div>
+      <div class="brand-en">非官方中文资料库</div>
+    </div>
+  </div>
+  <div class="site">ai.limzero.com/dsh</div>
+
+  <h1>同名插件满天飞，<br>先确认你要装的是<span class="hl">哪一个</span></h1>
+  <p class="sub">{{PLUGINS}} 个插件，逐个回到官方 GitHub 仓库读 README，整理成简介、安装命令与功能亮点。</p>
+
+  <div class="stats">
+    <div class="stat"><b>{{PLUGINS}}</b><span>插件条目</span></div>
+    <div class="stat"><b>{{CATEGORIES}}</b><span>个分类</span></div>
+    <div class="stat"><b>{{SAME_NAME}}</b><span>组同名消解</span></div>
+    <div class="stat"><b>{{PACKAGE_NAME}}</b><span>个易错包名</span></div>
+  </div>
+
+  <div class="foot">只收需要额外安装、且能核实到官方仓库的插件 · 未做安装实测</div>
+</body>
+</html>

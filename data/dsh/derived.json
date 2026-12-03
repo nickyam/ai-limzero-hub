@@ -1,0 +1,129 @@
+{
+  "generated_at": "2026-12-02 23:17",
+  "generated_date": "2026-12-02",
+  "stats": {
+    "plugins": 154,
+    "repos_confirmed": 154,
+    "categories": 13,
+    "stars_median": 575,
+    "stars_median_label": "575",
+    "gh_synced": 153,
+    "gh_synced_at": "2026-12-02T15:17:25Z",
+    "install_kinds": {
+      "plain": 50,
+      "named": 36,
+      "git": 36,
+      "release": 4,
+      "local": 1,
+      "manual": 24,
+      "none": 3
+    },
+    "plain_count": 50,
+    "host_ranges": 35,
+    "host_notes": 17,
+    "confusions": {
+      "same_name": 8,
+      "package_name": 10
+    }
+  },
+  "categories": [
+    {
+      "id": "market",
+      "label": "插件市场与发现",
+      "desc": "找插件、装插件、管版本",
+      "count": 7
+    },
+    {
+      "id": "ui",
+      "label": "界面与体验",
+      "desc": "侧边栏、主题、桌面端、交互挂件",
+      "count": 14
+    },
+    {
+      "id": "tool",
+      "label": "工具与能力",
+      "desc": "搜索、浏览器、视觉、文件引用",
+      "count": 23
+    },
+    {
+      "id": "workflow",
+      "label": "协作与工作流",
+      "desc": "多智能体、任务编排、代码审阅",
+      "count": 15
+    },
+    {
+      "id": "memory",
+      "label": "记忆与知识",
+      "desc": "跨会话记忆、项目上下文、知识库",
+      "count": 17
+    },
+    {
+      "id": "billing",
+      "label": "模型与计费",
+      "desc": "余额、用量、成本可视化",
+      "count": 6
+    },
+    {
+      "id": "security",
+      "label": "安全与治理",
+      "desc": "安装前扫描、权限策略",
+      "count": 8
+    },
+    {
+      "id": "integration",
+      "label": "集成与迁移",
+      "desc": "微信、其他 Agent、MCP 桥接",
+      "count": 10
+    },
+    {
+      "id": "fun",
+      "label": "娱乐与彩蛋",
+      "desc": "皮肤、桌宠、小游戏",
+      "count": 19
+    },
+    {
+      "id": "model",
+      "label": "免费模型与接入",
+      "desc": "免 API Key、订阅复用、网页凭证",
+      "count": 4
+    },
+    {
+      "id": "visual",
+      "label": "视觉与设计",
+      "desc": "看图、UI 还原、图表与设计资产",
+      "count": 12
+    },
+    {
+      "id": "content",
+      "label": "内容创作与办公",
+      "desc": "长文写作、PPT、表格与文档",
+      "count": 12
+    },
+    {
+      "id": "remote",
+      "label": "移动端与远程",
+      "desc": "手机客户端、远程接管、iOS 调试",
+      "count": 7
+    }
+  ],
+  "category_map": {
+    "market": "插件市场与发现",
+    "ui": "界面与体验",
+    "tool": "工具与能力",
+    "workflow": "协作与工作流",
+    "memory": "记忆与知识",
+    "billing": "模型与计费",
+    "security": "安全与治理",
+    "integration": "集成与迁移",
+    "fun": "娱乐与彩蛋",
+    "model": "免费模型与接入",
+    "visual": "视觉与设计",
+    "content": "内容创作与办公",
+    "remote": "移动端与远程"
+  },
+  "status_label": {
+    "official": "官方",
+    "community": "社区",
+    "unknown": "原文未说明"
+  }
+}

@@ -1,0 +1,23 @@
+{{/* 安装形态徽章 / 说明。形态由 tools/build_data.py 的 install_kind() 算好，
+   模板只管翻译成人话，避免「这条命令能不能直接抄」的判断散落在两处。
+
+   入参：dict (kind=..., hint=布尔)
+     kind 缺省 / 未知一律按 none 处理（宁可显示「无命令」，也不假装能装）。
+     hint=true 时输出详情页安装行下方的一句说明，否则输出列表卡片用的徽章。 */}}
+{{ $k := .kind | default "none" }}
+{{ $map := dict
+  "plain"   (dict "label" "一键装"   "cls" "badge-green"  "tip" "命令就是一个包名，复制粘贴就能装" "hint" "这一行就是全部：复制到终端执行即可，不需要先装别的东西。")
+  "named"   (dict "label" "精确包名" "cls" "badge-orange" "tip" "命令里带作用域或版本号，少一个字符就装不上" "hint" "命令里带作用域或版本号，少一个字符就装不上——按上面这行原样复制，别自己简写包名。")
+  "git"     (dict "label" "从 Git 装" "cls" "badge-orange" "tip" "不是 npm 包，要从 GitHub 仓库取" "hint" "这条不是 npm 包，要用仓库地址（含 git+ / 压缩包链接）取；GitHub 连不上的环境会直接失败，先确认能访问再装。")
+  "release" (dict "label" "下 tgz"   "cls" "badge-orange" "tip" "npm 上的包不是最新版，得从 GitHub Release 下 tgz" "hint" "npm 上的包停在旧版（缺参数或功能），得先下载 GitHub Release 里的 tgz 再装，别用 add 包名。")
+  "local"   (dict "label" "本地构建" "cls" "badge-orange" "tip" "要先拿到仓库代码、在本地构建" "hint" "要先 git clone 拿到代码、在本地构建出产物，再把这个目录装进去；直接 add 包名装不上。")
+  "manual"  (dict "label" "多步安装" "cls" "badge-orange" "tip" "不是一条命令，前面还有步骤" "hint" "README 给的不是一条命令：前面还有前置步骤（先装依赖、先起服务、或分多次执行），照着上面的顺序走完再装。")
+  "none"    (dict "label" "无命令"   "cls" "badge-ghost"  "tip" "README 没给安装命令，多是清单 / 市场类条目" "hint" "README 没给安装命令——清单、市场、资料汇总类条目常见。用法到仓库里看，不要凭空猜包名。")
+}}
+{{ $m := index $map $k }}
+{{ if not $m }}{{ $m = index $map "none" }}{{ end }}
+{{ if .hint }}
+<p class="install-hint">{{ $m.hint }}</p>
+{{ else }}
+<span class="badge {{ $m.cls }}" title="{{ $m.tip }}">{{ $m.label }}</span>
+{{ end }}

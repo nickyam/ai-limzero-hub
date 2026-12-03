@@ -1,0 +1,138 @@
+{{ define "main" }}
+{{ $p := .Params.plugin }}
+{{/* 相关条目：先按共享标签打分，不足 3 条再用同分类补齐 —— 比只看分类更准（桌宠/记忆/MCP 这类标签比分类细） */}}
+{{ $scored := slice }}
+{{ range where site.RegularPages "Type" "plugins" }}
+  {{ if ne .Params.plugin.id $p.id }}
+    {{ $shared := 0 }}
+    {{ range .Params.plugin.tags | default (slice) }}{{ if in ($p.tags | default (slice)) . }}{{ $shared = add $shared 1 }}{{ end }}{{ end }}
+    {{ if gt $shared 0 }}{{ $scored = $scored | append (dict "page" . "n" $shared) }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ $related := slice }}
+{{ range first 6 (sort $scored "n" "desc") }}{{ $related = $related | append .page }}{{ end }}
+{{ if lt (len $related) 3 }}
+  {{ $ids := slice }}
+  {{ range $related }}{{ $ids = $ids | append .Params.plugin.id }}{{ end }}
+  {{ range where site.RegularPages "Type" "plugins" }}
+    {{ if and (eq .Params.plugin.category $p.category) (ne .Params.plugin.id $p.id) (lt (len $related) 6) (not (in $ids .Params.plugin.id)) }}
+      {{ $related = $related | append . }}
+      {{ $ids = $ids | append .Params.plugin.id }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+<div class="wrap detail-page">
+  <nav class="breadcrumb" aria-label="面包屑">
+    <a href="{{ "/dsh/" | relURL }}">DSH 插件图谱</a><span>/</span>
+    <a href="{{ "/dsh/plugins/" | relURL }}">插件库</a><span>/</span>
+    <a href="{{ "/dsh/categories/" | relURL }}{{ $p.category }}/">{{ $p.category_label }}</a><span>/</span>
+    <span>{{ $p.name }}</span>
+  </nav>
+
+  <div class="detail-columns">
+    <div class="detail-main">
+      <header class="detail-head">
+        <div class="badge-row">
+          <span class="cat-badge">{{ $p.category_label }}</span>
+          {{ partial "dsh/install-badge.html" (dict "kind" $p.install_kind) }}
+          <span class="badge badge-ghost">{{ $p.status_label }}</span>
+          {{ if $p.repo_confirmed }}<span class="badge badge-green">官方仓库已确认</span>{{ else }}<span class="badge badge-ghost">仓库待确认</span>{{ end }}
+          {{ with $p.gh }}{{ if .stale }}<span class="badge badge-ghost">久未更新</span>{{ end }}{{ end }}
+        </div>
+        <h1>{{ $p.name }}</h1>
+        {{ with $p.aliases }}<p class="aliases aliases-lg">也叫 {{ delimit . "、" }}</p>{{ end }}
+        <div class="lead">{{ .Content }}</div>
+        <div class="detail-cta">
+          {{ with $p.repo }}<a class="btn btn-repo" href="{{ . }}" target="_blank" rel="noopener noreferrer">去 GitHub 仓库 →</a>{{ end }}
+          <a class="btn" href="{{ "/dsh/guide/" | relURL }}">怎么装这类插件</a>
+        </div>
+        <p class="detail-meta"><span class="meta-hint" title="本站这条记录的最近一次修订日期。不是插件发布日期，也不是站点构建时间——没改过的条目不会跟着部署变动。">条目更新于 {{ with $p.entry_updated }}<time datetime="{{ . }}">{{ . }}</time>{{ else }}新收录{{ end }}</span>{{ with $p.gh }}{{ with .pushed_date }} ｜ <span class="meta-hint" title="官方仓库最近一次 push 的日期，来自 GitHub 接口缓存，可能滞后一天">仓库最近提交 {{ . }}</span>{{ end }}{{ end }}</p>
+      </header>
+
+      {{ with $p.flag }}
+      <div class="callout callout-warn"><strong>注意：</strong>{{ . }}。</div>
+      {{ end }}
+
+      <section class="panel">
+        <h2>速览</h2>
+        <dl class="kv">
+          <div><dt>分类</dt><dd><a href="{{ "/dsh/categories/" | relURL }}{{ $p.category }}/">{{ $p.category_label }}</a></dd></div>
+          <div><dt>性质</dt><dd>{{ $p.status_label }}{{ if eq $p.status "unknown" }}（维护方未明）{{ end }}</dd></div>
+          <div><dt>仓库</dt><dd>
+            {{ with $p.repo }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ . }}</a>{{ else }}<span class="muted">暂未找到官方仓库</span>{{ end }}
+            {{ with $p.gh }}
+            <div class="gh-stats">
+              <span class="gh-star"><span aria-hidden="true">★</span> <strong>{{ .stars_label }}</strong></span>
+              {{ with .forks_label }}<span><strong>{{ . }}</strong> Fork</span>{{ end }}
+              {{ with .issues }}<span><strong>{{ . }}</strong> Issue</span>{{ end }}
+              {{ with .language }}<span>{{ . }}</span>{{ end }}
+              {{ with .license }}<span>{{ . }}</span>{{ end }}
+              {{ with .pushed_date }}<span class="gh-when" data-pushed="{{ . }}">{{ . }}</span>{{ end }}
+            </div>
+            {{ end }}
+          </dd></div>
+          <div><dt>安装</dt><dd>
+            {{ with $p.install }}
+            <span class="install-row">
+              <code class="code-block">{{ . }}</code>
+              <button class="copy-btn" type="button" data-copy="{{ . }}">复制命令</button>
+            </span>
+            {{ if ne $p.install_kind "plain" }}{{ partial "dsh/install-badge.html" (dict "kind" $p.install_kind "hint" true) }}{{ end }}
+            {{ else }}<span class="muted">README 未给安装命令（清单 / 市场类条目常见）；到仓库看它的用法说明。</span>{{ end }}
+          </dd></div>
+          <div><dt>宿主版本</dt><dd>
+            {{ with $p.dsh_host }}<code class="code-inline">{{ . }}</code>
+              <span class="muted">（README 声明的 DSH 版本区间，首页可按版本筛）</span>
+            {{ else }}<span class="muted">README 未声明可换算的版本区间</span>{{ end }}
+            {{ with $p.dsh_host_note }}<div class="host-note">{{ . }}</div>{{ end }}
+          </dd></div>
+          <div><dt>标签</dt><dd>
+            {{ range $p.tags }}
+              {{ $n := 0 }}{{ with index site.Taxonomies.plugin_tags . }}{{ $n = len . }}{{ end }}
+              {{ if ge $n 3 }}<a class="tag" href="{{ "/dsh/tags/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{ else }}<span class="tag" title="站内只有 {{ $n }} 个条目挂这个标签">{{ . }}</span>{{ end }}
+            {{ else }}<span class="muted">—</span>{{ end }}
+          </dd></div>
+        </dl>
+      </section>
+
+      {{/* 固定广告位：正文「速览」之后、功能亮点之前，响应式横幅。 */}}
+      {{ partial "dsh/ad.html" (dict "slot" site.Params.adsense.fixed.slot_content "class" "ad-inline" "label" "正文广告") }}
+
+      {{ with $p.features }}
+      <section class="panel">
+        <h2>功能亮点 <small>依据官方 README 整理</small></h2>
+        <ul class="feature-list">
+          {{ range . }}<li>{{ . }}</li>{{ end }}
+        </ul>
+      </section>
+      {{ end }}
+
+      {{ with $p.notes }}
+      <section class="panel panel-soft">
+        <h2>本站备注</h2>
+        <p>{{ . }}</p>
+      </section>
+      {{ end }}
+
+      <p class="disclaimer">本站内容依据各插件的<strong>官方 GitHub 仓库 README</strong> 整理，<strong>未对以上插件做安装实测</strong>，也不保证它们与当前版本 DSH 兼容。DSH 处于开发者预览版，插件机制可能有破坏性变更；安装第三方插件等于把可信代码放进运行时，请先看权限、安装脚本与外连请求。</p>
+    </div>
+
+    <aside class="detail-side">
+      {{ partial "dsh/ad.html" (dict "slot" site.Params.adsense.fixed.slot_side "class" "ad-side" "label" "侧栏广告") }}
+      <section class="side-box">
+        <h2>相关条目</h2>
+        <ul class="side-list">
+          {{ range $related }}
+          <li><a href="{{ .RelPermalink }}">{{ .Params.plugin.name }}</a><span class="mini-tag">{{ with .Params.plugin.gh }}{{ with .stars_label }}★ {{ . }}{{ else }}—{{ end }}{{ else }}—{{ end }}</span></li>
+          {{ end }}
+          {{ if not $related }}<li class="muted">暂时没有同类条目。</li>{{ end }}
+        </ul>
+        <p class="related-tags"><a href="{{ "/dsh/categories/" | relURL }}{{ $p.category }}/">看这个分类的全部条目 →</a></p>
+      </section>
+      <section class="side-box side-box-plain">
+        <p class="muted">发现官方仓库有更新，或者觉得哪条写得不准？一切以官方说明为准，口径见<a href="{{ "/dsh/about/" | relURL }}">关于本站</a>。</p>
+      </section>
+    </aside>
+  </div>
+</div>
+{{ end }}

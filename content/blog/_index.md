@@ -1,5 +1,6 @@
 ---
 title: 札记
+outputs: ["HTML", "RSS"]
 description: 关于 AI 工具的长文：免费额度的实际可用性、工具之间的替代关系，以及长期使用中的成本变化。
 ---
 

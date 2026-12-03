@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """生成门户首页所需的数据（data/portal.yaml）。
 
-首页由 Hugo 渲染（layouts/index.html），但 DSH 插件库在另一个仓库，
-Hugo 读不到；这里在构建前把两个数据源汇成一份 data/portal.yaml：
+两个数据源汇成一份 data/portal.yaml：
 
   资源   data/resources.yaml
-  插件   ../dsh-plugin-hub/content/plugins/*.md + data/categories.yaml
+  插件   content/dsh/plugins/*.md + data/dsh/categories.yaml
   精选   data/featured.yaml（只存 slug / id，文案现取）
 
-用法：
-  python3 scripts/gen_portal_data.py
-  python3 scripts/gen_portal_data.py --dsh-dir /path/to/dsh-plugin-hub
+2026-12-03 并入 DSH 插件图谱后，插件库就在本仓库里，不再需要 --dsh-dir 指路；
+data/dsh_index.yaml 也不再生成（全站搜索直接遍历插件页，见
+layouts/index.searchindex.json）。
+
+用法：python3 scripts/gen_portal_data.py
 """
 
-import argparse
 import json
 import re
 import sys
@@ -27,9 +27,9 @@ REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "data" / "resources.yaml"
 FEATURED = REPO / "data" / "featured.yaml"
 OUT = REPO / "data" / "portal.yaml"
-# 插件全量索引：门户首页只用得到精选与最近更新，但 ⌘K 全站搜索要能搜到全部 154 个。
-# 单独一份，避免把 portal.yaml 撑到近千行、也避免模板为了搜索去解析首页数据。
-DSH_INDEX = REPO / "data" / "dsh_index.yaml"
+# DSH 板块的数据都在 data/dsh/ 与 content/dsh/ 下，与主站数据分开摆，互不覆盖。
+DSH_DATA = REPO / "data" / "dsh"
+DSH_CONTENT = REPO / "content" / "dsh"
 
 
 def slugify(s):
@@ -58,13 +58,13 @@ def load_resources():
     return data or []
 
 
-def load_plugins(dsh_dir):
-    plug_dir = dsh_dir / "content" / "plugins"
+def load_plugins():
+    plug_dir = DSH_CONTENT / "plugins"
     if not plug_dir.is_dir():
-        sys.exit(f"找不到插件目录：{plug_dir}\n用 --dsh-dir 指定 dsh-plugin-hub 的位置。")
+        sys.exit(f"找不到插件目录：{plug_dir}\n先跑 python3 tools/dsh/build_data.py")
 
     labels = {}
-    cat_file = dsh_dir / "data" / "categories.yaml"
+    cat_file = DSH_DATA / "categories.yaml"
     if cat_file.is_file():
         for c in yaml.safe_load(cat_file.read_text(encoding="utf-8")) or []:
             labels[c["id"]] = c.get("label") or c["id"]
@@ -107,10 +107,10 @@ def pills(counter):
     ]
 
 
-def synced_at(dsh_dir):
-    """插件库自己记的 GitHub 同步时间（data/derived.json → stats.gh_synced_at）。
+def synced_at():
+    """插件库自己记的 GitHub 同步时间（data/dsh/derived.json → stats.gh_synced_at）。
     取不到就返回空串，页脚只显示本站的构建日期。"""
-    f = dsh_dir / "data" / "derived.json"
+    f = DSH_DATA / "derived.json"
     if not f.is_file():
         return ""
     try:
@@ -121,13 +121,8 @@ def synced_at(dsh_dir):
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--dsh-dir", default=str(REPO.parent / "dsh-plugin-hub"))
-    args = ap.parse_args()
-    dsh_dir = Path(args.dsh_dir).expanduser().resolve()
-
     resources = load_resources()
-    plugins = load_plugins(dsh_dir)
+    plugins = load_plugins()
     featured = yaml.safe_load(FEATURED.read_text(encoding="utf-8")) or {}
 
     by_slug = {x["slug"]: x for x in resources}
@@ -236,7 +231,7 @@ def main():
                 for p in plug_recent
             ],
             # 页脚「数据更新」用：插件库自己记的同步时间比构建日期更可信
-            "synced": synced_at(dsh_dir),
+            "synced": synced_at(),
         },
         "generated": date.today().isoformat(),
     }
@@ -246,24 +241,9 @@ def main():
         encoding="utf-8",
     )
 
-    index = [
-        {
-            "id": p["id"],
-            "title": p["title"],
-            "label": p["label"],
-            "desc": clip(p["desc"], 80),
-        }
-        for p in sorted(plugins.values(), key=lambda p: p["title"].lower())
-    ]
-    DSH_INDEX.write_text(
-        yaml.safe_dump(index, allow_unicode=True, sort_keys=False, width=1000),
-        encoding="utf-8",
-    )
-
     print(f"✅ {OUT.relative_to(REPO)}：{len(resources)} 条资源 / {len(res_cats)} 类，"
           f"{len(plugins)} 个插件 / {plug_cats} 类，"
           f"精选 {len(picked)} + {len(picked_plugins)} 条")
-    print(f"✅ {DSH_INDEX.relative_to(REPO)}：{len(index)} 个插件（供 ⌘K 全站搜索）")
 
 
 if __name__ == "__main__":

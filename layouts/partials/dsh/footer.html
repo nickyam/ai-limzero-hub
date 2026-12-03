@@ -1,0 +1,38 @@
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-about">
+      <a class="brand brand-footer" href="/"><span class="brand-mark">凌</span><span class="brand-text">凌零集<small>LIMZERO AI HUB</small></span></a>
+      <p><strong>DSH 插件图谱</strong>：非官方的 DSH 插件索引，每条都链回官方仓库，内容以官方说明为准。</p>
+      <p class="muted">与 DeepSeek 及各插件作者无隶属关系。</p>
+    </div>
+    <div>
+      <h3>浏览插件</h3>
+      <a href="{{ "/dsh/plugins/" | relURL }}">全部插件</a>
+      <a href="{{ "/dsh/confusions/" | relURL }}">别装错</a>
+      <a href="{{ "/dsh/categories/" | relURL }}">按分类</a>
+      <a href="{{ "/dsh/tags/" | relURL }}">按标签</a>
+    </div>
+    <div>
+      <h3>本板块</h3>
+      <a href="{{ "/dsh/guide/" | relURL }}">怎么装</a>
+      <a href="{{ "/dsh/about/" | relURL }}">关于本站</a>
+      <a href="{{ "/dsh/privacy/" | relURL }}">广告与隐私</a>
+      <a href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener noreferrer">官方仓库</a>
+    </div>
+    <div>
+      <h3>凌零集</h3>
+      <a href="/">门户首页</a>
+      <a href="/free/">AI 资源清单</a>
+      <a href="/blog/">札记</a>
+      <a href="/blog/index.xml">札记 RSS</a>
+    </div>
+    <div class="footer-note">
+      <h3>一句话免责</h3>
+      <p>DSH 仍是开发者预览版，兼容性随时变化。本站不构成安装建议，动手前请看官方仓库与权限说明。</p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© {{ now.Year }} 凌零集 · DSH 插件图谱，数据整理于 {{ hugo.Data.dsh.derived.generated_at }}{{ with hugo.Data.dsh.derived.stats.gh_synced_at }} ｜ GitHub 数据 {{ substr . 0 10 }} 同步{{ end }}</span>
+    <span>{{ hugo.Data.dsh.derived.stats.plugins }} 个插件 ｜ {{ hugo.Data.dsh.derived.stats.categories }} 个分类</span>
+  </div>
+</footer>

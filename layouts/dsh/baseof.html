@@ -1,0 +1,9 @@
+{{/* 🔴 DSH 板块的 baseof 骨架。
+       Hugo 只按 .Type 找 baseof（不看 section），而本板块用到 5 个 type：
+       dsh（板块首页/about/guide/privacy/tags/categories 索引）、plugins（插件详情）、
+       confusions（易混名单）、plugin_tags、categories（两套 taxonomy 的 term 页）。
+       所以这里有 5 份同内容的骨架，头尾全部来自 partials/dsh/doc-head.html 与 doc-foot.html
+       —— 改样式/统计/广告只改那两个 partial，这 5 个文件不用动。 */}}
+{{ partial "dsh/doc-head.html" . }}
+<main id="main">{{ block "main" . }}{{ end }}</main>
+{{ partial "dsh/doc-foot.html" . }}

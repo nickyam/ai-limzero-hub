@@ -1,0 +1,75 @@
+{{/* 易混名单页。数据唯一来源：data/confusions.yaml（人工按各条 notes 整理），
+   build_data.py 只校验里面引用的 id 都存在。模板不产出任何判断，只负责排版。 */}}
+{{ define "main" }}
+{{/* id → 页面，供组内条目链回详情页。151 次 merge 对构建耗时可忽略。 */}}
+{{ $byID := dict }}
+{{ range where site.RegularPages "Type" "plugins" }}
+  {{ $byID = merge $byID (dict .Params.plugin.id .) }}
+{{ end }}
+{{ $d := hugo.Data.dsh.confusions }}
+<div class="wrap prose-page">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="{{ "/dsh/" | relURL }}">DSH 插件图谱</a><span>/</span><span>{{ .Title }}</span></nav>
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+  </header>
+  <div class="prose">{{ .Content }}</div>
+
+  {{ with $d.same_name }}
+  <section class="confuse-sec">
+    <h2>一个名字，几个不同的项目</h2>
+    <p class="confuse-sec-lead">下面每组里的条目在站内是<strong>相互独立的两个（或几个）插件</strong>，不是同一个东西的版本差异。装之前对一下仓库作者。</p>
+    <div class="confuse-list">
+      {{ range . }}
+      <article class="confuse-group">
+        <h3><code>{{ .key }}</code></h3>
+        {{ with .lead }}<p class="confuse-lead">{{ . }}</p>{{ end }}
+        <ul class="confuse-items">
+          {{ range .items }}
+          {{ $pg := index $byID .id }}
+          <li>
+            {{ with $pg }}<a href="{{ .RelPermalink }}">{{ .Params.plugin.name }}</a>{{ else }}<span class="muted">{{ .id }}（站内未收）</span>{{ end }}
+            <span class="confuse-note">{{ .note }}</span>
+          </li>
+          {{ end }}
+        </ul>
+        {{ with .also }}<p class="confuse-also">另外：{{ . }}</p>{{ end }}
+      </article>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+
+  {{ with $d.package_name }}
+  <section class="confuse-sec">
+    <h2>包名差一个字符，就装不上</h2>
+    <p class="confuse-sec-lead">这些条目本身没错，错的是「照着名字敲」——裸名在 npm 上可能属于别人，或者根本没发布。左列是别敲的写法，右列是要装的。</p>
+    <div class="table-scroll">
+      <table class="confuse-table">
+        <thead>
+          <tr><th>条目</th><th>别照这个敲</th><th>要装这个</th><th>为什么</th></tr>
+        </thead>
+        <tbody>
+          {{ range . }}
+          {{ $pg := index $byID .id }}
+          <tr>
+            <td data-label="条目">{{ with $pg }}<a href="{{ .RelPermalink }}">{{ .Params.plugin.name }}</a>{{ else }}{{ .id }}{{ end }}</td>
+            <td data-label="别照这个敲"><code class="bad-arg">{{ .warn }}</code></td>
+            <td data-label="要装这个"><code>{{ .use }}</code></td>
+            <td data-label="为什么">{{ .why }}</td>
+          </tr>
+          {{ end }}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  {{ end }}
+
+  <section class="confuse-sec">
+    <h2>这一页是怎么来的</h2>
+    <p class="confuse-sec-lead">每组都来自对应条目核对仓库时的发现：作者在 README 里点名警告过、npm registry 上的包名与仓库名不一致、或者同名仓库确实有两个维护者在各自开发。判断口径和收录其他条目一样——<a href="{{ "/dsh/about/" | relURL }}">按官方仓库写</a>，不采信第三方介绍。</p>
+    <p class="confuse-sec-lead">遇到新的同名或错包名，改 <code>data/confusions.yaml</code> 加一组即可，构建时会校验引用的条目都存在。</p>
+    <p class="confuse-back"><a href="{{ "/dsh/plugins/" | relURL }}">← 回插件库看全部条目</a></p>
+  </section>
+</div>
+{{ end }}

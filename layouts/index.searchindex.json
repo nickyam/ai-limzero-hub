@@ -1,16 +1,19 @@
 {{- /* 全站搜索索引：/search-index.json
-       由 assets/js/site.js 在首次打开 ⌘K 面板时拉取。
-       条目结构：t=类型 n=名称 m=副标 u=地址 k=关键词（供模糊匹配）
+       由 assets/js/site.js（主站 ⌘K）与 assets/js/dsh-search.js（/dsh/ 板块浮层）
+       共用同一份。条目结构：t=类型 n=名称 m=副标 u=地址 k=关键词（供模糊匹配）
 
-       资源与札记在构建期从 Hugo 取，插件来自 data/dsh_index.yaml（另一仓库的数据源）。
-       政策页与插件图谱的静态页手写，数量很少，不会漂。 */ -}}
+       2026-12-03 并入 DSH 后，插件不再是「另一仓库的数据」：
+       直接遍历本站 type=plugins 的页面，字段取 params.plugin。
+       插件的 features / notes 刻意不进索引——154 条各塞 5 条功能亮点，
+       压缩后要多背 40KB，而这两项只在详情页里读得到关键词就够了。 */ -}}
 {{- $out := slice -}}
 {{- $freeName := site.Params.freeName -}}
 {{- $dshName := site.Params.dshName -}}
 {{- $blogName := site.Params.blogName -}}
+{{- $plugPages := where site.RegularPages "Type" "plugins" -}}
 
 {{- $out = $out | append (dict "t" "板块" "n" $freeName "m" (printf "%d 条 / %d 类" hugo.Data.portal.free.count hugo.Data.portal.free.cats) "u" ("free/" | relURL) "k" "free 资源 清单 免费 额度 白嫖 list") -}}
-{{- $out = $out | append (dict "t" "板块" "n" $dshName "m" (printf "%d 个 / %d 类" hugo.Data.portal.dsh.count hugo.Data.portal.dsh.cats) "u" "/dsh/" "k" "dsh 插件 图谱 deepseek harness atlas") -}}
+{{- $out = $out | append (dict "t" "板块" "n" $dshName "m" (printf "%d 个 / %d 类" (len $plugPages) hugo.Data.portal.dsh.cats) "u" "/dsh/" "k" "dsh 插件 图谱 deepseek harness atlas") -}}
 {{- $out = $out | append (dict "t" "板块" "n" $blogName "m" (printf "%d 篇" (len (where site.RegularPages "Section" "blog"))) "u" ("blog/" | relURL) "k" "blog 札记 笔记 长文 notes") -}}
 
 {{- range hugo.Data.resources }}
@@ -18,8 +21,21 @@
   {{- $out = $out | append (dict "t" "资源" "n" .name "m" (.type | default "") "u" (printf "free/resources/%s/" .slug | relURL) "k" (delimit $k " ")) }}
 {{- end }}
 
-{{- range hugo.Data.dsh_index }}
-  {{- $out = $out | append (dict "t" "插件" "n" .title "m" (.label | default "") "u" (printf "dsh/plugins/%s/" .id) "k" (printf "%s %s %s" .title (.label | default "") (.desc | default ""))) }}
+{{- /* 插件：短字段 t/n/m/u/k 给主站 ⌘K 用；a/g/s/i/st 是给 /dsh/ 板块浮层
+       做加权用的可选长字段（别名、标签、简介、安装命令、星标）。
+       两边读同一份数据，各取所需，不再维护两份索引。 */ -}}
+{{- range $plugPages }}
+  {{- $p := .Params.plugin }}
+  {{- $st := "" }}{{ with $p.gh }}{{ $st = .stars_label | default "" }}{{ end }}
+  {{- $k := slice $p.name (delimit ($p.aliases | default slice) " ") (delimit ($p.tags | default slice) " ") ($p.summary | default "") ($p.install | default "") ($p.category_label | default "") }}
+  {{- $out = $out | append (dict
+      "t" "插件" "n" $p.name "m" ($p.category_label | default "") "u" .RelPermalink
+      "k" (delimit $k " ")
+      "a" ($p.aliases | default slice)
+      "g" ($p.tags | default slice)
+      "s" ($p.summary | default "")
+      "i" ($p.install | default "")
+      "st" $st) }}
 {{- end }}
 
 {{- range where site.RegularPages "Section" "blog" }}
@@ -35,6 +51,12 @@
   (dict "n" "资源分类总览" "u" ("free/categories/" | relURL) "k" "categories 分类 总览")
   (dict "n" "全部资源" "u" ("free/resources/" | relURL) "k" "全部 检索 筛选 搜索")
   (dict "n" "札记标签" "u" ("blog/tags/" | relURL) "k" "tags 标签 全部")
+  (dict "n" "全部插件" "u" "/dsh/plugins/" "k" "dsh plugins 插件库 全部 列表")
+  (dict "n" "插件分类" "u" "/dsh/categories/" "k" "dsh categories 分类 按类 浏览")
+  (dict "n" "插件标签" "u" "/dsh/tags/" "k" "dsh tags 标签 按标签")
+  (dict "n" "别装错：同名的 DSH 插件" "u" "/dsh/confusions/" "k" "dsh 同名 易混 包名 装错 confusions")
+  (dict "n" "怎么装一个 DSH 插件" "u" "/dsh/guide/" "k" "dsh 安装 profile 命令 guide 教程")
+  (dict "n" "DSH 板块说明" "u" "/dsh/about/" "k" "dsh about 关于 收录 范围 口径")
 -}}
   {{- $out = $out | append (dict "t" "页面" "n" .n "m" "" "u" .u "k" .k) }}
 {{- end }}

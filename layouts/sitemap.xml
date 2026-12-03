@@ -1,9 +1,15 @@
 {{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   {{- range .Data.Pages }}
-  {{- /* /tags/ 是 Hugo 自动生成的 taxonomy 总览，真实入口在 /blog/tags/ */}}
-  {{- if not (and (eq .Kind "taxonomy") (eq .Section "tags")) }}
-  {{- /* 不足 3 篇的标签页是薄内容，不进 sitemap，和页面上的 noindex 保持一致 */}}
+  {{- /* 三套 taxonomy 的总览页都不进 sitemap：
+         tags（札记）的真实入口在 /blog/tags/；
+         plugin_tags 的总览页落在根级 /plugin_tags/，但读者入口是 /dsh/tags/；
+         categories 同理，入口是 /dsh/categories/。
+         这两个根级 URL 由 nginx 301 到对应板块页，留着只会让爬虫多绕一步。 */}}
+  {{- $taxOverview := and (eq .Kind "taxonomy") (or (eq .Section "tags") (eq .Section "plugin_tags") (eq .Section "categories")) }}
+  {{- if not $taxOverview }}
+  {{- /* 不足 3 条的标签页是薄内容，不进 sitemap，和页面上的 noindex 保持一致。
+         这条对札记标签与插件标签一律适用（插件侧 362 个标签约 329 个只挂 1–2 条）。 */}}
   {{- if not (and (eq .Kind "term") (lt (len .Pages) 3)) }}
   <url>
     <loc>{{ .Permalink }}</loc>

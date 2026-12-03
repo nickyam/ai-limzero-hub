@@ -1,15 +1,18 @@
 {{ define "main" }}
 {{- $freeName := site.Params.freeName -}}
+{{- $dshName := site.Params.dshName -}}
+{{- /* 全站只有一个 404：/free/ 与 /dsh/ 的失效链接都落在这里，
+       所以入口两边都给，文案也不偏向任何一个板块。 */ -}}
 <section class="page-hero">
   <div class="kicker">404</div>
   <h1>页面走丢了</h1>
-  <p class="lede">你访问的地址不存在，或对应资源已从清单里下架。试试下面的入口。</p>
+  <p class="lede">你访问的地址不存在，或对应条目已下架、改名、并进别的条目。试试下面的入口。</p>
   <div class="head-actions">
     <a class="btn primary big" href="{{ "free/" | relURL }}">回{{ $freeName }}</a>
     <a class="btn ghost big" href="{{ "free/resources/" | relURL }}">全部资源</a>
-    <a class="btn ghost big" href="{{ "free/categories/" | relURL }}">按分类找</a>
+    <a class="btn ghost big" href="{{ "dsh/" | relURL }}">逛{{ $dshName }}</a>
   </div>
 </section>
 
-<p class="cat-foot">如果你是从搜索引擎点进来的，说明该条目可能已失效 —— 清单只保留官方仍在提供的免费额度，失效条目会直接下架，不留占位页。</p>
+<p class="cat-foot">如果你是从搜索引擎点进来的：资源清单只保留官方仍在提供的免费额度，失效条目直接下架；插件条目会随上游改名或合并，旧地址未必还在。两个板块都不留占位页。</p>
 {{ end }}

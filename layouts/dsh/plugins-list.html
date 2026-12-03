@@ -1,0 +1,23 @@
+{{ define "main" }}
+<div class="wrap list-page">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="{{ "/dsh/" | relURL }}">DSH 插件图谱</a><span>/</span><span>{{ .Title }}</span></nav>
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+  </header>
+
+  {{ if eq .Type "plugins" }}
+    {{/* 固定广告位：卡片流上方响应式横幅，列表页统一落点。 */}}
+    {{ partial "dsh/ad.html" (dict "slot" site.Params.adsense.fixed.slot_list "class" "ad-list" "label" "列表广告") }}
+
+    {{/* 2026-11-21：原来是 133 张卡一次性输出（164KB、无分页），改成 Hugo 真分页，每页 36 条。 */}}
+    {{ $pag := .Paginate (sort .Pages "Weight" "desc") 36 }}
+    <div class="cards">
+      {{ range $pag.Pages }}{{ partial "dsh/card.html" (dict "page" .) }}{{ end }}
+    </div>
+    {{ partial "dsh/list-pager.html" $pag }}
+  {{ else }}
+    <ul class="plain-list">{{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+  {{ end }}
+</div>
+{{ end }}

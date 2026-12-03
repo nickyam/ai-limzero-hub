@@ -1,0 +1,39 @@
+{{/* 参数：dict (page=插件页对象, hide=布尔) —— 首页把第 24 张之后的卡片直接输出成 hidden，
+   避免「先铺满 133 张再被 JS 收起」的首帧闪烁。也兼容直接传 Page 的调用。 */}}
+{{ $page := . }}
+{{ $hide := false }}
+{{ if reflect.IsMap . }}{{ $page = .page }}{{ $hide = .hide | default false }}{{ end }}
+{{ $p := $page.Params.plugin }}
+{{/* data-hay = 首页行内搜索的匹配源。这里刻意不放 features：133 张卡各塞 5 条功能亮点，
+   压缩后要多背 40KB，而功能词搜索由 ⌘K 浮层（search.json）覆盖。 */}}
+{{ $hay := printf "%s %s %s %s %s" $p.name (delimit ($p.aliases | default (slice)) " ") $p.summary (delimit ($p.tags | default (slice)) " ") $p.category_label | lower }}
+<article class="card" data-category="{{ $p.category }}" data-install="{{ $p.install_kind }}" data-host="{{ $p.dsh_host }}" data-hay="{{ $hay }}" data-repo="{{ if $p.repo_confirmed }}1{{ else }}0{{ end }}"{{ if $hide }} hidden{{ end }}>
+  <div class="card-top">
+    <a class="cat-badge" href="{{ "/dsh/categories/" | relURL }}{{ $p.category }}/">{{ $p.category_label }}</a>
+    {{/* 2026-11-29：安装形态徽章。只在「不能直接抄命令」时出现——
+       一键装是默认预期，101 条非一键装才是需要提前知道的信号（61%）。
+       形态由 build_data.py 的 install_kind() 算好，这里只做显示。 */}}
+    {{ if ne $p.install_kind "plain" }}{{ partial "dsh/install-badge.html" (dict "kind" $p.install_kind) }}{{ end }}
+    {{/* 2026-11-21：全站 133/133 都是「官方仓库已确认」，这个徽章原先 100% 出现、零信息量。
+       换成有区分度的信号：官方发布、仓库久未更新。 */}}
+    {{ if eq $p.status "official" }}<span class="badge badge-green">官方发布</span>{{ end }}
+    {{ with $p.gh }}{{ if .stale }}<span class="badge badge-ghost">久未更新</span>{{ end }}{{ end }}
+  </div>
+  <div class="card-head">
+    <h3><a href="{{ $page.RelPermalink }}">{{ $p.name }}</a></h3>
+    {{ with $p.gh }}{{ with .stars_label }}<span class="card-gh" title="GitHub 仓库星标数，抓取快照"><span aria-hidden="true">★</span> {{ . }}</span>{{ end }}{{ end }}
+  </div>
+  {{ with $p.aliases }}<p class="aliases">也叫 {{ delimit . "、" }}</p>{{ end }}
+  <p class="card-summary"><span class="card-summary-in">{{ $p.summary }}</span></p>
+  <div class="card-foot">
+    {{ with $p.gh }}{{ with .pushed_date }}<span class="mini-tag" data-pushed="{{ . }}">{{ . }}</span>{{ else }}<span class="mini-tag">未取到仓库数据</span>{{ end }}{{ else }}<span class="mini-tag">未取到仓库数据</span>{{ end }}
+    {{/* 2026-11-29：宿主版本。短标签由 build_data.py 的 host_label() 算好——
+       只有下限就「≥0.2.2」，有上限就「0.1.0–0.2.0」，完整区间放 title。
+       31 条能写成区间的才显示；只有「版本对照表」的 16 条显示成「版本见备注」，
+       既不冒充区间，也不让人以为它没有要求。 */}}
+    {{ with $p.dsh_host }}
+      <span class="mini-tag mini-tag-host" title="README 声明的宿主版本区间：DSH {{ . }}">DSH {{ $p.dsh_host_label }}</span>
+    {{ else }}{{ with $p.dsh_host_note }}<span class="mini-tag mini-tag-host" title="{{ . }}">DSH 版本见备注</span>{{ end }}{{ end }}
+    {{ with $p.flag }}<span class="mini-tag mini-tag-warn" title="{{ . }}">{{ . }}</span>{{ end }}
+  </div>
+</article>

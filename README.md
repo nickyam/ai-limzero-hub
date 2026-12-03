@@ -19,8 +19,10 @@
 
 ## 架构与发布链路
 
-2026-12-03 起是**单 Hugo 站、根域直接托管**。`/free/` 与 `/blog/` 都是 Hugo 的 section，
-首页是 `layouts/index.html`，全站外壳在 `layouts/_default/baseof.html`：
+2026-12-03 起是**单 Hugo 站、根域直接托管**。`/free/`、`/dsh/`、`/blog/` 都是 Hugo 的 section，
+首页是 `layouts/index.html`，全站外壳在 `layouts/_default/baseof.html`。
+DSH 插件图谱原先是独立仓库 `dsh-plugin-hub`，同一天并入本仓库（`content/dsh/` + `layouts/dsh/` 等），
+现在只有一次构建、一次 rsync：
 
 | 站点路径 | 内容 | 由谁维护 |
 | --- | --- | --- |
@@ -28,15 +30,15 @@
 | `/free/` | AI 资源清单：总览 / 分类 / 全部条目检索台 | `content/free/`，资源页由脚本生成 |
 | `/blog/` | 札记：列表 / 文章 / 标签 | `content/blog/`、`layouts/blog/` |
 | `/about/` | 全站「关于本站」 | `content/about.md` |
-| `/dsh/` | DSH 插件图谱 | `dsh-plugin-hub` 仓库，单独部署 |
+| `/dsh/` | DSH 插件图谱：首页 / 插件库 / 详情 / 分类 / 标签 / 易混名单 | `content/dsh/`，插件页由 `tools/dsh/build_data.py` 生成 |
 | `/search-index.json` | ⌘K 站内搜索索引（构建期生成） | `layouts/index.searchindex.json` |
 
 ```
-data/resources.yaml                   ← 唯一数据源（手工/流水线维护）
-        ↓  scripts/gen_resources.py
-content/free/resources/ + content/free/categories/   （构建期生成，不入库）
-        ↓  scripts/gen_portal_data.py
-data/portal.yaml                      ← 首页用的分类、精选与统计
+data/resources.yaml                   ← 资源唯一数据源（手工/流水线维护）
+data/dsh/{plugins,categories,confusions,sources}.yaml   ← 插件唯一数据源
+        ↓  scripts/gen_resources.py        （资源 → content/free/，构建期生成、不入库）
+        ↓  tools/dsh/build_data.py         （插件 → content/dsh/plugins/，入库）
+        ↓  scripts/gen_portal_data.py      （两边汇总 → data/portal.yaml）
         ↓  hugo --minify
 public/                               ← 构建产物（不入库）
         ↓  rsync -e "ssh -i ~/.ssh/id_aliyun"
@@ -46,7 +48,7 @@ https://ai.limzero.com/
 ```
 
 首页的选品在 `data/featured.yaml`，只存 slug / id，标题、额度、简介都从
-`data/resources.yaml` 和 `../dsh-plugin-hub` 现取，所以首页数字不会与子站脱节。
+`data/resources.yaml` 与插件页现取，所以首页数字不会与板块页脱节。
 
 **发布 = 一条命令**（在本地跑，3 秒）：
 
@@ -75,13 +77,23 @@ ai-limzero-hub/
 │   ├── resources.yaml          # ★ 全部资源条目（唯一来源，编辑这里）
 │   ├── featured.yaml           # 首页/板块卡精选（只存 slug 与 id）
 │   ├── portal.yaml             # 生成物：首页与板块的数字、分类、条目行
-│   ├── dsh_index.yaml          # 生成物：154 条插件摘要，只给站内搜索用
-│   └── sources.yaml            # 信源台账（扩充资源时的候选池，三层结构）
+│   ├── sources.yaml            # 信源台账（扩充资源时的候选池，三层结构）
+│   └── dsh/                    # ★ DSH 板块的数据（与上面平级、互不覆盖）
+│       ├── plugins.yaml        #   插件条目唯一来源
+│       ├── categories.yaml     #   13 个分类的 id / 名称 / 说明
+│       ├── confusions.yaml     #   同名与易错包名名单
+│       ├── sources.yaml        #   插件信源台账（不上站，只做 refs 校验）
+│       └── {derived,entry_updated}.json + repo_stats.json   # 生成物，入库
 ├── inbox/                      # 待入库条目暂存区（candidates.json + 人工结构化 yaml）
 ├── content/
 │   ├── _index.md               # 根门户首页的 front matter
 │   ├── about.md                # 全站「关于本站」
 │   ├── blog/                   # 札记（列表 + 每篇 markdown + tags 总览）
+│   ├── dsh/                    # DSH 插件图谱 section
+│   │   ├── _index.md           #   /dsh/ 板块首页（hero + 筛选 + 154 张卡）
+│   │   ├── plugins/            #   插件库：_index.md 手写，其余 154 篇由脚本生成
+│   │   ├── {about,guide,privacy,confusions}.md
+│   │   └── {tags,categories}/_index.md   # 占住 /dsh/tags/、/dsh/categories/
 │   └── free/                   # AI 资源清单 section
 │       ├── _index.md           # /free/ 总览（layout: free-home）
 │       ├── about.md            # 收录说明
@@ -95,22 +107,33 @@ ai-limzero-hub/
 │   ├── blog/                   # 札记列表 / 文章 / 标签总览
 │   ├── resources/single.html   # 资源详情
 │   ├── partials/               # header / footer / search-panel / seo / schema…
+│   ├── partials/dsh/           # DSH 板块自己的 header/footer/card/schema/ad…
+│   ├── dsh/                    # 板块首页、插件库列表、分类/标签索引（layout 指定）
+│   ├── plugins/single.html     # 插件详情
+│   ├── confusions/single.html  # 易混名单
+│   ├── {plugin_tags,categories}/{term,terms}.html  # 两套 taxonomy
 │   ├── shortcodes/n.html       # 正文里取数字用（Markdown 不解析 Hugo 模板）
-│   └── index.searchindex.json  # ⌘K 搜索索引
+│   └── index.searchindex.json  # ⌘K 搜索索引（主站与 /dsh/ 共用）
 ├── assets/
-│   ├── css/main.css            # 唯一样式表（13 节，含暗色）
-│   └── js/{site,cards,filters}.js
+│   ├── css/main.css            # 主站样式表（含 chroma 代码高亮配色）
+│   ├── css/dsh.css             # DSH 板块样式表（同一套 chroma 配色）
+│   └── js/{site,cards,filters}.js + {dsh-site,dsh-search}.js
 ├── static/                     # robots.txt、favicon.svg、ads.txt、icons/
 ├── scripts/
 │   ├── dev.py                  # ★ 本地开发服务器（校验+生成+构建+自动刷新）
 │   ├── validate.py             # ★ 数据校验闸门（字段/枚举/slug 查重/域名查重）
 │   ├── gen_resources.py        # YAML → content/free/resources + categories（构建期）
-│   ├── gen_portal_data.py      # 资源 + DSH 插件 → data/portal.yaml + data/dsh_index.yaml
+│   ├── gen_portal_data.py      # 资源 + 插件 → data/portal.yaml（首页统计与精选）
 │   ├── discover.py             # 候选发现：扫 sources.yaml → inbox/candidates.json
 │   ├── ingest.py               # 入库：inbox/*.yaml 校验后追加进 resources.yaml
 │   ├── check_urls.py           # 链接失效检测报告（只读）
 │   ├── og-template.html        # 分享图模板
 │   └── gen_og_image.sh         # 生成 static/og-image.png
+├── tools/dsh/
+│   ├── build_data.py           # ★ 插件 YAML → content/dsh/plugins/*.md + derived.json
+│   ├── entry_updated.py        # 从 git 历史推算每个条目的「最后整理日期」
+│   ├── check_repos.py          # 官方仓库可达性核对（只读）
+│   └── fetch_repo_stats.py     # 抓 GitHub 星标 / 提交时间 → repo_stats.json
 ├── .github/workflows/build.yml # 构建并产出 public/ 产物
 ├── deploy/deploy.sh            # ★ 部署：本地构建 + rsync 同步到阿里云 ECS
 ├── nginx/ai.limzero.com.conf   # Nginx vhost 参考配置（容器内路径）

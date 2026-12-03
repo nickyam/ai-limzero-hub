@@ -1,21 +1,41 @@
 baseURL = "https://ai.limzero.com/"
 locale = "zh-CN"
 title = "凌零集 · Limzero AI Hub"
-# 不用 enableGitInfo：content/free/resources/ 与 content/free/categories/ 是脚本产物、
+# 不用 enableGitInfo：content/free/resources/、content/free/categories/ 是脚本产物、
 # 已被 .gitignore 忽略，Hugo 取不到 git 时间会把 date 清零（实测 0001-01-01）。
-# sitemap 的 <lastmod> 由 scripts/gen_resources.py 写进 front matter，见该脚本。
+# sitemap 的 <lastmod> 由 scripts/gen_resources.py 写进 front matter；
+# DSH 插件的 lastmod 由 tools/dsh/build_data.py 从 data/dsh/entry_updated.json 写进 front matter。
 enableGitInfo = false
 # 不在页面里输出 <meta name=generator content="Hugo ...">，避免暴露站点技术栈。
 disableHugoGeneratorInject = true
+# DSH 条目的 lastmod 写的是「条目最后整理日期」（本地日期、不带时区）。本地凌晨
+# （GMT+8 的 0–8 点，UTC 仍停在昨天）时 Hugo 会把「今天」解析成 UTC 明天、误判为
+# future 而跳过渲染，当天改过的条目整页丢失。全站没有定时发布内容，故放行 future。
+buildFuture = true
 
-# 资源分类不走 Hugo taxonomy：分类页是 content/free/categories/ 下的实体页面，
-# 模板直接读 data/resources.yaml。这里只保留笔记的 tags，用于生成 /blog/tags/。
+# sitemap 的 lastmod：优先用 front matter 的 lastmod（= 这条内容最后被改动的日期），
+# 没有才退回 date。不开 git 时间，理由见 enableGitInfo 那段。
+[frontmatter]
+  lastmod = ["lastmod", "date"]
+
+# 三套分类体系并存，各有各的 URL：
+#   tags        —— 札记的标签，落在 /blog/tags/
+#   plugin_tags —— DSH 插件的标签，落在 /dsh/tags/（363 个）
+#   categories  —— DSH 插件的分类，落在 /dsh/categories/（76 个）
+# 同一个 taxonomy 只能有一套 permalink 规则，所以插件的标签不能复用 tags，
+# 否则会和札记标签抢同一批 URL。
+# 资源清单的分类不走 taxonomy：那是 content/free/categories/ 下的实体页面。
 [taxonomies]
   tag = "tags"
+  category = "categories"
+  plugin_tag = "plugin_tags"
 
 [permalinks]
-  # 标签页仍然放在 /blog/tags/<tag>/，不占用域名根的 /tags/。
+  # 札记标签仍在 /blog/tags/<tag>/，不占用域名根的 /tags/。
   tags = "/blog/tags/:slug/"
+  # DSH 的两套都带 /dsh/ 前缀，和并入前的线上 URL 逐字一致（不必配 301 保排名）。
+  plugin_tags = "/dsh/tags/:slug/"
+  categories = "/dsh/categories/:slug/"
 
 [params]
   # 站点（门户）身份：页头品牌与页脚都读这两个
@@ -29,8 +49,9 @@ disableHugoGeneratorInject = true
   freeEn = "AI Resource List"
   blogName = "札记"
   blogEn = "Notes"
-  # 插件图谱由 dsh-plugin-hub 仓库部署，名字写在这里只为页头页脚一致
+  # DSH 板块名与它自己的 meta description
   dshName = "DSH 插件图谱"
+  dshDescription = "同名插件满天飞，先确认你要装的是哪一个：按官方 GitHub README 整理 DeepSeek Harness（DSH）插件的简介、安装命令与宿主版本要求，并标出同名项目与易错包名。"
   slogan = "AI 资源清单 · DSH 插件图谱 · 札记"
   # 新收录条目显示 NEW 徽章的天数窗口（构建时按 now 计算，过期自动消失）
   newDays = 30
@@ -39,8 +60,10 @@ disableHugoGeneratorInject = true
   # beian.miit.gov.cn。换服务器到境外或换主域时，这一行要跟着改。
   icp = "浙ICP备2023026603号-1"
 
-# Google AdSense（Auto Ads 自动投放）
-# 站点需在 AdSense 后台添加 ai.limzero.com 并通过审核、开启 Auto Ads 后广告才展示
+# Google AdSense
+# 主站与 DSH 板块用的是同一个 AdSense 账号与站点，但投法不同：
+#   enabled —— Auto Ads 自动插位，只给清单/札记的内容页用（列表页见 homePageAds）
+#   fixed   —— 固定位手动单元，只给 /dsh/ 板块用（它有自己的 baseof，不会继承 Auto Ads）
 [params.adsense]
   enabled = true
   client = "ca-pub-7114121088728794"
@@ -50,13 +73,32 @@ disableHugoGeneratorInject = true
   # 默认只在内容页（详情/分类/静态页）投放。
   homePageAds = false
 
+  # DSH 板块的固定广告位（手动单元，响应式，落在文档流里）。
+  # 🔴 slot 用 AdSense 后台为本站新建的展示广告单元，不复用清单那边的单元。
+  # 🔴 关掉全部固定广告：把 fixed.enabled 改 false。
+  [params.adsense.fixed]
+    enabled = true
+    # 正文单元「DSH插件-正文内」：插件详情页「速览」之后，响应式横幅
+    slot_content = "9256261574"
+    # 侧栏单元「DSH插件-侧栏」：首页 / 详情页侧栏，自适应矩形
+    slot_side = "9200421256"
+    # 列表单元「DSH插件-列表页」：插件库 / 分类 / 标签页卡片流上方，响应式横幅
+    slot_list = "5536508411"
+
 [markup]
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+  # 代码高亮：输出 class 而非内联样式，配色由 assets/css/main.css 里的 .chroma 规则
+  # 接管（浅色 friendly / 暗色 github-dark）。2026-12-03 并入 DSH 时切的开关——
+  # 切之前必须先把 chroma 样式补进 main.css，否则全站代码块会失去颜色。
+  [markup.highlight]
+    noClasses = false
+    style = "friendly"
+    tabWidth = 2
 
 # 全站搜索索引：门户首页额外输出一份 /search-index.json，
-# 由 assets/js/site.js 在打开 ⌘K 面板时拉取（161 资源 + 154 插件 + 笔记 + 政策页）。
+# 由 assets/js/site.js 在打开 ⌘K 面板时拉取（资源 + DSH 插件 + 札记 + 政策页）。
 [outputFormats.SearchIndex]
   mediaType = "application/json"
   baseName = "search-index"
@@ -72,4 +114,11 @@ disableHugoGeneratorInject = true
 
 [outputs]
   home = ["HTML", "SearchIndex"]
-  section = ["HTML", "RSS"]
+  # section 默认不出 RSS：全站 30 多个 section（含 free/categories 的 10 个、
+  # dsh 的 4 个），逐个生成 index.xml 只是产物噪音。真正有人订阅的只有 /blog/，
+  # 它在 content/blog/_index.md 里单独声明了 outputs。
+  section = ["HTML"]
+  # taxonomy / term 不出 RSS：DSH 有 363 个标签页，逐个生成 index.xml 纯属产物噪音
+  # （并入前它的标签 RSS 单个就有 76KB）。札记的标签页也一并静默，没人订阅这一层。
+  taxonomy = ["HTML"]
+  term = ["HTML"]

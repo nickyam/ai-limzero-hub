@@ -1,0 +1,445 @@
+- id: wx-dabaihua
+  title: DeepSeek Harness 是个啥？大白话讲透 + 10 分钟上手 + 好用插件清单
+  kind: wechat
+  publisher: 微信公众号（原文署名待补）
+  url: http://mp.weixin.qq.com/s?__biz=MzkwMDMzMzE0Mg==&mid=2247488511&idx=1&sn=b8f08d42ca17c2895080d4180cd3d6c9
+  date_note: 原文未标注发布日期，待补
+  note: 本批种子资料里唯一的公众号长文。讲了 DSH 定位、两条安装路线、官方预置插件，并列出 8 个自用社区插件；文末自述参考了另外四篇文章，存在二次转述，涉及数字的说法本站一律不直接采信。
+  tags:
+  - 入门
+  - 插件清单
+  - 公众号
+- id: baike-dsh
+  title: 百度百科：DeepSeek Harness
+  kind: encyclopedia
+  publisher: 百度百科
+  url: https://baike.baidu.com/item/deepseek%20harness/68533699
+  date_note: 词条内容主要覆盖 2026 年 8 月发布期
+  note: 提供了大量社区插件名（界面 / 游戏 / 记忆 / 迁移等），是本站插件名的主要来源；但词条里的星标、仓库数量等数字与公众号文章口径不一致，数字统一不进插件卡。
+  tags:
+  - 百科
+  - 插件名
+  - 生态
+- id: tree-top10
+  title: 10 Best DeepSeek Harness Plugins for AI Developers in 2026
+  kind: media
+  publisher: TreeRouter Blog（英文，第三方）
+  url: https://api.treerouter.ai/en/blog/best-deepseek-harness-plugins-2026
+  date_note: 文中数据自述截至 2026-09-15，来源为 GitHub 与 awesome-dsh-plugins
+  note: 给出 Top10 清单、安装命令与同类替代品（记忆 / 计费 / 安全三组），可与公众号清单交叉印证；文中 star 数属特定时间切片，本站不引用。
+  tags:
+  - 英文
+  - Top10
+  - 安装命令
+- id: deepseekai-works
+  title: 'DSH Plugins: What They Are, Where to Find Them, and How to Write One'
+  kind: guide
+  publisher: deepseekai.works（第三方教程站）
+  url: https://deepseekai.works/plugins
+  date_note: 未标注
+  note: 讲清 plugin / MCP server / skill / subagent 四种扩展点的区别、dsh.bundle 打包与 GitHub topic dsh-plugin 发现机制，以及 pnpm allowBuilds 的安全含义。用于给插件条目做机制性注释。
+  tags:
+  - 开发
+  - MCP
+  - 机制
+- id: wx-quanjing
+  title: DeepSeek Harness 插件全景推荐：14 大类、36 款值得装的插件
+  kind: wechat
+  publisher: 智宇AI说
+  url: https://mp.weixin.qq.com/s/btWqFHCDWwgAD_uj2n0MDw
+  date_note: 2026-10-29 13:20（浙江）
+  note: 第二篇公众号清单文，按 14 类逐个介绍插件，附 GitHub 地址、Stars 排行与七条生态洞察。本站按正文实际条目收录（标题写 36 款，正文列了 46 个）；仓库地址抽查 24 个，23 个返回 200、1 个 301 重定向，可作为线索但未经逐一内容核对；Stars 数字一律不进插件卡。
+  tags:
+  - 清单
+  - 公众号
+  - 插件推荐
+  - 14大类
+- id: wx-devops
+  title: DeepSeek Harness这个神级插件，用完我直接跪了！
+  kind: wechat
+  publisher: 运维网工（原文署名 bigbigtooth）
+  url: https://mp.weixin.qq.com/s/gdWT1tC-ajn2HMjwJJKA4w
+  date_note: 2026-11-03 09:34（重庆）
+  note: 第三篇公众号，但是单插件深度介绍而非清单文：讲 dsh-devops 的 SSH 运维、AI 巡检与 Git 部署闭环，正文与仓库中文 README 高度重叠。本站只把它当发现来源，插件内容一律以官方仓库 README 为准；文章的推荐口吻、评价性标题与文末加群信息不采信。
+  tags:
+  - 公众号
+  - 运维
+  - 单插件
+- id: wx-feishu
+  title: 3.5 万个插件里，DeepSeek 官方为什么只挑了这 4 个?
+  kind: wechat
+  publisher: 飞叔（公众号：飞叔 AI赋能推客）
+  url: https://mp.weixin.qq.com/s/pdJ8cQW1Ua_jhtRR7wR8iQ
+  date_note: 2026-11-08 01:08（广西）
+  note: 第四篇公众号。借 DeepSeek 官方《DeepSeek Harness 与插件社区共同成长》点名的 4 个插件（dsh-media-desk / dsh-guizang-design / dsh-context / agentero-dsh）做解读，并提醒社区尚无官方插件市场、装前需确认来源可信。本站只当发现来源，4 个插件内容一律以各自官方仓库 README 为准；文章的「官方只挑了这 4 个」说法与盘点口吻不采信为收录口径。其中 dsh-context 此前已由 wx-quanjing 收录，本条仅补充新的发现线索。
+  tags:
+  - 公众号
+  - 官方点名
+  - 单篇盘点
+- id: wx-top10-30d
+  title: DSH 近 30 天插件 TOP10，鲸鱼娘挂件霸榜第一
+  kind: wechat
+  publisher: 小白分享1234（公众号）
+  url: https://mp.weixin.qq.com/s/7C46btfXy97CahMiDuOEnQ
+  date_note: 2026-11-01 13:01（山西）
+  note: 第五篇公众号，按近 30 天下载量排的 TOP10 榜单。本站只当发现来源：文中的下载量、星标数与版本号均为文章口径且与官方仓库实时数据有出入，一律不采信；插件内容以各自官方仓库 README 为准。榜单里 dsh-pet / dsh-context / dsh-better-sidebar / modlens / whale-cost-widget（文中叫 dsh-whale-widget）此前已收录，本条只为其中若干补充新发现线索。第 9 名 dsh-remote-web-ui 文章已注明弃用、由 dsh-remote-bridge 接替，本站只收接替者。
+  tags:
+  - 公众号
+  - 下载榜
+  - 单篇盘点
+- id: wx-huxiaomo
+  title: DSH 最值得装的 7 款插件：从省 5 倍 token 到余额小鲸鱼
+  kind: wechat
+  publisher: 狐小墨（公众号：狐小墨 AI驱动创新）
+  url: https://mp.weixin.qq.com/s/pOxsRRqyCiFI3moxX676xQ
+  date_note: 2026-10-31 08:08（广东）
+  note: 第六篇公众号，7 款推荐清单（dshmarket / billion-context / dsh-better-sidebar / dsh-context / @liustack/modlens / dsh-ops / 余额小鲸鱼挂件）。本站只当发现来源：文中的星标数、下载量、「省 5 倍 token」等说法均为文章或安装界面口径，不采信为独立结论；插件内容以各自官方仓库 README 为准。清单里除 billion-context 外 6 款此前已收录，本条为它们补新的发现线索；billion-context 是跨 20+ 编程助手的通用上下文压缩代理（DSH 只是其一），本站按其官方仓库 README 收录并注明这一点。
+  tags:
+  - 公众号
+  - 推荐清单
+  - 单篇盘点
+- id: wx-papertoday
+  title: DeepSeek官方推荐的科研神器，我装上了，超惊喜
+  kind: wechat
+  publisher: 每天学AI的老马（公众号：PaperToday）
+  url: https://mp.weixin.qq.com/s/-afBryEeI_iNkkvypHU_LQ
+  date_note: 2026-11-09 20:19（湖北）
+  note: 第七篇公众号，agentero-dsh 的单插件深度实测文：用 RSI 方向走了一遍 arXiv 找论文入库、跨文献找关联、把讨论写成笔记的科研工作流。该插件已由 wx-feishu 收录，本条只作新的发现线索，内容仍以官方仓库 README 为准；文中的实测数字与「DeepSeek 官方推荐」说法不采信为收录口径。
+  tags:
+  - 公众号
+  - 科研
+  - 单插件
+- id: wx-fanxing
+  title: 2K Star！又一神级插件：把 DeepSeek Harness 变成一支有记忆、能群聊、互相派活的 Bot 团队
+  kind: wechat
+  publisher: 繁星（公众号：繁星AI随笔）
+  url: https://mp.weixin.qq.com/s/ewKzM3nfPTU1iYurPdAR9A
+  date_note: 2026-10-16 12:17（山东）
+  note: 第八篇公众号，deepseek-bot 的单插件介绍：Bot 持久记忆、Main Bot 管理、群聊 @ 派活、共享能力库与用量追踪。该插件已由 wx-quanjing 收录且仓库地址一致，本条只作新的发现线索，内容仍以官方仓库 README 为准；文中的「2K Star」「神级」等评价口径不采信。
+  tags:
+  - 公众号
+  - 多智能体
+  - 单插件
+- id: wx-shixiang
+  title: 亲测，DSH 最应该装的 10 个插件
+  kind: wechat
+  publisher: 世相智能体（公众号：世相Ai智能体）
+  url: https://mp.weixin.qq.com/s/DXkOWSmgT6k3Ypsukl5GJA
+  date_note: 2026-11-06 07:27（广东）
+  note: 第九篇公众号，作者亲测留下来的 10 款清单。本站只当发现来源：文中的星标、下载量与「亲测」结论均为文章口径，不采信为独立结论；插件内容以各自官方仓库 README 为准。10 款里 dsh-browser 与 dsh-image-gen 是全新条目，其余 8 款此前已收录，本条为它们补新的发现线索。文章写的 dsh-browser 安装命令是旧版 github tag，本站按官方 README 用最新 scoped 包名。
+  tags:
+  - 公众号
+  - 亲测清单
+  - 单篇盘点
+- id: wx-weike
+  title: 分享一个DeepSeek Harness 必备插件，使用体验大大提升！
+  kind: wechat
+  publisher: 维客笔记（来自1037号森林的维客）
+  url: https://mp.weixin.qq.com/s/hMuGyJvyDyOj6ZcCD5zgtg
+  date_note: 2026-10-20 19:55（湖北）
+  note: 第十篇公众号，单插件深度介绍：dsh-rewind 的就地对话回退、文件还原、快照管理与使用体验。本站只当发现来源，插件内容全部以 SiriLee/dsh-rewind 官方 README 为准；文章只写「粘贴仓库链接安装」、未给 npm 包名，而 README 明确要求装 dsh-rewind-plugin（dsh-rewind 是他人包），本站按 README 写。文章的「必备」「体验大大提升」等评价口径不采信。
+  tags:
+  - 公众号
+  - 对话回退
+  - 单插件
+- id: wx-you-liao
+  title: 不填API Key，DSH免费用上DeepSeek网页版（附实操）
+  kind: wechat
+  publisher: 有料黑科技（公众号）
+  url: https://mp.weixin.qq.com/s/EmUKw2TVo20gkhk1j1jCwA
+  date_note: 2026-10-30 16:31（山西）
+  note: 第十一篇公众号，dsh-deepseek-web-login 的单插件实操与踩坑文。该插件已由 wx-quanjing 收录且仓库地址一致，本条只作新的发现线索，内容仍以 cv-superding/dsh-deepseek-web-login 官方 README 为准；文章强调的『风控阀门 / 不建议重度使用』与 README 的免责边界一致，但文章的安装口径（只写 git 来源）不完备，README 还给了 Release tgz 与 npm 两种方式，本站按 README 写。文中的实测数字与评价不采信。
+  tags:
+  - 公众号
+  - 网页凭证
+  - 免API Key
+  - 单插件
+- id: wx-huxiaomo2
+  title: DSH 别只装那 7 款：本期再添 10 件新装备
+  kind: wechat
+  publisher: 狐小墨（公众号：狐小墨 AI驱动创新）
+  url: https://mp.weixin.qq.com/s/YP-CJeIaQhn2zdP4JBHR6A
+  date_note: 2026-11-04 07:55（广东）
+  note: 第十二篇公众号，是第六篇（狐小墨 7 款推荐）的进阶篇，自带上期 7 款的对照表，再列 10 件新装备。本站只当发现来源：文中的『省 5 倍 token』『白嫖算力』等评价与劝退口吻不采信；插件内容以各自官方仓库 README 为准。10 件里 dsh-our-free-model 与 dsh-web 此前已收录，本条只补发现线索；dsh-vision-router / dsh-nacos-bridge / dsh-im / dsh-pocket / dsh-wallpaper-engine / dsh-openviking 按官方仓库 README 新建条目。hindsight 名字泛化、GitHub 上有多个 2~9 星同名仓库且文章外链经微信跳转无法确认指向，按『无可信仓库不建条目』未收；WeKnora 本身是腾讯开源的知识库系统（Tencent/WeKnora）而非独立 DSH 插件，GitHub 上对接它的三个仓库均为 0 星且功能分散，同样未收。
+  tags:
+  - 公众号
+  - 进阶清单
+  - 单篇盘点
+- id: wx-xiaobai
+  title: DeepSeek Harness 插件越装越卡？17 个真插件＋3 条变现路，按这个顺序装！
+  kind: wechat
+  publisher: Stefan学AI（公众号：晓白AI纪元）
+  url: https://mp.weixin.qq.com/s/2JXJhd9hmSHGfB39dCUlSQ
+  date_note: 2026-10-27 08:58（山东）
+  note: 第十三篇公众号，按创作/科研/办公/地基四路盘 20 个编号（17 个插件 + 3 条变现思路，其中两处各含双插件）。本站只当发现来源：文中的『60% 用户用第三方插件』『star/仓库数』等数字与劝装顺序属文章口径，不采信；插件内容以各自官方仓库 README 为准。17 个里 dsh-agent-teams / dsh-browser / dsh-market / dsh-better-sidebar / dsh-find-plugin / dsh-web-ui 此前已收录，本条只补线索；编号 12-14 是变现思路不是插件，未建条目。新条目逐个核实仓库：dev-mode 用文章明确的 lingyingaojue 仓库；computer-use 按文章『目前只有 Windows 版』取 dsh-computer-use-win（macOS 版不符未收）；deep-research 取官方 org dsh-external/dsh-deep-research；dsh-automation 的 README 已声明 2026-10-08 停止维护且 DSH 已有官方定时功能，按弃用未收。
+  tags:
+  - 公众号
+  - 四路清单
+  - 单篇盘点
+- id: wx-jiaweisi
+  title: 给 DeepSeek 大肥鱼装省 Token 插件，实测 5 款，最高竟然省了近 40%
+  kind: wechat
+  publisher: 甲维斯机（公众号：甲维斯机）
+  url: https://mp.weixin.qq.com/s/fJnxDLVbNezuCbsjb2asrw
+  date_note: 2026-11-05 06:18（北京）
+  note: 第十四篇公众号，省 Token 插件的横向实测文：同一模型同一提示词做同一个 2D 游戏，比六轮 token 消耗。本站只当发现来源：文中的下载量、星标、省 4.5%/6.7%/7.6%/23%/36.4% 与费用数字都是作者单次实测口径，不采信为结论，也不进插件卡。五个方法里 PTC 是 DSH 官方自带模式（不需安装，按内置不收）；dsh-ops 此前已收录只补线索；save-token（vibe-any）与 flash-presets（LarryE135）按官方 README 新建条目。Condense 文章只写插件名与功能描述、GitHub/npm 均无精确匹配的官方仓库（搜到的 auto-compact / rtk-filter 功能不一致），按『查不到可信仓库就不建条目』未收。
+  tags:
+  - 公众号
+  - 省Token
+  - 横向实测
+- id: wx-shuzishanshui
+  title: DSH 十大插件大洗牌：桌宠掉队，billion-context 月下载破百万
+  kind: wechat
+  publisher: 数字山水间（公众号：码途山海）
+  url: https://mp.weixin.qq.com/s/ymm_FIwOinNF1mRcmts53g
+  date_note: 2026-11-09 08:08（江苏）
+  note: 第十五篇公众号，是 10 月 18 日那版「DSH 十大神器」的榜单刷新：口径为 npmjs 官方源 + npmmirror 国内镜像的累计下载合计，截至 2026-11-03，数据来自 dsh.so 的跟踪集合。本站只当发现来源：文中的下载量（billion-context 393.4 万、dsh-market 314.8 万等）、「涨了/掉队」的名次判断，以及「十款里一半是皮肤桌宠、真正提效要看哪四个」的取舍结论，都是文章口径与它的统计切片，不采信、也不进插件卡。十个条目里九个此前已收录，本条只补发现线索。第 5 名 dsh-skins（原文称原名 dsh-client-ui-skin-center）未收：npm 上的裸包 dsh-skins 为 loong-feng 维护、只有一个 0.2.0 版本，元数据无 repository 字段、README 与安装步骤（手动复制文件到 profiles 目录 + 改 cordis.patch.yml）也没给任何 GitHub 地址；GitHub 上同名仓库分属不同作者（leo-aba/dsh-skins、Moeblack/dsh-skins、zhu1090093659/dsh-web-ui 的 packages/dsh-skins），内容与该包「ACG 主题族 + 3 套皮肤 + 字体页签」的描述并不对应，按「查不到可信仓库就不建条目」未收。掉出前十的五个（dsh-client-ui-task-board / dsh-remote-web-ui / dsh-client-ui-git-graph / dsh-client-ui-skill-explorer / dsh-ssh）本身是客户端 UI 与远程连接类官方包，文章自己也在提示「官方能力收敛、同类被整合」，本站不因此增删条目。
+  tags:
+  - 公众号
+  - 榜单刷新
+  - npm下载量
+- id: wx-xiaocheng
+  title: DSH 社区 7 个优选插件
+  kind: wechat
+  publisher: 小成同学（公众号：小成同学的Ai日记）
+  url: https://mp.weixin.qq.com/s/1UeGrON_B_z00HVYSZUmxg
+  date_note: 2026-10-26 13:28（广东）
+  note: 第十六篇。这篇的特点是逐条复核官方 README 与安装口径，尽量不照抄宣传话术：明确区分 dsh-git-graph 的两个同名项目（npm 上的 enoughpower 版可写、WhitePlusMS 的 Release 版只读），指出 npm 包全名是 @michengai/dsh-codex-ui、漏掉作用域会装不上，也点出 dsh-better-sidebar 的宿主版本对表（v0.28.0 要 DSH 0.2.1-rc.1+，0.2.0-rc.2 用 0.26.1）。文中「7 个搜索引擎」「少用 5 倍 Token」「177 万下载」「搜索永不失败」等宣传口径均不采信；「7 个」与 dsh-free-search 当前 README 的 42 个引擎不符，按 README 写。文中 7 条里 5 条此前已收录，新增 3 条：enoughpower/dsh-git-graph、WhitePlusMS/dsh-git-graph、DDDMUC/dsh-free-search。
+  tags:
+  - 公众号
+  - 优选清单
+  - 逐条复核
+- id: wx-yuanma
+  title: 这 18 个 DSH 插件，装完就不用再翻 GitHub 了
+  kind: wechat
+  publisher: 猿码（公众号：猿码）
+  url: https://mp.weixin.qq.com/s/90H7Xmt8uaZGMm3AlbXEvA
+  date_note: 2026-11-16 13:47（江苏）
+  note: 第十七篇。这篇的价值不在名单本身，而在开头那三条筛选标准——能不能看出它还在维护（最近提交、issue 有没有人回、版本号走不走）、权限边界清不清楚、有没有「确认后落盘」这一环；本站的收录口径与它基本同向。18 条里 8 条此前已收录（dsh-market、dsh-wechat、dsh-context、dsh-cost-meter、dsh-univer-office、dsh-genui、oh-story-dsh、dsh-pet），新增 10 条：universal-plugin-hub、dsh-Go、dsh-qqbot、dsh-reasoning-only-guard、dsh-memory-palace、DSH-EasyRewrite、dsh-ego-browser、dsh-bili-scroll、dsh-bili-humanism、dsh-nekowhale-stickers。三处按 README 纠正或注明：① dsh-Go 是 Android 客户端不是插件，收进「移动端与远程」并在安装栏写清走 APK 侧载；② dsh-bili-scroll 的 npm 包停在 0.1.7，作者说发布账号在申诉、新版只能从 Release 装，照 `add dsh-bili-scroll` 会拿到缺参数的旧版，安装栏按 README 写 Release tgz 直链；③ dsh-qqbot 是 tencent-connect 组织的官方包、装到 qqbot profile，与社区几个同名 dsh-qqbot 不是一个东西。文中「投了约 32 万 Token 整理表情包」属作者口径，不采信也不进卡片。
+  tags:
+  - 公众号
+  - 清单
+  - 筛选标准
+- id: wx-aisketchlab
+  title: DSH 打造成超好用的个人工作台，必装的 15 个插件
+  kind: wechat
+  publisher: AisketchLab（公众号：AisketchLab）
+  url: https://mp.weixin.qq.com/s/FZYprtr54CDZirabOA9S5g
+  date_note: 2026-11-14 15:21（浙江）
+  note: 第十八篇。按一个人日常干活的顺序分成四组（打开就有文件与浏览器 / 资料查得到长任务能接着干 / 离开电脑也知道进度 / 情报和桌宠），文末自己声明「清单依据项目公开文档整理，未逐个安装实测」，这一点本站采信。15 条里 7 条此前已收录（dsh-market、dsh-better-sidebar、dsh-context、dsh-browser、billion-context、universal-plugin-hub、dsh-bili-scroll），新增 7 条：helloHub1212/dsh-windows-mcp、Soren-ABT/dsh-knowledge、kenryu42/cc-safety-net、YunzhouLi-hub/dsh-overall-mcp、THEWOLFWALKER/dsh-notifier、stjq12/dsh-remote-control、gosomea/dsh-bigfish。dsh-automation 维持不收：此前已判定为停维、且 DSH 有官方定时能力，本轮复查没有改变这个结论。三处同名歧义按 README 特征认定：dsh-knowledge 有 lemoncat7、XZX888、slder 等多个同名或近名包，按文中「关键词和向量检索 + 本地向量模型、重排和 OCR 需相应配置」锁定 Soren-ABT 那一份（FTS5 BM25 + 向量 + RRF/MMR + 本地 rerank/OCR）；dsh-remote-control 另有 icrefin 的同名实现走 relay 通道，按文中「README 明说桥接用明文 WebSocket、令牌相当于控制权限」锁定 stjq12（bridge 用明文 ws:// + bearer token）；dsh-notifier 与 xzk-abao/dsh-notify-im、YanYunCY/dsh-gateway-notify、c-ling/dsh-plugin-notify 属同类近名包，按包名与 8 通道适配器锁定 THEWOLFWALKER。文中的场景分组与「第一次只挑三个」的建议属编辑口径，不进插件卡。
+  tags:
+  - 公众号
+  - 场景分组
+  - 未实测
+- id: wx-ruanjian
+  title: 3个宝藏插件，牛得一批~
+  kind: wechat
+  publisher: 徐千（公众号：软件室）
+  url: https://mp.weixin.qq.com/s/YQah_gNlGoEdU-pLKNQ0Hg
+  date_note: 2026-11-19 12:22（广东）
+  note: 第十九篇。三款里第一款 dsh-web-ui-all 是已收录的 dsh-web-all（@linxin666/dsh-web-all，README 已核实全家桶），本条只给它补发现线索；文中「只支持 DeepSeek V4.1 系列」属文章口径，不进卡片。第二款 dsh-brows 文中给的地址 github.com/omdsh-dev/dsh-browser 与安装命令里的 Lum1104/dsh-browser 是同一仓库（GitHub API 显示 Lum1104 已 301 到 omdsh-dev），本站用正式名 omdsh-dev；它是桥插件+浏览器 MV3 扩展的新形态，与已收的 CJYLZS/dsh-browser（每会话真实浏览器进程）不是一个东西，另建条目。第三款鲸鱼娘皮肤，官方仓库 Small-tailqwq/dsh-deep-whale 下有 maid-atelier、orca-link 两个独立皮肤包与 skin-manager 管理器，逐个按 npm 包名建条目；文中「Claude Code Style 风格」在该仓库 479 个文件里查无对应子包，为文章口径不采信。文中「3.1k 星」属文章口径，本站星标以 GitHub API 为准。文章开头「推荐 AI 更安全」及聊天吹水段与插件无关，不进台账。
+  tags:
+  - 公众号
+  - 全家桶
+  - 皮肤
+  - 浏览器
+- id: wx-fenxiangmi
+  title: 5个超火的DeepSeek Harness插件，这才是完全体！
+  kind: wechat
+  publisher: 分享迷（公众号：分享迷）
+  url: https://mp.weixin.qq.com/s/tvdx0X7LWy_T3uUmXXpjqQ
+  date_note: 2026-11-13 19:49（湖南）
+  note: 第二十篇。5 款全部此前已收录（dsh-market、dsh-vision-router、billion-context、ModSearch、dsh-media-desk），逐条比对仓库地址与包名一致，本条只给这 5 个补发现线索，不新建条目。文中包名写法 dshmarket 对应 dsh-market；dsh-vision-router 文中强调的「免 Key 免费视觉链路会外发云端」与已收卡片 notes 里的数据外发说明一致；ModSearch、billion-context、media-desk 的安装命令以各自 README 为准，文章只给包名不推翻。作者自述「本来打算分享 10 个太长了先来 5 个」及「未来可能变内置」属编辑口径，不进卡片。
+  tags:
+  - 公众号
+  - 新手入门
+  - 已全部收录
+- id: wx-mianbiren
+  title: 给Deepseek Harness装上这十三个插件，让你的Deepseek Harness好用十倍！
+  kind: wechat
+  publisher: 面壁人（公众号：智来云AI日记）
+  url: https://mp.weixin.qq.com/s/5xRM2MbyWcsHVpcjkSzKlA
+  date_note: 2026-11-10 16:04（云南）
+  note: 第二十一篇。分美观篇与实用篇共 13 条，全部只给插件名+「插件市场搜索安装」，没给任何仓库地址，本站逐个去 GitHub 按名字精确匹配 + README 特征锁定。10 条此前已收录（dsh-market、billion-context、dsh-context、dsh-ego-browser、dsh-agent-teams、dsh-univer-office、cc-safety-net、dsh-pet、dsh-whale-widget、dsh-im），本条只补线索。新增 3 条：dsh-voice-mode、dsh-video-skin、dsh-memsearch。三处按 README 纠正：① 文章包名 MemSearch-dsh 在 npm 为 404，精确包是 dsh-memsearch（clouwer/dsh-memsearch），文中「跨 Claude Code/Codex/OpenClaw/OpenCode 统一记忆、同一项目文件夹下通用」是 memsearch 生态能力，README 本身只做 DSH 自动写与按需召回，卡片按 README 写；② 已收的 dsh-im 完整包名是 @xmanrui/dsh-im，文章写 dsh-im 会在市场里撞到多个近名包；③ dsh-video-skin 文中「大肥鱼说欢迎回家、界面里走动工作休息」的具象描述 README 未证实，README 只说视频背景+有声开机动画+透明度滑块，按 README 写。文章「星数多基本不会差」「语音比手敲省时间」「微信风控会封号」属作者口径，不采信为独立结论，封号提醒进 flag 仅作提示。文中链到作者另两篇自媒体文章与本文插件无关，不进台账。
+  tags:
+  - 公众号
+  - 十三插件
+  - 美观篇
+  - 实用篇
+- id: wx-aling
+  title: DeepSeek Harness 真正火的插件都解决了什么？拆解DSH插件当下最刚需的方向
+  kind: wechat
+  publisher: 阿零的效率笔记（公众号：阿零的效率笔记）
+  url: https://mp.weixin.qq.com/s/2hzgXUvPh8w-SBi_LEarBg
+  date_note: 2026-11-12 13:58（浙江）
+  note: 第二十二篇。这篇是分析向文章，不是插件推荐清单：对比各插件市场 Top10，归纳出冲前列的三类（dsh-our-free-model 免 Key 模型 / archify 架构可视化 / open-design 设计）与稳定前十的六类（dsh-desktop、dsh-purge、learn-harness-engineering、awesome-dsh-plugin、dsh-market、记忆类 EverOS/MemOS/Hindsight/OpenViking），核心观点是「爆火插件=把黑盒变可见+打成本痛点+复杂任务可视化+结果可传播」。文中排行图自述「图片来源于网络」，未给任何仓库地址/安装命令，本站逐个按名字核对：9 个已收录（dsh-our-free-model、archify、open-design、dsh-desktop、awesome-dsh-plugin、dsh-market、everos、memos、dsh-openviking）本条只补发现线索。三类不收：dsh-purge 仓库仍 404（此前已删，本轮复查未变）；hindsight 名字泛化、无可信仓库（维持第十二篇拒收判定）；learn-harness-engineering（walkinglabs，★25k，Github 可查）是 Harness engineering 入门教程、不是 DSH 插件，按本站「只收需要额外安装的插件」不建条目。文章对各市场榜单、Star 涨势与「日活破百万/插件数万」的描述属作者口径，不采信为独立结论，也不进卡片。
+  tags:
+  - 公众号
+  - 分析向
+  - 生态观察
+  - 无新插件
+- id: wx-jimao
+  title: Super Kanban：自动整理会话任务的 DSH 插件
+  kind: wechat
+  publisher: 鸡猫AI江湖（公众号：鸡猫AI江湖）
+  url: https://mp.weixin.qq.com/s/ITImBjfgFIJXwZeWncxQWg
+  date_note: 2026-11-15 13:50（上海）
+  note: 第二十三篇。单插件深度介绍，作者即插件作者，给了明确仓库 github.com/topmindspace/dsh-super-kanban 与安装命令，逐条与官方 README 核对后新建 dsh-super-kanban 条目。文章安装写 @0.10.1，README 与 npm latest 均为 0.10.5，按 README 用 0.10.5 并在卡片 notes 注明文章版本已旧。文章功能描述（AI 自动整理任务、待处理列表、待验收卡片条、三种形态、项目日程时间线、带上下文续做、内置快聊、数据本机无遥测）与 README 一致。作者自述体验与封面示意图不采信为独立结论。
+  tags:
+  - 公众号
+  - 单插件
+  - 任务看板
+  - 作者自述
+- id: wx-wawa
+  title: DeepSeek Harness 装上这10个插件，有点舒服了！
+  kind: wechat
+  publisher: 挖挖说AI（原文署名：挖挖）
+  url: https://mp.weixin.qq.com/s/E1Ltcb2cvWmmSi0qpxf1lA
+  date_note: 2026-11-20 20:10（陕西）
+  note: 第二十四篇。10 个入门插件清单，无仓库地址、安装命令只给包名或安装界面关键词。逐条按包名/功能核对后：7 个已收录只补发现线索（Dream Skin / DSH-IM / DSH Market / GenUI / Balance Whale 小鲸鱼 / Agent Teams / Better Sidebar）；新建 3 条——dsh-dream-skin（npm 包名 dsh-dream-skin，官方仓库已迁至 gitcode.com/LLLAAAAA/dsh-dream-skin，8 套 Mirage 主题+壁纸+强调色，文章描述与之吻合；与独立桌面软件 xxloocee/Dream-Skin 及另一同名 dsh-dream-skin 区分）、dsh-connect-workbuddy（github.com/dingminhua/dsh-connect-workbuddy，把本机 WorkBuddy 登录态接入 DSH 模型选择器）、dsh-imagegen（文章称 VisioWork，包名 dsh-imagegen 对应 github.com/dickpy/dsh-imagegen，文生图/图生图+提示词反推+可配渠道模型；与已收录 dsh-image-gen即shanliuling 是不同插件，注意区分）。语音输入一条文章自述「来自 DSH 自带的插件」，按本站内置能力不建条目规则跳过。文章的手机 ClawBot 演示、「界面像毛坯房」等口语评价与封面截图不采信为独立结论。
+  tags:
+  - 公众号
+  - 插件清单
+  - 入门10款
+- id: wx-xingyun
+  title: DSH别乱装！12个插件按场景选：功能、安装与避坑一次讲清
+  kind: wechat
+  publisher: 星云_byto
+  url: https://mp.weixin.qq.com/s/X2U8VoQAxlVUVIFLF1mIPA
+  date_note: 2026-11-23 17:16（湖南）
+  note: 第二十五篇。12 个插件按『长对话与用量管理 / 工作与学习 / 个性化体验』三场景组织，给出了包名与宿主版本要求（比一般清单严谨），但仓库地址以『GitHub』文字链接给出、未直接显示 URL，逐条按包名到 npm/GitHub 核实。核对结果：8 个已收录仅补发现线索（billion-context / dsh-cost-meter / cc-safety-net / dsh-vision-router / archify / dsh-synapse / dsh-pet / 鲸鱼挂件 whale-cost-widget）；新建 4 条——dsh-ppt（github.com/STARDUSTLC666/dsh-ppt，宿主>=0.2.2-rc.3，HTML 放映+可编辑 PPTX）、dsh-pua（npm @michengai/dsh-pua，github.com/MichengAI/dsh-pua，任务推进+验收循环，与已收录的 Agent Teams 是不同插件）、dsh-meme（github.com/yyh-001/dsh-meme，输入框发图+图库管理；与已收录 dsh-emoji 行内表情、dsh-nekowhale-stickers 表情知识库是不同插件）、dsh-claude-style（github.com/Nwflower/dsh-claude-style，Claude Desktop 风格主题，宿主>=0.2.2-rc.3；与 dsh-dream-skin 换肤是不同插件）。Archify 适配包按官方 README 从库里写死的 1.0.0 更新到 1.2.0（文章写 1.1.0，官方 README/npm latest 已是 1.2.0，按『安装命令以 README 为准』处理并在 notes 注明）。文章反复强调的『发现页不等于官方认证』『装进一个 profile 不代表其他 profile 受保护』『免费云端不是本地离线』等避坑提醒有参考价值，作为 notes 的方法论要点吸收，但不写成实机结论。
+  tags:
+  - 公众号
+  - 插件清单
+  - 场景选型12款
+- id: wx-bridge-2026-11-23
+  title: dsh-plugin-bridge：会话换工具组，状态不丢
+  kind: wechat
+  publisher: Totoro-qaq
+  url: https://mp.weixin.qq.com/s/lYkpYW-qCL6w2uGYEsAMcg
+  date_note: 2026-11-23 20:00（上海）
+  note: 第二十六篇。介绍 dsh-plugin-bridge 插件，实现会话状态的跨预设迁移，五段固定交接结构。按包名检索到官方仓库 github.com/Totoro-qaq/dsh-plugin-bridge 并读到官方 README，据此新建 dsh-plugin-bridge 条目；内容以 README 为准、已中文化并修正版本口径。
+  tags:
+  - 公众号
+- id: wx-projects-2026-11-23
+  title: DeepSeek 生态又添神器：给 DeepSeek Harness 请一个项目经理
+  kind: wechat
+  publisher: DevOps运维民工
+  url: https://mp.weixin.qq.com/s/JhvG9p2UDeil9Ijpq1tSqw
+  date_note: 2026-11-23 18:56（上海）
+  note: 第二十八篇。介绍 DSH-projects 插件，实现任务与项目上下文管理，个人助理拆分任务、记背景、做看板、等验收。npm 包 deepseek-harness-projects-plugin@preview，MIT，仓库 github.com/hovocope135-tech/DSH-projects，engines.dsh >=0.2.0 <0.3.0。按包名检索到官方仓库并读到官方 README，据此新建 dsh-projects 条目；内容以 README 为准、已提取核心功能（任务拆分/上下文记录/看板验收）并作中文摘要。
+  tags:
+  - 公众号
+- id: wx-wuya-computer-use
+  title: DSH插件测评：电脑操控 Windows，鼠标不动
+  kind: wechat
+  publisher: 乌鸦君疯狂学AI
+  url: https://mp.weixin.qq.com/s/2CjV3kpp4-1bTqE13KdKpw
+  date_note: 2026-11-25 07:30（上海）
+  note: 第二十七篇。单插件深度测评 dsh-computer-use-win（文章自述 2026-11-25 抓取 npm 30 天下载 44,399、近一周 11,210、874 星、版本 0.6.3——属于特定时间切片的数字，不采信）。该插件此前已按第十三篇收录，本条只补发现线索、未新建条目。文中五类能力（读界面 / 后台点 / 后台读网页 / batch 成串 / 留证据）、26 个工具、batch 1–20、带 browserTab 或元素 ID 走 CDP、工作方式三档、工具加载四档、停止快捷键可改、三个坑，逐条与官方 README 一致；版本 0.6.3 已旧于 npm latest 0.6.4。文中的场景叙事与文末号召不采信为独立结论。
+  tags:
+  - 公众号
+  - 单插件
+  - 电脑操控
+  - 深度测评
+- id: wx-tingtong-2026-11-19
+  title: 这 4 个插件，让 DSH 少花三成 token
+  kind: wechat
+  publisher: 婷瞳
+  url: https://mp.weixin.qq.com/s/mt5Lfst_E-PjoOldOAtARw
+  date_note: 2026-11-19 12:00（上海）
+  note: 第二十九篇。按『省钱 / 回消息 / 操作电脑 / 画图』四路各选一个插件：dsh-ops（T-Auto/dsh-ops，省 token）、dsh-im（xmanrui/dsh-im，IM 接入）、dsh-windows-mcp（helloHub1212/dsh-windows-mcp，桌面自动化）、dsh-image-gen（shanliuling/dsh-image-gen，对话生图）。四条本站此前均已收录（分别来自第十四、十二、十八、九篇），本次只补发现线索、未新建条目；逐条核对仓库与 npm 包名与既有条目一致，无需改口径。文中 dsh-ops 官方 benchmark 六个任务总 token 111.9 万→74.3 万（降 33.6%）、工具调用 221→122 次、通过率 6/6、read 113→12 次 / pwd 19→0 次属作者引用官方 benchmark 的单次口径，以及四个插件的 star 数（5921 / 3701 / 1736 / 1625）属特定时间切片，均不采信进插件卡。
+  tags:
+  - 公众号
+  - 插件清单
+  - 省token
+- id: wx-backup-2026-11-26
+  title: 5 个 DSH 同步插件实测：换台电脑接着干，升级不发怵
+  kind: wechat
+  publisher: 乌鸦君疯狂学AI
+  url: https://mp.weixin.qq.com/s/rMEx20H-YIBw2ythIu0cZg
+  date_note: 2026-11-26（上海）
+  note: 第三十篇。按三条技术路线介绍同步/备份插件：配置迁移（DSH Config Manager）、记忆层加密归档（DSH-Sync-Backup）、双向增量同步（weibaohui/dsh-sync、dpskk2/dsh-chatsync），另加 dsh-backup 做救急快照。按包名检索到官方仓库与 npm，据此新建 dsh-backup（github:xiaoyuyu6420/dsh-backup）、dsh-config-manager（npm dsh-config-manager）、dsh-sync-backup（github:weibaohui/dsh-sync）三个条目，内容以官方 README 为准；weibaohui/dsh-sync 与 dpskk2/dsh-chatsync 属同一双向同步路线、不另建条目。文中的 star 数、下载数属特定时间切片，不采信进插件卡。
+  tags:
+  - 公众号
+  - 插件清单
+  - 备份
+  - 同步
+- id: wx-xiaolai-2026-11-16
+  title: 挖到了 9 款DeepSeek Harness宝藏插件！有点东西，直接把AI工作台全面升级
+  kind: wechat
+  publisher: 晓来在进化
+  url: https://mp.weixin.qq.com/s/7-ufrbTWwqrjPus0D75OAw
+  date_note: 2026-11-16 20:24（上海）
+  note: 第三十一篇。作者自述从 18 款社区插件里挑 9 个：dsh-market（包名 dshmarket）、dsh-our-free-model、dsh-ego-browser、dsh-vision-router、OpenViking Memory（包名 dsh-memory-plugin，实为 scoped 的 @openviking/dsh-memory-plugin）、dsh-better-sidebar、dsh-context、dsh-media-desk、dsh-im。前八条本站此前均已收录（第 26 篇之前各期），本次只补发现线索；第九条 OpenViking Memory 按包名核对到 volcengine/OpenViking 发布的 @openviking/dsh-memory-plugin，与既有 dsh-openviking（Rxiain/dsh-openviking）不是同一项目，据此新建 dsh-memory-plugin 条目。文章只给包名与一句功能描述、没有仓库与版本，条目内容以官方 README 为准；文中「不需要 Key 开箱即用」只适用于 dsh-vision-router，OpenViking 必须自备服务端，不采信为通用结论。
+  tags:
+  - 公众号
+  - 插件清单
+- id: wx-voicecall-2026-11-23
+  title: 像打豆包电话一样用 DSH
+  kind: wechat
+  publisher: Ai实用talk（文末署名 Patrick）
+  url: https://mp.weixin.qq.com/s/9lrbureoeGAcNFcwD6dOTQ
+  date_note: 2026-11-23 14:17（上海）
+  note: 第三十二篇。单插件深度体验，主角 voice-call（npm 包 voice-call，仓库 crease123/voice-call），据官方 README 新建条目。文章三条判断与 README 一致、已写进条目：停顿即发送自动提交、开口打断能取消请求但不回滚已执行的外部操作、挂断只关语音连接不停 Agent 回合；另外两条也对得上——识别按整句上传（不做逐字实时字幕）、浏览器端要 https 或 localhost 安全上下文。文章自述「DSH 已经到 0.3.x 的，装了也用不了」与包元数据 engines.dsh >=0.2.2-rc.1 <0.3.0-0 吻合。作者与豆包打电话的类比叙事、个人手感描述、结尾三连号召不采信为独立结论。文章提醒生态里 voice-call / dsh-voice-call / dsh-voice 至少六个同名项目，本站已按包名与仓库 crease123/voice-call 锁定。
+  tags:
+  - 公众号
+  - 单插件
+  - 语音
+- id: wx-akent-2026-11-09
+  title: DeepSeek Harness插件实测：这10个真的好用
+  kind: wechat
+  publisher: FunLab的阿Kent（阿Kent的像素格子空间）
+  url: https://mp.weixin.qq.com/s/KyIYSRVWkSX-FDfhP2hiBA
+  date_note: 2026-11-09 22:00（上海）
+  note: 第三十三篇。按「地基入口 / 界面二选一 / 高频功能」的顺序实测 10 款插件：dshmarket、dsh-at-file、dsh-web-search-pro、OpenViking、dsh-cost-meter、dsh-session-library（备选 dsh-okf）、dsh-web-all、dsh-better-sidebar、DirectorX、dsh-pet-indesktop。6 款此前已收录只补发现线索；按官方 README 与 npm 元数据新建 4 条：dsh-web-search-pro（anweat，npm 0.2.4）、dsh-okf（1-CellBio，npm 0.1.0）、dsh-directorx（LaplaceYoung，package.json 名 dsh-directorx 0.2.0，npm 未发布、按 README 从本地目录装）、dsh-pet-indesktop（Gjs9178U，八色「大肥鱼」网页桌宠，与已收录的 PC2005-cloud/dsh-pet 不是同一项目）。第 6 款文章把 dsh-session-library 与 dsh-okf 并列写成「长文精读」：按官方 README，Huakira/dsh-session-library 实为会话管理（侧栏 + 归档回收站），与长文精读无关；作者自述实装的也是 dsh-okf，故只收 dsh-okf、不收 session-library。文中的 3.5 万插件 / 154 万日活 / 92 万亿 tokens、各插件 star 与安装耗时均属特定时间切片，不采信进插件卡；「一口气装十个会踩坑」与 allow-version 豁免属于作者实机口径，只写进 notes 不写成通用结论。
+  tags:
+  - 公众号
+  - 插件清单
+  - 实测
+  - 版本护栏
+- id: wx-purge-2026-11-27
+  title: 强推一个DeepSeek Harness 网络安全红队工具（dsh-purge-optimized）
+  kind: wechat
+  publisher: HACK之道（作者 lzzzz666888）
+  url: https://mp.weixin.qq.com/s/yjv-gDTTdJgh0yXTEIa84Q
+  date_note: 2026-11-27 10:02（重庆）
+  note: 第三十四篇。单插件深度介绍，主角 dsh-purge（DeepSeek Harness 本地红队评测插件）。文章给的是衍生分支 lzzzz666888/dsh-purge-optimized，本轮按官方 README 核实：该仓库是 HunYiSage/dsh-purge 1.1.90 的衍生分支（非上游、fork=False、Apache-2.0），恢复了 23 个技能库、POC/EXP 知识库与本地靶场白名单；上游 HunYiSage/dsh-purge 至今 404，故第二十二篇凭当时 404 未收，本次按可访问的衍生分支新建条目。文章三条与 README 一致并写进条目：只针对用户本机已装的官方 DSH、只在 Web 与桌面端各自安装与应用、开源构建只放行本机与 RFC1918 私网且域名先解析后按 IP 判定。文章写的 1.1.91-opt.1 不支持 DSH 0.2.1-rc.3+ 与 README 吻合，但 master 的 package.json 已是 1.1.91-opt.3，版本口径不写死进卡片。安装命令按 README 取 codeload tarball 直链（不要走插件市场、npm 上无 dsh-purge 包）。文章的安全评估叙事与「强推」口吻不采信为独立结论。
+  tags:
+  - 公众号
+  - 单插件
+  - 安全
+- id: wx-download-growth-2026-11-19
+  title: 两周下载量增长较快的10个DeepSeek Harness插件
+  kind: wechat
+  publisher: TwoPeanuts的AI（TwoPeanuts的AI）
+  url: https://mp.weixin.qq.com/s/soKbu76nXWo3E_VoCNxLMQ
+  date_note: 2026-11-19 17:47（浙江）
+  note: 第三十五篇。榜单文，从 11 月 14 日那期下载增长榜里挑两周增量较大的 10 个插件：dsh-windows-mcp、dsh-context、ds-harness-remote、dsh-genui、dsh-ops、dsh-see-now、dsh-free-search、dsh-purge、dsh-vision-router、dsh-mnemon。逐条按包名到官方仓库 README 与 npm registry 核实：8 个此前已收录只补发现线索（windows-mcp / context / remote / genui / ops / free-search / purge / vision-router），新建 2 条——dsh-see-now（SAOS-3624，Apache-2.0，屏幕/摄像头按变化帧拼图交给模型，npm latest 0.2.9）、dsh-mnemon（omdsh-dev，MIT，分层可组合记忆 + 记忆空间 + Skills 自进化，npm latest 0.5.57）。文章写的版本号（0.2.5 / 0.5.48 等）是核验当日快照，按纪律不写死进卡片，以 README/npm 现值为准。文章对 dsh-purge 的口径是「npm 只有 0.0.0-stage 占位包、原榜发行身份待确认、不给安装命令」，与第三十四篇按衍生分支 lzzzz666888/dsh-purge-optimized 收录不矛盾（一个说榜单原项身份未定、一个收可独立核实的衍生分支），已收条目不因此改动。文章点出的原图包名 dsh-harness-remote 实为 ds-harness-remote 与库内一致；各插件下载增长数据属特定时间切片，不采信进卡。
+  tags:
+  - 公众号
+  - 插件清单
+  - 下载榜
+- id: wx-synapse-2026-10-29
+  title: dsh插件推荐 - 把dsh的线性对话变成非线性对话，在画布中查看对话内容
+  kind: wechat
+  publisher: Patrick jj（Ai实用talk）
+  url: https://mp.weixin.qq.com/s/pcXteK74OB7c4B7kww3L6w
+  date_note: 2026-10-29 14:29（广东）
+  note: 第三十六篇。单插件深度文，主角 dsh-synapse（github.com/liangmianya/dsh-synapse，已在库），按官方 README 核对文章三处要点一致并补进已有条目 notes：DSH 插件按 profile 分套装（桌面 App 与 dsh web 互不影响，装错不报错只是顶部不出「会话地图」开关）、版本是硬门槛但包内未声明约束（进去了行为不对先查版本别急着重装）、一个 profile 只跑一个 dsh web（两实例共用同一画布文件，最后写的会盖掉前面的）。文章「只存画布元数据/卡片布局/分支锚点、不另造一套会话历史、不改 prompt/工具 schema」的边界叙述与 README 吻合，作为读者视角的边界说明吸收；「中文 3001 字、8 分钟」等阅读统计与作者评价不采信。本篇不新建条目。
+  tags:
+  - 公众号
+  - 单插件
+  - 会话地图
+- id: wx-drawai-2026-11-29
+  title: dsh插件推荐 - dsh-drawai 更新到 0.4.9：右栏一块能跟模型一起改的画布
+  kind: wechat
+  publisher: Patrick jj（Ai实用talk）
+  url: https://mp.weixin.qq.com/s/6dWif9nAED36cJkeQb-ezQ
+  date_note: 2026-11-29 14:23（广东）
+  note: 第三十七篇。单插件深度文，主角 dsh-drawai（github.com/fourzkw/dsh-drawai，MIT，master，npm latest 0.4.10，★957），此前未收录，本篇新建条目。文章 0.4.9 三个更新点按官方 docs/release.md 核对一致：motion_setup（status/prepare）把「装 260MB 视频运行时 + 110MB FFmpeg」从工具调用的 await 里挪出、signal 一路传到渲染/裁切/拼图/ffmpeg 使取消真的能取消、运行时安装改可复用 staging 目录抗摔。其余要点与官方 README 吻合：diagram_read/apply/export 三工具、expectRevision 并发护栏、旧 .drawio 迁移保留原文件、视频节点 + shotcraft_search 镜头卡 + motion_project/motion_preview/motion_render apply 回填、15 种整片风格、文生图已暂停、复刻不保证与原素材完全一致。宿主按 peer @deepseek-ai/dsh-tools 三段范围（非单一连续区间），按纪律写 dsh_host_note 不写 dsh_host；README 安装示例写 @0.4.6、npm 现值已 0.4.10，安装栏不写死版本。文章「500 多兆」与官方 release 的 260MB+110MB 口径不同，样片描述、作者对排版能力的评价、阅读统计与结尾三连号召不采信。
+  tags:
+  - 公众号
+  - 单插件
+  - 画布
+  - 视频
