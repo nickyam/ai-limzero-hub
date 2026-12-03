@@ -117,6 +117,10 @@
    只在 901px 以上生效，窄屏仍由 .page-hero.split 的断点收成单列。 */
 @media (min-width: 901px) {
   .page-hero.split.dsh-hero { grid-template-columns: minmax(0, 1fr) 400px; gap: 48px; }
+  /* 右栏下移，让卡片顶边与左栏导语的第一行对齐（而不是与 eyebrow 标题对齐）。
+     偏移量跟着 h1 的字号走：eyebrow 行高 ~17 + h1 上边距 14 + h1 行盒 1.2em + 导语上边距 14。
+     h1 是 clamp(27,3.8vw,42)，所以这里也用同一个 clamp，窗口变窄时不会错位。 */
+  .page-hero.split.dsh-hero .ph-side { margin-top: calc(50px + clamp(27px, 3.8vw, 42px) * 1.2); }
 }
 
 /* 导语里的小代码片：与主站长文的 code 同一手感（等宽 + 浅底 + 细边） */
