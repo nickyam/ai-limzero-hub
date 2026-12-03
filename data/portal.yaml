@@ -1,5 +1,5 @@
 free:
-  count: 190
+  count: 191
   cats: 10
   direct: 89
   hint: 以下条目均无需实名认证、无需绑定信用卡，中国大陆可直接访问。
@@ -18,7 +18,7 @@ free:
     count: 19
   - name: 云服务器·容器
     slug: 云服务器容器
-    count: 16
+    count: 17
   - name: 后端·数据库
     slug: 后端数据库
     count: 16
