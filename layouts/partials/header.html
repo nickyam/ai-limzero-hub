@@ -12,8 +12,10 @@
   <div class="shell hd-in">
     <a class="brand" href="{{ "" | relURL }}" aria-label="凌零集首页">
       <span class="mark" aria-hidden="true">凌</span>
-      <span>{{ site.Params.siteName }}</span>
-      <span class="brand-en">Limzero AI Hub</span>
+      <span class="brand-text">
+        <span class="brand-zh">{{ site.Params.siteName }}</span>
+        <span class="brand-en">Limzero AI Hub</span>
+      </span>
     </a>
     <nav class="nav" aria-label="主导航">
       <a href="{{ "free/" | relURL }}"{{ if eq $sec "free" }} aria-current="page"{{ end }}>{{ $freeName }}</a>
