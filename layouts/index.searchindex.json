@@ -29,10 +29,9 @@
 
 {{- range slice
   (dict "n" "关于本站" "u" ("about/" | relURL) "k" "about 关于 本站 谁做的")
-  (dict "n" "收录与纠错" "u" ("free/submit/" | relURL) "k" "submit 收录 纠错 反馈 提交")
   (dict "n" "隐私与广告" "u" ("free/privacy/" | relURL) "k" "privacy 隐私 广告 adsense cookie")
   (dict "n" "免责声明" "u" ("free/disclaimer/" | relURL) "k" "disclaimer 免责 声明")
-  (dict "n" "收录说明" "u" ("free/about/" | relURL) "k" "free about 收录 标准 核对")
+  (dict "n" "收录说明与纠错" "u" ("free/about/" | relURL) "k" "free about 收录 标准 核对 纠错 反馈 submit")
   (dict "n" "资源分类总览" "u" ("free/categories/" | relURL) "k" "categories 分类 总览")
   (dict "n" "全部资源" "u" ("free/resources/" | relURL) "k" "全部 检索 筛选 搜索")
   (dict "n" "札记标签" "u" ("blog/tags/" | relURL) "k" "tags 标签 全部")

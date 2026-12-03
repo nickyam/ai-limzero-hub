@@ -34,4 +34,4 @@ description: 凌零集是什么、三块内容各自负责什么、条目怎么�
 
 ## 联系
 
-发现条目失效、规则已变、或者有该收没收的，写信到 [me@nickyam.com](mailto:me@nickyam.com)，或看[收录与纠错](/free/submit/)。本站与各厂商、DeepSeek 及插件作者均无隶属关系。
+发现条目失效、规则已变、或者有该收没收的，写信到 [me@nickyam.com](mailto:me@nickyam.com)，或看[收录说明](/free/about/)。本站与各厂商、DeepSeek 及插件作者均无隶属关系。
