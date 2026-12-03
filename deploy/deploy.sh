@@ -132,6 +132,7 @@ check "/blog/"           200
 check "/blog/tags/"      200
 check "/about/"          200
 check "/search-index.json" 200
+check "/free/pick.json"   200
 check "/dsh/"            200
 check "/sitemap.xml"     200
 check "/robots.txt"      200

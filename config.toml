@@ -63,6 +63,13 @@ disableHugoGeneratorInject = true
   isPlainText = true
   notAlternative = true
 
+# /free/pick.json：给「随机一条」用的轻量条目池（每次刷新由前端抽一条）
+[outputFormats.Pick]
+  mediaType = "application/json"
+  baseName = "pick"
+  isPlainText = true
+  notAlternative = true
+
 [outputs]
   home = ["HTML", "SearchIndex"]
   section = ["HTML", "RSS"]

@@ -18,12 +18,39 @@
       <a class="btn ghost big" href="{{ "free/categories/" | relURL }}">按分类浏览</a>
     </div>
   </div>
-  <aside class="ph-facts" aria-label="清单速览">
-    <div class="ph-fact"><b>{{ $free.count }}</b><span>条厂商官方免费资源</span></div>
-    <div class="ph-fact"><b>{{ $free.cats }}</b><span>个方向分类</span></div>
-    <div class="ph-fact"><b>{{ $free.direct }}</b><span>条国内可直连</span></div>
-    <p class="ph-note">免费额度、有效期、是否需实名与信用卡逐条标注。收录标准与核对方法见 <a href="{{ "free/about/" | relURL }}">收录说明</a>。</p>
+{{- /* 右侧卡片：默认渲染最新收录的那一条（无 JS / 抓取时也有内容），
+       有 JS 时改用 /free/pick.json 每次刷新随机抽一条，标题也从「最新收录」换成「随机推荐」。
+       原来的三个数字（161 / 9 / 60）与导语重复，删掉。 */ -}}
+{{- $latest := false -}}
+{{- with $free.recent }}{{ $latest = index . 0 }}{{ end -}}
+{{- $rec := false -}}
+{{- if $latest -}}
+  {{- $slug := path.Base (strings.TrimSuffix "/" $latest.url) -}}
+  {{- with where $all "slug" $slug }}{{ $rec = index . 0 }}{{ end -}}
+{{- end -}}
+{{- with $latest }}
+  <aside class="ph-side" aria-label="随机推荐" data-rp data-rp-src="{{ "free/pick.json" | relURL }}">
+    <div class="ph-latest" data-rp-card>
+      <div class="pl-hd">
+        <span class="pl-k" data-rp-label>最新收录</span>
+        <button class="pl-reroll" type="button" data-rp-reroll aria-label="换一条">换一条</button>
+      </div>
+      <a class="pl-body" href="{{ .url | relURL }}" data-rp-link>
+        <h2 class="pl-name" data-rp-name>{{ .name }}</h2>
+        <div class="pl-meta">
+          {{- with $rec }}
+          <span class="pl-tag" data-rp-type>{{ .type }}</span>
+          <span class="pl-tag soft" data-rp-free>{{ .free_type }}</span>
+          <span class="pl-tag soft" data-rp-direct{{ if ne .access_note "国内可直连" }} hidden{{ end }}>国内直连</span>
+          {{- end }}
+        </div>
+        {{- with $rec }}<p class="pl-desc" data-rp-desc>{{ .quota }}</p>{{ end }}
+        <span class="pl-more">查看条目 →</span>
+      </a>
+    </div>
+    <p class="pl-foot">收录标准与核对方法见 <a href="{{ "free/about/" | relURL }}">收录说明</a>。</p>
   </aside>
+{{- end }}
 </section>
 
 <section class="blk">
@@ -66,4 +93,6 @@
 </section>
 
 <p class="cat-foot">收录标准、核对方法与纠错方式，见 <a href="{{ "free/about/" | relURL }}">收录说明</a>。</p>
+{{- $rp := resources.Get "js/random-pick.js" | minify | fingerprint }}
+<script src="{{ $rp.RelPermalink }}" defer></script>
 {{ end }}

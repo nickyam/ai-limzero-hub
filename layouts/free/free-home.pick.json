@@ -1,0 +1,16 @@
+{{- /* /free/pick.json —— 「随机一条」用的条目池。
+       只放卡片要显示的几个字段，别把整条资源塞进来（quota 截到 96 字，
+       卡片本来就只显示四行）。161 条约 30KB，gzip 后约 10KB。
+       前端每次刷新随机抽一条，抽不到就显示服务端渲染的最新一条。 */ -}}
+{{- $out := slice -}}
+{{- range hugo.Data.resources -}}
+  {{- $out = $out | append (dict
+      "n" .name
+      "u" (printf "free/resources/%s/" .slug | relURL)
+      "t" .type
+      "f" .free_type
+      "d" (eq .access_note "国内可直连")
+      "q" (.quota | truncate 96)
+  ) -}}
+{{- end -}}
+{{- $out | jsonify -}}

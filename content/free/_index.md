@@ -1,7 +1,7 @@
 ---
 title: AI 资源清单
 layout: free-home
-outputs: ["HTML"]
+outputs: ["HTML", "Pick"]
 free_home: true
 description: 厂商官方开放的免费 AI 资源，逐条标注额度、有效期与领取门槛。
 ---
