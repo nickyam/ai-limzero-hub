@@ -21,6 +21,10 @@
    ============================================================ */
 
 /* ── 1. 变量与基础 ───────────────────────────────── */
+/* 筛选器用 hidden 属性隐藏卡片/分页条，但 .card、.pager 等自带 display，
+   作者样式会盖掉浏览器默认的 [hidden]{display:none}。这里全局兜底，
+   否则“标签点了只高亮、卡片没变化”。 */
+[hidden]{display:none !important}
 :root{
   --bg:#fbfbfc; --bg-soft:#f3f4f7; --fg:#14161a; --muted:#666e7d;
   --border:#e7e9ee; --border-hover:#c9d2f7; --card:#ffffff;
