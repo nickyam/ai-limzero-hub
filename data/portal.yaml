@@ -1,5 +1,5 @@
 free:
-  count: 192
+  count: 193
   cats: 10
   direct: 89
   hint: 以下条目均无需实名认证、无需绑定信用卡，中国大陆可直接访问。
@@ -18,7 +18,7 @@ free:
     count: 19
   - name: 云服务器·容器
     slug: 云服务器容器
-    count: 17
+    count: 18
   - name: 后端·数据库
     slug: 后端数据库
     count: 16
@@ -52,6 +52,11 @@ free:
     type: 免费API
     desc: 免费 API Key 默认每小时 200 次、每月 20,000 次请求，可商用免署名；在应用内标注来源可申请提额（以官网为…
   recent:
+  - name: Daytona
+    url: free/resources/daytona-sandbox/
+    label: 云服务器·容器
+    desc: 免卡注册即得 $100 算力额度；再绑信用卡额外 +$100，凑齐官网宣传的 $200（实测钱包默认 $100…
+    date: '2026-12-04'
   - name: Firecrawl
     url: free/resources/firecrawl/
     label: 免费API
@@ -76,11 +81,6 @@ free:
     url: free/resources/geekflare-api/
     label: 免费API
     desc: Free 档每月 500 积分、1 名成员、1 次/秒，失败请求不计费；网页抓取 0.25–1 积分/页，搜索 2 积分…
-    date: '2026-12-03'
-  - name: IPstack
-    url: free/resources/ipstack/
-    label: 免费API
-    desc: Free 档每月 100 次请求，仅返回地理位置字段，不含时区 / 货币 / 连接与威胁模块，不支持商业用途，具体以官网为准
     date: '2026-12-03'
 dsh:
   count: 154
