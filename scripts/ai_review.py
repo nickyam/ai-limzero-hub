@@ -56,7 +56,7 @@ from resource_status import inactive_reason  # noqa: E402
 
 DEFAULT_DATA = os.path.join(ROOT, "data", "resources.yaml")
 DEFAULT_OUT = os.path.join(ROOT, "reports", "ai_review_queue.json")
-AUDIT_LOG = os.path.join(ROOT, "data", "ai_review_log.jsonl")
+AUDIT_LOG = os.path.join(ROOT, "logs", "ai_review_log.jsonl")
 PROXY_VARS = ("HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy", "ALL_PROXY", "all_proxy")
 ALLOWED_ACTIONS = {"expire", "update_url", "set_field"}
 SETTABLE_FIELDS = {

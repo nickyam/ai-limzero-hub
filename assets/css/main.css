@@ -91,6 +91,13 @@ img{max-width:100%}
 .narrow{max-width:760px;margin:0 auto;padding:0 22px;width:100%}
 main{flex:1 0 auto}
 kbd{font:inherit;font-size:11px;padding:1px 5px;border-radius:5px;border:1px solid var(--border);background:var(--bg-soft);color:var(--muted)}
+.skip-link{
+  position:absolute;left:16px;top:-60px;z-index:400;
+  background:var(--fg);color:var(--bg);padding:8px 14px;
+  font-size:13px;text-decoration:none;border-radius:var(--r-sm);
+  transition:transform .12s;
+}
+.skip-link:focus{transform:translateY(72px);text-decoration:none}
 
 /* 顶部流动渐变细线：全站唯一一处"动效装饰"，不承载信息 */
 .topline{
@@ -425,11 +432,15 @@ div.blk .blk-hd{margin-bottom:40px}
 
 .resource-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-bottom:40px}
 .card{
+  position:relative;
   background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cat,var(--border));
   border-radius:var(--r);padding:16px;box-shadow:var(--shadow);
   cursor:pointer;transition:transform .12s,border-color .12s,box-shadow .12s;
   display:flex;flex-direction:column;height:100%;
 }
+/* 标题链接的点击热区铺满整卡：键盘只需聚焦标题一次，鼠标仍能点空白进详情 */
+.card-title-link::after{content:"";position:absolute;inset:0}
+.card-meta a,.card-actions a{position:relative;z-index:1}
 /* 分类色边：161 张纯文字卡靠颜色才能在扫读时快速分区 */
 .card[data-type="大模型API"]   { --cat:#2563eb; }
 .card[data-type="AI编程助手"]  { --cat:#7c3aed; }
@@ -715,9 +726,9 @@ main > .google-auto-placed{margin:8px 0 16px}
 
   .toolbar{position:static;flex-direction:column;align-items:stretch;gap:8px;padding:8px 0;margin:14px 0 12px}
   .toolbar-search{flex:none;width:100%}
-  .filters{width:100%;flex:none;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .filters::-webkit-scrollbar{display:none}
-  .filters select{flex:0 0 auto;font-size:13px;height:34px}
+  /* 六个筛选器两行铺开，不再横向藏三个；窄屏读者不需要猜“还有没有更多” */
+  .filters{width:100%;flex:none;flex-wrap:wrap;gap:6px}
+  .filters select{flex:1 1 calc(50% - 3px);min-width:0;width:auto;font-size:13px;height:34px;padding-left:10px}
   #search-input{height:38px}
 
   .resource-list{grid-template-columns:1fr;gap:12px}

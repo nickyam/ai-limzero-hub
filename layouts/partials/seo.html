@@ -75,10 +75,14 @@
 {{- end -}}
 
 {{- $desc = $desc | replaceRE "\\s+" " " | strings.TrimSpace -}}
+{{- $robots := "index,follow,max-image-preview:large" -}}
+{{- if or (eq .Kind "404") (and (eq .Kind "term") (lt (len .Pages) 3)) -}}
+  {{- $robots = "noindex,follow" -}}
+{{- end -}}
 <title>{{ $pageTitle }}</title>
 <meta name="description" content="{{ $desc }}">
 <link rel="canonical" href="{{ .Permalink }}">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="{{ $robots }}">
 
 <meta property="og:site_name" content="{{ $name }}">
 <meta property="og:locale" content="zh_CN">

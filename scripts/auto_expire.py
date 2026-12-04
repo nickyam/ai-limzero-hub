@@ -138,6 +138,26 @@ def patch_text(text: str, dead_by_slug: dict, today_str: str) -> str:
     return "".join(lines)
 
 
+def patch_checked_on(text: str, slugs: list, today_str: str) -> str:
+    """给链接全部正常的条目写入 checked_on，显示“最后核验”。"""
+    blocks, lines = item_blocks(text)
+    ranges = {slug: (start, end) for slug, start, end in blocks}
+    missing = [s for s in slugs if s not in ranges]
+    if missing:
+        raise RuntimeError(f"resources.yaml 中找不到这些 slug：{missing}")
+    for slug in sorted(slugs, key=lambda s: ranges[s][0], reverse=True):
+        start, end = ranges[slug]
+        block = [l for l in lines[start:end] if not re.match(r"^\s+checked_on\s*:", l)]
+        insert_at = next(
+            (i for i, l in enumerate(block) if re.match(r"^\s+slug\s*:", l)),
+            None,
+        )
+        insert_at = (insert_at + 1) if insert_at is not None else (1 if block else 0)
+        block.insert(insert_at, f'  checked_on: "{today_str}"\n')
+        lines[start:end] = block
+    return "".join(lines)
+
+
 def run_deploy(repo: str = ROOT):
     env = os.environ.copy()
     for k in PROXY_VARS:
@@ -145,7 +165,7 @@ def run_deploy(repo: str = ROOT):
     subprocess.run(["bash", "deploy/deploy.sh"], cwd=repo, env=env, check=True)
 
 
-def run_commit(dead_slugs: list, date_slugs: list, repo: str = ROOT):
+def run_commit(dead_slugs: list, date_slugs: list, checked_slugs: list, repo: str = ROOT):
     subprocess.run(["git", "add", "-A"], cwd=repo, check=True)
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=repo).returncode == 0:
         print("[auto-expire] 没有 staging 变更，跳过 commit。")
@@ -155,12 +175,16 @@ def run_commit(dead_slugs: list, date_slugs: list, repo: str = ROOT):
         parts.append(f"链接失效下架 {len(dead_slugs)} 条")
     if date_slugs:
         parts.append(f"活动到期隐藏 {len(date_slugs)} 条")
-    subject = "自动处理资源：" + "、".join(parts)
+    if checked_slugs:
+        parts.append(f"更新核验日期 {len(checked_slugs)} 条")
+    subject = "自动处理资源：" + "、".join(parts) if parts else "自动处理资源"
     body = ""
     if dead_slugs:
         body += "[链接 404/410 → status: expired]\n" + "\n".join(f"- {s}" for s in dead_slugs)
     if date_slugs:
-        body += ("\n\n" if body else "") + "[expires_on 到期 → 对外隐藏]\n" + "\n".join(f"- {s}" for s in date_slugs)
+        body += ("\n\n" if body else "") + "[到期 → 对外隐藏]\n" + "\n".join(f"- {s}" for s in date_slugs)
+    if checked_slugs:
+        body += ("\n\n" if body else "") + "[checked_on → 最后核验]\n" + "\n".join(f"- {s}" for s in checked_slugs)
     subprocess.run(["git", "commit", "-m", subject, "-m", body], cwd=repo, check=True)
     out = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=repo, capture_output=True, text=True, check=True)
     return out.stdout.strip()
@@ -218,6 +242,31 @@ def main():
 
     dead = [r for r in results if r[4] == "dead"]
     manual = [r for r in results if r[4] in ("manual", "host_change")]
+
+    today = datetime.date.today()
+    # checked_on：链接全部正常的条目，缺失或超过 30 天未核验时刷新一次。
+    verdicts_by_slug = {}
+    for it, _, _, _, verdict, *_ in results:
+        slug = (it.get("slug") or "").strip()
+        if slug:
+            verdicts_by_slug.setdefault(slug, []).append(verdict)
+    ok_slugs = {s for s, vs in verdicts_by_slug.items() if vs and all(v == "ok" for v in vs)}
+    stale_cutoff = today - datetime.timedelta(days=30)
+    stale_checked = []
+    for it in active:
+        slug = (it.get("slug") or "").strip()
+        if slug not in ok_slugs:
+            continue
+        raw = str(it.get("checked_on") or "").strip()
+        stale = True
+        if raw:
+            try:
+                stale = datetime.date.fromisoformat(raw[:10]) < stale_cutoff
+            except ValueError:
+                stale = True
+        if stale:
+            stale_checked.append(slug)
+
     dead_by_slug = {}
     for it, key, url, code, *_ in dead:
         slug = (it.get("slug") or "").strip()
@@ -227,7 +276,6 @@ def main():
         dead_by_slug.setdefault(slug, []).append((key, url, code))
 
     # 活动/限时到期按 expires_on / expires_at 处理：只隐藏、不改 status、不写 expired_reason。
-    today = datetime.date.today()
     gen_slugs = generated_active_slugs(args.data)
     date_expired = []
     for it in data:
@@ -248,7 +296,7 @@ def main():
     print("=" * 72)
     print(
         f"[auto-expire] 巡检 {len(results)} 个链接 | 明确失效 {len(dead)} | "
-        f"AI复核 {len(manual)} | 到期 {len(date_expired)} | 跳过已隐藏 {skipped} 条"
+        f"AI复核 {len(manual)} | 到期 {len(date_expired)} | 待刷新核验 {len(stale_checked)} | 跳过已隐藏 {skipped} 条"
     )
     if dead_by_slug:
         print("\n[链接失效 404/410 → status: expired]")
@@ -268,19 +316,19 @@ def main():
             tail = f" → {final_url}" if host_changed else ""
             scope = " 同主域" if same else (" 跨主域" if host_changed else "")
             print(f"  - {it.get('name', '')} ({key}): {url} → {code}{tail}{scope} [{verdict}]")
-    if not dead and not manual and not date_expired:
+    if not dead and not manual and not date_expired and not stale_checked:
         print("全部链接正常，无新增异常。")
 
-    action_count = len(dead_by_slug) + len(newly_date_expired)
+    action_count = len(dead_by_slug) + len(newly_date_expired) + len(stale_checked)
     if not action_count:
-        print("[auto-expire] 无新增链接失效、无新增到期隐藏，不写入、不部署。")
+        print("[auto-expire] 无新增链接失效、到期隐藏或核验刷新，不写入、不部署。")
         print("=" * 72)
         return
 
     mode = "APPLY" if args.apply else "DRY-RUN"
     print(
         f"\n[auto-expire] 模式：{mode}；链接失效 {len(dead_by_slug)} 条，"
-        f"新增到期隐藏 {len(newly_date_expired)} 条。"
+        f"新增到期隐藏 {len(newly_date_expired)} 条，刷新核验 {len(stale_checked)} 条。"
     )
 
     if not args.apply:
@@ -299,26 +347,37 @@ def main():
     print(f"[auto-expire] 已备份原文件：{bak}")
 
     try:
+        patched = original
         if dead_by_slug:
-            patched = patch_text(original, dead_by_slug, today_str)
-            check_data = yaml.safe_load(patched)
-            if isinstance(check_data, dict):
-                check_data = check_data.get("resources", [])
-            patched_slugs = {(it.get("slug") or "") for it in (check_data or []) if it.get("status") == "expired"}
-            missing = [s for s in dead_by_slug if s not in patched_slugs]
-            if missing:
-                raise RuntimeError(f"写入后校验失败，未标记 expired：{missing}")
-            atomic_write(args.data, patched)
+            patched = patch_text(patched, dead_by_slug, today_str)
+        if stale_checked:
+            patched = patch_checked_on(patched, stale_checked, today_str)
+        check_data = yaml.safe_load(patched)
+        if isinstance(check_data, dict):
+            check_data = check_data.get("resources", [])
+        check_by_slug = {(it.get("slug") or ""): it for it in (check_data or []) if isinstance(it, dict)}
+        missing_dead = [s for s in dead_by_slug if str(check_by_slug.get(s, {}).get("status", "")).lower() != "expired"]
+        if missing_dead:
+            raise RuntimeError(f"写入后校验失败，未标记 expired：{missing_dead}")
+        missing_checked = [s for s in stale_checked if str(check_by_slug.get(s, {}).get("checked_on", "")) != today_str]
+        if missing_checked:
+            raise RuntimeError(f"写入后校验失败，未更新 checked_on：{missing_checked}")
+        atomic_write(args.data, patched)
+        if dead_by_slug:
             print(f"[auto-expire] 已写入 {len(dead_by_slug)} 条 status: expired（{today_str}）。")
-        else:
-            print("[auto-expire] 无链接失效：主库不改动，活动到期只由构建产物隐藏。")
+        if stale_checked:
+            print(f"[auto-expire] 已刷新 {len(stale_checked)} 条 checked_on（{today_str}）。")
 
         if args.deploy:
             print("[auto-expire] 开始完整部署...")
             run_deploy()
             print("[auto-expire] 部署完成。")
             if not args.no_commit:
-                sha = run_commit(list(dead_by_slug.keys()), [x["slug"] for x in newly_date_expired])
+                sha = run_commit(
+                    list(dead_by_slug.keys()),
+                    [x["slug"] for x in newly_date_expired],
+                    stale_checked,
+                )
                 print(f"[auto-expire] 已提交 {sha or '（无提交）'}；未 push。")
         else:
             print("[auto-expire] 未传 --deploy：未部署，到期隐藏尚未上线。")

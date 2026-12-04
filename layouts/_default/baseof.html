@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 {{- /* 列表型页面（门户 / AI 资源清单总览 / 全量检索台）不挂 Auto Ads：
        这些页广告位密度最高、对导流伤害最大，详情与静态页照常投放。 */}}
-{{ $isListing := or .IsHome .Params.free_home .Params.full_list }}
+{{ $isListing := or .IsHome .Params.free_home .Params.full_list (eq .Kind "404") }}
 {{ if and site.Params.adsense.enabled (or (not $isListing) site.Params.adsense.homePageAds) }}
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
 {{ end }}
@@ -34,6 +34,7 @@
 </script>
 </head>
 <body class="{{ if .IsHome }}is-home{{ else }}is-page{{ end }}">
+<a class="skip-link" href="#main">跳到主要内容</a>
 <div class="topline"></div>
 {{ partial "header.html" . }}
 {{- $wrap := "container" -}}

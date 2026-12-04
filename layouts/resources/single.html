@@ -68,6 +68,7 @@
       <dt>模型 / 产品</dt><dd>{{ $p.model_name | default "—" }}</dd>
       <dt>OpenAI 兼容</dt><dd>{{ $p.openai_compatible }}</dd>
       <dt>访问备注</dt><dd>{{ $p.access_note }}</dd>
+      <dt>最后核验</dt><dd>{{ $p.checked_on | default "—" }}</dd>
       <dt>收录日期</dt><dd>{{ $p.added_on | default "—" }}</dd>
       <dt>最近更新</dt><dd>{{ .Lastmod.Format "2006-01-02" }}</dd>
       <dt>标签</dt><dd>{{ range $p.resource_tags }}<span class="tag">{{ . }}</span>{{ end }}</dd>

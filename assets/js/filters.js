@@ -29,7 +29,7 @@
     var bySlug = {};
     data.forEach(function (d) {
       d._direct = (d.access_note || "").indexOf("国内可直连") >= 0;
-      d._hay = [d.name, d.model_name, (d.tags || []).join(" "), d.type, d.quota]
+      d._hay = [d.name, d.model_name, (d.tags || []).join(" "), d.type]
         .join(" ").toLowerCase();
       bySlug[d.slug] = d;
     });

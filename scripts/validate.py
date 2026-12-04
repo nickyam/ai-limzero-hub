@@ -171,14 +171,15 @@ def check_item(it: dict, idx: int, rep: Report) -> None:
     if t and t not in KNOWN_TYPES:
         rep.warn(where, f"新分类 `{t}`（确认是有意新增，否则可能是错别字）")
 
-    # 9) 收录日期（可选字段；老条目没有，新条目由 ingest.py 自动生成）
-    ao = it.get("added_on")
-    if ao:
-        aov = str(ao).strip()
-        try:
-            datetime.date.fromisoformat(aov)
-        except ValueError:
-            rep.err(where, f"added_on `{aov}` 必须是有效的 YYYY-MM-DD 日期（如 2026-11-06）")
+    # 9) 日期字段（可选；added_on 不回填旧数据，checked_on 由巡检写入）
+    for k in ("added_on", "checked_on"):
+        v = it.get(k)
+        if v:
+            sv = str(v).strip()
+            try:
+                datetime.date.fromisoformat(sv)
+            except ValueError:
+                rep.err(where, f"{k} `{sv}` 必须是有效的 YYYY-MM-DD 日期（如 2026-11-06）")
 
 
 def main():

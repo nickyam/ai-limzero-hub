@@ -113,8 +113,8 @@ bash deploy/deploy.sh                # 部署（唯一上线路径，串起上�
 
 | 文件 / 目录 | 规则 |
 | --- | --- |
-| `data/resources.yaml` | **唯一资源内容源**，手写（含 `status` / `expires_on` / `expires_at` / `expired_on` / `expired_reason` 生命周期字段） |
-| `data/ai_review_log.jsonl` | AI 高置信写回的审计日志（只追加） |
+| `data/resources.yaml` | **唯一资源内容源**，手写（含 `checked_on` 与 `status` / `expires_on` / `expires_at` / `expired_on` / `expired_reason` 生命周期字段） |
+| `logs/ai_review_log.jsonl` | AI 高置信写回的审计日志（只追加；不能放 `data/`，Hugo 会解析失败） |
 | `data/resources_active.yaml` | `gen_resources.py` 产物，对外可见子集；Hugo 模板只读它 |
 | `data/featured.yaml` | 首页精选清单，只存 slug / id |
 | `data/portal.yaml` | `gen_portal_data.py` 产物，构建用 |

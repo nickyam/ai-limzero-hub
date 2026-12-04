@@ -247,6 +247,7 @@ rsync -az --delete \
 | `type` | 分类：大模型API / AI编程助手 / AI观测·评测 / AI推理工具 / 免费API / 云服务器·容器 / 静态托管 / 存储·CDN / 后端·数据库 / 向量数据库 |
 | `slug` | URL 片段，英文小写+中划线，全局唯一（重复会让详情页互相覆盖） |
 | `added_on` | 收录日期 `YYYY-MM-DD`，**可选**；`ingest.py` 自动填当天。带该字段的条目在首页/分类页按日期倒序置顶，并在 `config.toml` 的 `newDays`（默认 30）天内显示 NEW 徽章。老条目不填，保持原顺序 |
+| `checked_on` | 最后核验日期 `YYYY-MM-DD`，**可选**。巡检确认 `official_url` / `rule_url` 都正常时自动写入，详情页显示「最后核验」 |
 | `status` | 生命周期状态，**可选**：`active`（默认）或 `expired`。标 `expired` 后对外自动隐藏，主库仍保留记录 |
 | `expires_on` | 失效日期 `YYYY-MM-DD`，**可选**。次日 00:00 UTC 起自动对外隐藏，主库保留；适合按天截止的"限时免费"条目 |
 | `expires_at` | 精确到期时间 ISO 8601，如 `"2026-12-04T18:00:00Z"`，**可选**。到点自动对外隐藏，适合有明确时分的限时窗口 |
@@ -338,6 +339,7 @@ python3 scripts/check_urls.py            # 新链接有效性
 免费层政策随时会变。退出路径都**不直接删主库记录**，且必须区分三类：
 
 1. **活动 / 限时到期**：条目写 `expires_on` 或 `expires_at`。到点只对外隐藏，详情页被清理，首页计数、精选、最近更新和搜索索引同步减少；**不改 `status`、不写失效原因**。每日巡检发现首次到期时会触发一次部署。
+   巡检确认 `official_url` / `rule_url` 全部正常时，会给条目写 `checked_on`（缺失或超过 30 天未核验才刷新），详情页据此显示「最后核验」；不编造旧条目的 `added_on`。
 2. **链接失效**：每日 09:30 巡检 `official_url` / `rule_url`，明确返回 **404/410** 的条目自动写入 `status: expired`、`expired_on`、`expired_reason`，随后完整部署并提交（**不 push**）。
 3. **域名变更 / 免费档状态存疑**：最终落地域名变化、403/401/429/超时/SSL、页面还在但政策变了，都进 `scripts/ai_review.py` 产出的 AI 复核队列。AI 读官网、定价页、文档、公告与落地页；**高置信**才写回主库并部署，**中低置信**留在队列下轮复查，不回抛人工确认。
 
@@ -351,7 +353,7 @@ AI 复核的高置信动作只有三种：
 
 - `expires_on` / `expires_at` 到期只隐藏，不写 `status: expired`；避免把“活动结束”误写成“官网链接失效”。
 - 403/401/429/超时/SSL 不直接下架；先由 AI 复核证据，避免把 WAF 拦截或网络抖动误判成失效。
-- AI 中低置信不写主库，队列本地留在 `reports/ai_review_queue.json`（不入库）；高置信写回同时追加 `data/ai_review_log.jsonl` 留审计。
+- AI 中低置信不写主库，队列本地留在 `reports/ai_review_queue.json`（不入库）；高置信写回同时追加 `logs/ai_review_log.jsonl` 留审计（不能放 `data/`，否则 Hugo 会把它当数据文件解析而构建失败）。
 - 工作区不干净时停止，不把无关改动一起提交。
 - 部署失败会还原 `data/resources.yaml` 与生成产物，不留半截状态。
 - 备份保留在系统临时目录，日志里会打印路径；主库记录始终保留，恢复只需去掉 `status: expired` 并重建。
