@@ -6,14 +6,15 @@
     var href = card.getAttribute("data-href");
     if (href) window.location.href = href;
   }
+  var SEL = ".card[data-href], .board[data-href]";
   document.addEventListener("click", function (e) {
     if (e.target.closest("a[href]")) return;
-    var card = e.target.closest(".card[data-href]");
+    var card = e.target.closest(SEL);
     if (card) go(card);
   });
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Enter" && e.key !== " ") return;
-    var card = e.target.closest && e.target.closest(".card[data-href]");
+    var card = e.target.closest && e.target.closest(SEL);
     if (!card) return;
     e.preventDefault();
     go(card);

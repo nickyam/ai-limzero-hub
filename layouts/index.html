@@ -43,7 +43,7 @@
 
 <section class="shell" aria-label="三个板块">
   <div class="boards rv">
-    <div class="board" data-glow>
+    <div class="board" data-glow data-href="{{ "free/" | relURL }}" tabindex="0">
       <div class="b-top">
         <span class="b-name">{{ $freeName }}</span>
         <span class="b-en">List</span>
@@ -60,7 +60,7 @@
       </a>
     </div>
 
-    <div class="board" data-glow>
+    <div class="board" data-glow data-href="/dsh/" tabindex="0">
       <div class="b-top">
         <span class="b-name">{{ $dshName }}</span>
         <span class="b-en">Atlas</span>
@@ -77,7 +77,7 @@
       </a>
     </div>
 
-    <div class="board" data-glow>
+    <div class="board" data-glow data-href="{{ "blog/" | relURL }}" tabindex="0">
       <div class="b-top">
         <span class="b-name">{{ $blogName }}</span>
         <span class="b-en">Notes</span>
