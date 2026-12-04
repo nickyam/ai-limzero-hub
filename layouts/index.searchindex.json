@@ -17,7 +17,7 @@
 {{- $out = $out | append (dict "t" "板块" "n" $dshName "m" (printf "%d 个 / %d 类" (len $plugPages) hugo.Data.portal.dsh.cats) "u" "/dsh/" "k" "dsh 插件 图谱 deepseek harness atlas") -}}
 {{- $out = $out | append (dict "t" "板块" "n" $blogName "m" (printf "%d 篇" (len (where site.RegularPages "Section" "blog"))) "u" ("blog/" | relURL) "k" "blog 札记 笔记 长文 notes") -}}
 
-{{- range hugo.Data.resources }}
+{{- range hugo.Data.resources_active }}
   {{- $k := slice .name (.model_name | default "") (.type | default "") (.free_type | default "") (delimit (.tags | default slice) " ") }}
   {{- $out = $out | append (dict "t" "资源" "n" .name "m" (.type | default "") "u" (printf "free/resources/%s/" .slug | relURL) "k" (delimit $k " ")) }}
 {{- end }}

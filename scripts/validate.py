@@ -27,6 +27,8 @@ from urllib.parse import urlparse
 
 import yaml
 
+from resource_status import STATUS_VALUES, expires_on, inactive_reason, norm_status, today
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "resources.yaml")
 
@@ -40,6 +42,7 @@ REQUIRED = [
 FREE_TYPES = {"新用户一次性", "每日重置", "每月重置", "永久免费", "学生专属", "限时免费"}
 YN = {"是", "否"}
 CC_VALUES = {"是", "否", "以官网为准"}
+# status / expires_on 的枚举与判定在 resource_status.py，避免校验器和生成器各写一套。
 
 # 已知分类（新增分类会 WARN，提醒你是主动决策而不是手滑写错字）
 KNOWN_TYPES = {
@@ -110,6 +113,18 @@ def check_item(it: dict, idx: int, rep: Report) -> None:
     cc = it.get("need_credit_card")
     if cc and cc not in CC_VALUES:
         rep.err(where, f"need_credit_card `{cc}` 必须是「是」「否」或「以官网为准」")
+
+    # 生命周期字段：status 控制人工下架，expires_on 控制按日期自动隐藏
+    st = it.get("status")
+    if st and str(st).strip().lower() not in STATUS_VALUES:
+        rep.err(where, f"status `{st}` 必须是 active 或 expired")
+    exp_raw = it.get("expires_on")
+    if exp_raw is not None and str(exp_raw).strip():
+        exp = expires_on(it)
+        if exp is None:
+            rep.err(where, f"expires_on `{exp_raw}` 必须是 YYYY-MM-DD")
+        elif exp < today() and norm_status(it) == "active":
+            rep.warn(where, f"expires_on {exp.isoformat()} 已到期：对外将自动隐藏，请复核后改规则或标 status=expired")
 
     # 4) 访问备注必须明确表态（首页「国内直连」筛选依赖这个字符串）
     an = it.get("access_note") or ""
@@ -207,8 +222,11 @@ def main():
     # 汇总
     n_err, n_warn = len(rep.errors), len(rep.warns)
     missing_added = sum(1 for it in data if isinstance(it, dict) and not it.get("added_on"))
+    hidden = [it for it in data if isinstance(it, dict) and inactive_reason(it)]
     if not args.quiet:
         print("-" * 60)
+        if hidden:
+            print(f"[validate] 提示：{len(hidden)} 条已按 status / expires_on 对外隐藏（主库保留，待人工复核）")
         if missing_added:
             # 不逐条报 WARN：存量条目本就没有这个字段，逐条刷屏没有信息量。
             # 但新条目必须带 added_on —— 否则 NEW 徽章和「新收录置顶」都不生效。

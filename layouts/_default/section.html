@@ -2,7 +2,7 @@
 {{- /* 全量检索台：唯一列出全部 161 条的地方。
        6 个筛选器的 <option> 在构建期渲染出来（改造前靠 JS 注入，无 JS 时是一排空框），
        filters.js 只负责过滤，不再生成 DOM。 */ -}}
-{{- $all := hugo.Data.resources -}}
+{{- $all := hugo.Data.resources_active -}}
 {{- $freeName := site.Params.freeName -}}
 
 {{- /* 各维度的取值集合，按出现顺序去重 */ -}}

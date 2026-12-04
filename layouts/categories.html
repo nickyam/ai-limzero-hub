@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{- /* 分类总览：按 $order 顺序做成卡片入口（未列出的分类不显示，所以新增分类必须同步这里）。分类简介统一取 partial，避免两处文案不一致。 */ -}}
-{{- $all := hugo.Data.resources -}}
+{{- $all := hugo.Data.resources_active -}}
 {{- $freeName := site.Params.freeName -}}
 {{- $order := slice "大模型API" "AI编程助手" "AI观测·评测" "AI推理工具" "免费API" "云服务器·容器" "静态托管" "存储·CDN" "后端·数据库" "向量数据库" -}}
 

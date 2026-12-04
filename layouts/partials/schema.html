@@ -44,7 +44,7 @@
 
 {{- else if .IsHome -}}
   {{- $list := slice -}}
-  {{- range $i, $r := first 10 hugo.Data.resources -}}
+  {{- range $i, $r := first 10 hugo.Data.resources_active -}}
     {{- $list = $list | append (dict "@type" "ListItem" "position" (add $i 1) "name" $r.name "url" (printf "%sfree/resources/%s/" $site.BaseURL $r.slug)) -}}
   {{- end -}}
   {{- $ld := dict
@@ -56,12 +56,12 @@
     "description" $site.Params.slogan
     "inLanguage" "zh-CN"
     "publisher" (dict "@type" "Organization" "name" $name "url" $site.BaseURL)
-    "mainEntity" (dict "@type" "ItemList" "numberOfItems" (len hugo.Data.resources) "itemListElement" $list) -}}
+    "mainEntity" (dict "@type" "ItemList" "numberOfItems" (len hugo.Data.resources_active) "itemListElement" $list) -}}
   <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
 
 {{- else if or .Params.full_list (eq .Type "categories") .Params.category -}}
-  {{- $items := hugo.Data.resources -}}
-  {{- with .Params.category }}{{ $items = where hugo.Data.resources "type" . }}{{ end -}}
+  {{- $items := hugo.Data.resources_active -}}
+  {{- with .Params.category }}{{ $items = where hugo.Data.resources_active "type" . }}{{ end -}}
   {{- $list := slice -}}
   {{- range $i, $r := first 30 $items -}}
     {{- $list = $list | append (dict "@type" "ListItem" "position" (add $i 1) "name" $r.name "url" (printf "%sfree/resources/%s/" $site.BaseURL $r.slug)) -}}

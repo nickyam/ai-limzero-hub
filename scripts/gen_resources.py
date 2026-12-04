@@ -19,8 +19,11 @@ import re
 import subprocess
 import yaml
 
+from resource_status import inactive_reason
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "resources.yaml")
+ACTIVE_OUT = os.path.join(ROOT, "data", "resources_active.yaml")
 RES_DIR = os.path.join(ROOT, "content", "free", "resources")
 CAT_DIR = os.path.join(ROOT, "content", "free", "categories")
 
@@ -186,6 +189,22 @@ def write_if_changed(path: str, content: str) -> bool:
     return True
 
 
+def write_active_data(items: list) -> tuple[list, int]:
+    """产出 Hugo 与门户数据共用的「对外可见」资源子集。
+
+    data/resources.yaml 仍是唯一人工数据源：过期 / status=expired 的条目只在这里
+    被过滤，主库记录与原因保留，后续可人工复核恢复。
+    """
+    active = [dict(it) for it in items if not inactive_reason(it)]
+    header = (
+        "# 由 scripts/gen_resources.py 生成，请勿手工编辑。\n"
+        "# 唯一人工数据源：data/resources.yaml；本文件只含对外可见条目。\n"
+    )
+    body = header + yaml.safe_dump(active, allow_unicode=True, sort_keys=False)
+    write_if_changed(ACTIVE_OUT, body)
+    return active, len(items) - len(active)
+
+
 def prune(dir_path: str, keep: set) -> int:
     """删除目录下不在 keep 里的文件 / 子目录。返回删除数量。"""
     if not os.path.isdir(dir_path):
@@ -209,6 +228,7 @@ def prune(dir_path: str, keep: set) -> int:
 
 def main():
     items = load_items()
+    active_items, hidden = write_active_data(items)
     os.makedirs(RES_DIR, exist_ok=True)
     os.makedirs(CAT_DIR, exist_ok=True)
 
@@ -219,7 +239,7 @@ def main():
     keep_res = {"_index.md"}
     fallback_lastmod = data_last_modified()
     type_lastmod = {}
-    for it in items:
+    for it in active_items:
         slug = it.get("slug") or slugify(it.get("name", "item"))
         it["slug"] = slug
         fname = f"{slug}.md"
@@ -249,13 +269,11 @@ def main():
     # 清理数据里已移除的孤儿页（增量：只有下架时才删）
     pruned = prune(RES_DIR, keep_res) + prune(CAT_DIR, keep_cat)
 
+    scope = f"{len(active_items)} 个对外资源（主库 {len(items)}，隐藏 {hidden}）、{len(types)} 个分类"
     if written or pruned:
-        print(
-            f"[gen] {len(items)} 个资源、{len(types)} 个分类"
-            f"（更新 {written} 个，清理 {pruned} 个孤儿文件）"
-        )
+        print(f"[gen] {scope}（更新 {written} 个，清理 {pruned} 个孤儿文件）")
     else:
-        print(f"[gen] {len(items)} 个资源、{len(types)} 个分类（无变化）")
+        print(f"[gen] {scope}（无变化）")
 
 
 if __name__ == "__main__":

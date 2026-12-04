@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """凌零集 · AI 资源清单 · 链接失效检测（只读报告，不修改 YAML）
 
-只检测 official_url / rule_url。判定规则：
+只检测对外可见条目的 official_url / rule_url；status=expired 或 expires_on 已过期的条目跳过。判定规则：
   - 404 / 410                -> 失效（dead）
   - 403 / 401 / 429 / 超时 / SSL / 其他 -> 需人工确认（manual）
 原因：很多官网对爬虫返回 403/WAF 拦截，误判为失效会误导维护。
@@ -16,6 +16,8 @@ import sys
 import time
 import yaml
 from concurrent.futures import ThreadPoolExecutor, as_completed
+
+from resource_status import inactive_reason
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 
@@ -52,6 +54,10 @@ def main():
     if isinstance(data, dict):
         data = data.get("resources", [])
     data = data or []
+    total_all = len(data)
+    # 已隐藏条目不再消耗巡检请求；validate.py 会单独提醒到期条目待人工复核。
+    data = [it for it in data if not inactive_reason(it)]
+    skipped = total_all - len(data)
 
     tasks = []
     for it in data:
@@ -84,9 +90,12 @@ def main():
     manual = [r for r in rows if r[4] == "manual"]
 
     print("=" * 72)
-    print(f"检测完成：共 {len(rows)} 个链接 | 失效 {len(dead)} | 需人工确认 {len(manual)}")
+    print(
+        f"检测完成：共 {len(rows)} 个链接 | 失效 {len(dead)} | 需人工确认 {len(manual)}"
+        + (f" | 跳过已隐藏资源 {skipped} 条" if skipped else "")
+    )
     if dead:
-        print("\n[失效 404/410] 建议更新或下架：")
+        print("\n[失效 404/410] 建议更新规则，或在 data/resources.yaml 标 status: expired：")
         for n, k, u, c, _ in dead:
             print(f"  - {n} ({k}): {u} -> {c}")
     if manual:

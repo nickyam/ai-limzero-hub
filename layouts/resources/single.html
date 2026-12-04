@@ -81,7 +81,7 @@
 
   {{- /* 同类对比：把同分类里的条目按统一维度并排放，比逐个点开快得多 */}}
   {{- $peers := slice -}}
-  {{- range where hugo.Data.resources "type" $type -}}
+  {{- range where hugo.Data.resources_active "type" $type -}}
     {{- if ne .slug $p.slug }}{{ $peers = $peers | append . }}{{ end -}}
   {{- end -}}
   {{- $rows := slice (dict "name" $p.title "slug" $p.slug "self" true "free_type" $p.free_type "quota" $p.quota "need_realname" $p.need_realname "need_credit_card" $p.need_credit_card "access_note" $p.access_note "quota_short" ($p.quota | truncate 48 "…")) -}}

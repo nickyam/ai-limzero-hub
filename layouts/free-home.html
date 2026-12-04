@@ -2,7 +2,7 @@
 {{- /* AI 资源清单总览：只负责"选方向"。
        全量 161 条与 6 个筛选器都在 /free/resources/，两个入口职责分开，
        不再各自渲染一遍同样的列表（改造前两页分别是 24,996 与 25,052 字）。 */ -}}
-{{- $all := hugo.Data.resources -}}
+{{- $all := hugo.Data.resources_active -}}
 {{- $free := hugo.Data.portal.free -}}
 {{- $freeName := site.Params.freeName -}}
 

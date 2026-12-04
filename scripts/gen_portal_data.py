@@ -23,6 +23,8 @@ from pathlib import Path
 
 import yaml
 
+from resource_status import is_active
+
 REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "data" / "resources.yaml"
 FEATURED = REPO / "data" / "featured.yaml"
@@ -55,7 +57,8 @@ def load_resources():
     data = yaml.safe_load(DATA.read_text(encoding="utf-8"))
     if isinstance(data, dict):
         data = data.get("items") or data.get("resources") or []
-    return data or []
+    # 与主库同口径：过期 / status=expired 不进首页计数、精选、最近更新
+    return [x for x in (data or []) if is_active(x)]
 
 
 def load_plugins():

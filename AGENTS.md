@@ -52,8 +52,11 @@
 
 ## AI 资源清单（/free/）
 
-- `data/resources.yaml` 是唯一内容源；`python3 scripts/gen_resources.py` 生成
-  `content/free/resources/<slug>.md` 与 `content/free/categories/<type>/_index.md`（不入库）。
+- `data/resources.yaml` 是唯一人工内容源；`python3 scripts/gen_resources.py` 生成
+  `data/resources_active.yaml`（对外可见子集）、`content/free/resources/<slug>.md` 与
+  `content/free/categories/<type>/_index.md`（后两类不入库）。
+- `status: expired` 或 `expires_on` 已过期的条目只留在主库，不进 active 子集；Hugo 模板、
+  门户数据、链接巡检一律读 active 口径。详见 README「下架失效资源（半自动）」。
 - 资源详情页 front matter 由脚本写入 `type: resources`，命中 `layouts/resources/single.html`。
 - 分类页是 `content/free/categories/<slug>/_index.md`，`layout: category`，模板直接读 `hugo.Data.resources`。
   分类**不走 Hugo taxonomy**，`/free/categories/` 是实体 section 页面；分类文案在 `partials/cat-blurb.html`。
@@ -96,7 +99,7 @@
 
 ```bash
 python3 scripts/validate.py          # 构建前闸门（资源数据）
-python3 scripts/gen_resources.py     # data/resources.yaml → content/free/resources + categories
+python3 scripts/gen_resources.py     # data/resources.yaml → data/resources_active.yaml + content/free/resources + categories
 python3 tools/dsh/build_data.py      # data/dsh/*.yaml → content/dsh/plugins/*.md + data/dsh/derived.json
 python3 scripts/gen_portal_data.py   # 资源 + 插件 → data/portal.yaml（首页统计与精选）
 hugo --minify                        # 本地构建（baseURL 已是根域）
@@ -107,7 +110,8 @@ bash deploy/deploy.sh                # 部署（唯一上线路径，串起上�
 
 | 文件 / 目录 | 规则 |
 | --- | --- |
-| `data/resources.yaml` | **唯一资源内容源**，手写 |
+| `data/resources.yaml` | **唯一资源内容源**，手写（含 `status` / `expires_on` 生命周期字段） |
+| `data/resources_active.yaml` | `gen_resources.py` 产物，对外可见子集；Hugo 模板只读它 |
 | `data/featured.yaml` | 首页精选清单，只存 slug / id |
 | `data/portal.yaml` | `gen_portal_data.py` 产物，构建用 |
 | `data/dsh/{plugins,categories,confusions,sources}.yaml` | **DSH 唯一内容源**，手写 |

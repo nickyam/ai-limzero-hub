@@ -1,0 +1,3932 @@
+# 由 scripts/gen_resources.py 生成，请勿手工编辑。
+# 唯一人工数据源：data/resources.yaml；本文件只含对外可见条目。
+- name: 智谱AI 开放平台
+  slug: zhipu-bigmodel
+  type: 大模型API
+  model_name: GLM-5.3 / GLM-4.7-Flash / GLM-4-Flash
+  free_type: 永久免费
+  quota: 新一代旗舰 GLM-5.3（推理 / 代码 / 智能体综合能力达开源模型 SOTA）已上线；新用户经邀请链接注册赠 2000 万 tokens 体验额度，GLM-4-Flash
+    / 4.7-Flash 另有永久免费额度（200K 上下文、约 30 并发），具体数值以官网为准
+  validity: 体验额度以官网为准；永久免费额度长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 国内可直连
+  official_url: https://www.bigmodel.cn/invite?icode=mg7no2K7RLrURAkBncXJov2gad6AKpjZefIo3dVEQyA%3D
+  rule_url: https://open.bigmodel.cn/pricing
+  remark: 经邀请链接注册双方均可获 token 奖励；永久免费模型有速率限制（约 30 并发）；体验额度注意有效期，到期可能清零。
+  tags:
+  - 国内可访问
+  - OpenAI兼容
+  - 永久免费
+- name: 阿里云百炼 DashScope
+  slug: aliyun-bailian
+  type: 大模型API
+  model_name: qwen-max / qwen-plus / qwen-long 等
+  free_type: 新用户一次性
+  quota: 每个模型独立赠送 100 万 tokens（有效期约 3 个月 / 90 天，非永久）；通义千问全系、DeepSeek、Kimi、MiniMax、GLM
+    等模型最全，具体数值以官网为准
+  validity: 约 3 个月（90 天）到期清零，不结转
+  need_credit_card: 否
+  need_realname: 是
+  openai_compatible: 是
+  access_note: 国内可直连
+  official_url: https://bailian.console.aliyun.com/
+  rule_url: https://help.aliyun.com/zh/model-studio/
+  remark: 免费额度 90 天到期即消失、不结转；需阿里云账号实名；免费与付费资源共用账户，注意区分避免误扣费。
+  tags:
+  - 国内可访问
+  - 需实名
+- name: 硅基流动 SiliconFlow
+  slug: siliconflow
+  type: 大模型API
+  model_name: DeepSeek / Qwen 等开源模型
+  free_type: 永久免费
+  quota: 注册赠送约 2000 万 tokens；Qwen2.5-7B / GLM-4-9B / DeepSeek-V2-Lite 等 9B 以下开源模型永久免费（免费档约
+    5-10 QPS），具体数值以官网为准
+  validity: 赠送额度以官网为准；永久免费额度长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 国内可直连
+  official_url: https://cloud.siliconflow.cn/
+  rule_url: https://docs.siliconflow.cn/
+  remark: 免费档约 5-10 QPS，超频报错；模型 ID 为「组织/模型名」格式需从列表复制完整 ID；额度不结转。
+  tags:
+  - 国内可访问
+  - OpenAI兼容
+  - 永久免费
+- name: 火山方舟 Ark（豆包）
+  slug: volcengine-ark
+  type: 大模型API
+  model_name: 豆包 / GLM 等
+  free_type: 每日重置
+  quota: 新用户开通模型服务自动领「安心体验」每模型 50 万 tokens；「协作奖励计划」每天最高送 200 万 tokens / 单模型（按天重置），具体数值以官网为准
+  validity: 每日重置长期有效；新人额度以官网为准
+  need_credit_card: 否
+  need_realname: 是
+  openai_compatible: 是
+  access_note: 国内可直连
+  official_url: https://www.volcengine.com/product/ark
+  rule_url: https://www.volcengine.com/docs/ark
+  remark: 需火山引擎账号实名；免费档多限 lite 系列；每日 200 万为按天重置，新人 50 万为一次性。
+  tags:
+  - 国内可访问
+  - 需实名
+  - 每日免费
+- name: 腾讯云混元 Hunyuan
+  slug: tencent-hunyuan
+  type: 大模型API
+  model_name: hunyuan / Hunyuan-Lite
+  free_type: 新用户一次性
+  quota: 新用户领取通用包 100 万 tokens + 100 万 embedding tokens（1 年有效）；Hunyuan-Lite 提供永久免费额度，具体数值以官网为准
+  validity: 通用包 1 年；Lite 永久
+  need_credit_card: 否
+  need_realname: 是
+  openai_compatible: 是
+  access_note: 国内可直连
+  official_url: https://cloud.tencent.com/product/hunyuan
+  rule_url: https://cloud.tencent.com/document/product/1729
+  remark: 需腾讯云实名；额度与云账号绑定。
+  tags:
+  - 国内可访问
+  - 需实名
+- name: DeepSeek 深度求索
+  slug: deepseek-platform
+  type: 大模型API
+  model_name: DeepSeek-V4 / V4-Flash
+  free_type: 新用户一次性
+  quota: 新注册账号赠送体验额度；V4-Flash 输入（cache miss）约 $0.15 / 1M tokens，价格极低，具体数值以官网为准
+  validity: 体验额度以官网为准
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 国内可直连
+  official_url: https://platform.deepseek.com/
+  rule_url: https://api-docs.deepseek.com/
+  remark: 平台注册即送体验额度，无需实名；按量付费价格极低，适合低成本试错。
+  tags:
+  - 国内可访问
+  - OpenAI兼容
+- name: Kimi 开放平台（Moonshot）
+  slug: moonshot-kimi
+  type: 大模型API
+  model_name: Kimi K2.6 / moonshot-v1
+  free_type: 新用户一次性
+  quota: 新用户赠送 ¥15 代金券（需国内手机号注册 + 实名认证，3 个月有效，用完返回 403），具体数值以官网为准
+  validity: 3 个月
+  need_credit_card: 否
+  need_realname: 是
+  openai_compatible: 是
+  access_note: 国内可直连
+  official_url: https://platform.moonshot.cn/
+  rule_url: https://www.kimi.com/zh-cn/help/kimi-api/api-free-trial
+  remark: 代金券用完自动转充值余额扣费，余额为 0 时返回 403；代金券不可用于部分新模型（如 Kimi K3）。
+  tags:
+  - 国内可访问
+  - 需实名
+  - OpenAI兼容
+- name: MiniMax 开放平台
+  slug: minimax-platform
+  type: 大模型API
+  model_name: MiniMax-M2.7 / abab
+  free_type: 新用户一次性
+  quota: 新用户赠送 ¥15 体验额度（文本模型约 100 万 token）；语音合成 API 另有免费额度，具体数值以官网为准
+  validity: 以官网为准
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 国内可直连
+  official_url: https://platform.minimax.io/
+  rule_url: https://platform.minimax.io/docs
+  remark: 国内可直连；语音合成 API 另有免费额度；具体实名要求以官网为准。
+  tags:
+  - 国内可访问
+  - OpenAI兼容
+- name: 阶跃星辰 StepFun
+  slug: stepfun-platform
+  type: 大模型API
+  model_name: Step-3.7-Flash / step 系列
+  free_type: 新用户一次性
+  quota: 新用户赠送 ¥10 API 体验额度（5 RPM）；另有 Step Plan 限时免费体验活动（活动期注册可领 15 天），具体数值以官网为准
+  validity: 体验额度以官网为准；活动期 15 天
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 国内可直连
+  official_url: https://platform.stepfun.com/
+  rule_url: https://platform.stepfun.com/docs
+  remark: ¥10 额度速率限制 5 RPM；Step Plan 限时活动有截止日，留意官网。
+  tags:
+  - 国内可访问
+  - OpenAI兼容
+- name: 魔搭 ModelScope
+  slug: modelscope
+  type: 大模型API
+  model_name: Qwen / DeepSeek / GLM / MiniMax 等 26 万+ 开源模型
+  free_type: 每日重置
+  quota: API-Inference 免费调用（阿里云提供算力）：每模型有独立每日上限并有秒级并发限流；超出可用魔粒兑换，每天登录领 200 魔粒、绑定阿里云账号再
+    +50，按模型档位每次扣 0.5/1/2 魔粒。魔粒分短期（24 小时）与长期（90 天）两种，具体额度以官网为准
+  validity: API 额度每日重置；魔粒按有效期（短期 24 小时 / 长期 90 天）
+  need_credit_card: 否
+  need_realname: 是
+  openai_compatible: 是
+  access_note: 国内可直连
+  official_url: https://modelscope.cn/
+  rule_url: https://modelscope.cn/docs/magicube/intro
+  remark: 调用 API-Inference 需先绑定阿里云账号并完成实名认证，在「我的 → 访问令牌」创建 Access Token（绑定时须选全部权限，只读会失败）。提供
+    OpenAI 兼容（/v1）与 Anthropic 兼容两种接口，Claude Code / opencode 等填 baseURL + Token + 模型名即可接入，模型
+    ID 形如 ZhipuAI/GLM-5.3-Flash。免费调用是动态限速，不要用于高并发或有 SLA 要求的线上业务；早期模型可能下架，调用前确认仍在 API-Inference
+    列表内。另有免费 CPU Notebook、创空间部署与 AIGC 生图（走魔粒）。
+  tags:
+  - 国内可访问
+  - OpenAI兼容
+  - 每日免费
+  - 需实名
+  - 免费算力
+- name: 百度千帆 ERNIE
+  slug: baidu-qianfan
+  type: 大模型API
+  model_name: ERNIE 系列 / ERNIE-Speed-8K
+  free_type: 永久免费
+  quota: ERNIE 系列每模型赠送 100 万 tokens（约 3 个月）；ERNIE-Speed-8K 永久免费且 QPS=50，具体数值以官网为准
+  validity: 每模型 100 万 tokens 约 3 个月；ERNIE-Speed-8K 永久
+  need_credit_card: 否
+  need_realname: 是
+  openai_compatible: 是
+  access_note: 国内可直连
+  official_url: https://qianfan.baidu.com/
+  rule_url: https://cloud.baidu.com/doc/WENXINWORKSHOP/
+  remark: 需百度智能云实名；ERNIE-Speed-8K 为永久免费且并发最大方（QPS=50）。
+  tags:
+  - 国内可访问
+  - 需实名
+  - 永久免费
+  - OpenAI兼容
+- name: Google AI Studio（Gemini）
+  slug: google-gemini
+  type: 大模型API
+  model_name: Gemini 3.8 Flash / 3.5 Flash-Lite / 3.1 Flash-Lite 等（免费层模型清单随版本调整）
+  free_type: 每日重置
+  quota: 官方免费层（Free Tier）仍在：Google AI Studio 全区域免费使用、无需信用卡，部分模型输入/输出 tokens 免费；各模型
+    RPM/RPD 限速不同且调整频繁，Gemini 4 Argon 等旗舰明确不在免费层，具体数值以官网 rate-limits 页为准
+  validity: 免费层长期有效，限速按日计（以官网为准）
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 需要特殊网络（Google 服务，大陆不可直连，需自备网络环境）
+  official_url: https://aistudio.google.com/
+  rule_url: https://ai.google.dev/gemini-api/docs/rate-limits
+  remark: 2026-11 复核：官方定价页确认「Start building free of charge」「Google AI Studio usage
+    is free of charge in all available regions」，条目有效；但旧版写死的 2.5 Flash 30 RPM / 1440
+    RPD 等数字已过时，本站不再写死限速。免费层内容会用于改进 Google 产品，涉密/商用数据请用付费档。OpenAI 兼容需使用专用端点（generativelanguage.googleapis.com/v1beta/openai）。需自备海外网络环境。
+  tags:
+  - 海外服务
+  - 需科学上网
+  - 多模态
+  - 每日免费
+- name: OpenRouter
+  slug: openrouter
+  type: 大模型API
+  model_name: 20+ 厂商免费模型（DeepSeek / Llama / Qwen / Gemini 等 :free）
+  free_type: 永久免费
+  quota: 免费模型 25+ 个（ID 以 :free 结尾，随厂商变动）；单 key 统一调用，免费档 20 RPM / 50 次每天（一次性充值 $10
+    后升至 1000 次/天），具体数值以官网为准
+  validity: 长期（免费模型随厂商变动）
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 需要特殊网络（境外服务，大陆不可直连，需自备网络环境）
+  official_url: https://openrouter.ai/
+  rule_url: https://openrouter.ai/collections/free-models
+  remark: 单一 API Key + OpenAI 兼容端点聚合 500+ 模型；免费模型随厂商贡献变动（2026-10 实测 25+ 个，较早期仅 7 个）；$10
+    一次性充值仅解锁每日上限、不扣免费模型费用。需自备海外网络环境。
+  tags:
+  - 海外服务
+  - 需科学上网
+  - OpenAI兼容
+  - 永久免费
+  - 多模型聚合
+- name: 书生·端砚 Token Plan（上海人工智能实验室）
+  slug: intern-tokenplan
+  type: 大模型API
+  model_name: DeepSeek-V4-Flash / GLM-5.3 / Kimi-K2.6 / MiniMax-M3 / Qwen3.8 / 书生-S2
+    等
+  free_type: 每月重置
+  quota: 测试期每位用户每月赠送 10 墨点；1 墨点上限约抵 5000 万 tokens（以 DeepSeek-V4-Flash 缓存命中输入价反推），理想情况每月约
+    5 亿 token；书生-S2 / Agents-A1 / Atria-Dawn-Preview 三款标注『限时免费』、不扣墨点，具体数值以官网为准
+  validity: 按月清零（不累积、不结转），每月自动续
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 国内可直连
+  official_url: https://discovery.intern-ai.org.cn/
+  rule_url: https://discovery.intern-ai.org.cn/token-plan/home
+  remark: '微信扫码即登录、免邮箱/绑卡；同时支持 OpenAI 与 Anthropic 双协议（base: https://discovery-api.intern-ai.org.cn），可直连
+    Cherry Studio / Claude Code 等；1M 上下文；墨点按月清零、不结转，领了就用。测试期政策，额度随时可能调整，尽早领取。'
+  tags:
+  - 国内可访问
+  - 无需实名
+  - 每月免费
+  - OpenAI兼容
+  - 国家队
+  - 双协议
+- name: 阿里云 免费试用（ECS / 轻量）
+  slug: aliyun-ecs-free
+  type: 云服务器·容器
+  model_name: ''
+  free_type: 新用户一次性
+  quota: 个人 300 元 / 3 个月、企业 660 元 / 3 个月试用额度；学生 300 元代金券（最长 12 个月），具体数值以官网为准
+  validity: 试用期内（个人/企业 3 个月，学生最长 12 个月）
+  need_credit_card: 否
+  need_realname: 是
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://free.aliyun.com/
+  rule_url: https://www.aliyun.com/product/ecs
+  remark: 试用到期未释放可能自动转按量付费，务必到期前释放或设余额预警；需实名。
+  tags:
+  - 国内可访问
+  - 需实名
+  - 学生专属
+- name: 腾讯云 轻量应用服务器 Lighthouse
+  slug: tencent-lighthouse-free
+  type: 云服务器·容器
+  model_name: ''
+  free_type: 新用户一次性
+  quota: 个人新用户 2 核 2G / 3M / 40G SSD / 200G 流量，免费 1 个月（产品首单），具体配置以官网为准
+  validity: 1 个月（产品首单）
+  need_credit_card: 否
+  need_realname: 是
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://cloud.tencent.com/product/lighthouse
+  rule_url: https://cloud.tencent.com/act/free
+  remark: 仅限从未购买过 Lighthouse 的产品首单；每日名额有限先到先得；到期前需付费续费否则释放。
+  tags:
+  - 国内可访问
+  - 需实名
+- name: 腾讯云 Cloud Studio
+  slug: tencent-cloudstudio
+  type: 云服务器·容器
+  model_name: ''
+  free_type: 永久免费
+  quota: 免费版 1 核 2GB 内存 / 4GB 磁盘；每月 50,000 分钟通用工作空间额度，具体数值以官网为准
+  validity: 长期（免费版）
+  need_credit_card: 否
+  need_realname: 是
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://cloudstudio.net/
+  rule_url: https://cloud.tencent.com/document/product/1039
+  remark: 免费版算力有限，长时间运行可能休眠；需腾讯云实名。
+  tags:
+  - 国内可访问
+  - 需实名
+  - 永久免费
+- name: Cloudflare Pages
+  slug: cloudflare-pages
+  type: 静态托管
+  model_name: ''
+  free_type: 永久免费
+  quota: 无限站点、无限请求、自动 HTTPS、全球 CDN；免费版每月 500 次构建、100 个项目，具体额度以官网为准
+  validity: 长期
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（Cloudflare 在大陆访问不稳定）
+  official_url: https://pages.cloudflare.com/
+  rule_url: https://developers.cloudflare.com/pages/
+  remark: 大陆访问常不稳定，国内开发者建议自备网络环境；免费版无 SLA。
+  tags:
+  - 永久免费
+  - 全球CDN
+- name: Vercel
+  slug: vercel
+  type: 静态托管
+  model_name: ''
+  free_type: 永久免费
+  quota: Hobby 版 100 GB / 月带宽、自动 HTTPS、全球边缘网络（非商业用途），具体额度以官网为准
+  validity: 长期（Hobby）
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（境外服务，大陆访问不稳定）
+  official_url: https://vercel.com/
+  rule_url: https://vercel.com/docs
+  remark: Hobby 版仅限非商业用途；大陆访问需特殊网络。
+  tags:
+  - 永久免费
+  - 全球CDN
+- name: GitHub Pages
+  slug: github-pages
+  type: 静态托管
+  model_name: ''
+  free_type: 永久免费
+  quota: 静态站点托管，软限 100 GB / 月带宽、10 GB 仓库容量，具体额度以官网为准
+  validity: 长期
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 国内可直连（访问速度偶发不稳）
+  official_url: https://pages.github.com/
+  rule_url: https://docs.github.com/en/pages
+  remark: 仅限静态站点；绑定自定义域名需自行配置；访问速度偶发不稳。
+  tags:
+  - 永久免费
+- name: 腾讯云 向量数据库 VectorDB
+  slug: tencent-vdb
+  type: 向量数据库
+  model_name: ''
+  free_type: 永久免费
+  quota: 永久免费版 10 GB 存储 + 100 万次 / 月查询，具体额度以官网为准
+  validity: 长期（免费版）
+  need_credit_card: 否
+  need_realname: 是
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://cloud.tencent.com/product/vdb
+  rule_url: https://cloud.tencent.com/document/product/1709
+  remark: 免费版规格有限，超规格需付费；需腾讯云实名。
+  tags:
+  - 国内可访问
+  - 需实名
+  - 永久免费
+- name: Zilliz Cloud
+  slug: zilliz-cloud
+  type: 向量数据库
+  model_name: ''
+  free_type: 永久免费
+  quota: Free 版 5 GB 存储 / 100 万向量 / 250 万 vCU 月 / 5 个 Collection，具体额度以官网为准
+  validity: 长期（Free）
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（境外服务）
+  official_url: https://cloud.zilliz.com/
+  rule_url: https://zilliz.com/doc
+  remark: Free 版有资源上限；大陆访问需特殊网络。
+  tags:
+  - 永久免费
+  - 全球CDN
+- name: Pinecone
+  slug: pinecone
+  type: 向量数据库
+  model_name: ''
+  free_type: 永久免费
+  quota: Starter 版 2 GB 存储、2M WU + 1M RU / 月、500 万 embedding tokens，具体额度以官网为准
+  validity: 长期（Starter）
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（境外服务）
+  official_url: https://app.pinecone.io/
+  rule_url: https://docs.pinecone.io/
+  remark: Starter 版有存储/用量上限；大陆访问需特殊网络。
+  tags:
+  - 永久免费
+- name: 火山引擎 语音合成 TTS
+  slug: volcengine-tts
+  type: AI推理工具
+  model_name: 火山 TTS / 豆包语音合成 2.0
+  free_type: 新用户一次性
+  quota: 新用户赠送 20,000 字符免费额度（半年有效）；豆包语音合成 2.0 同档免费，具体数值以官网为准
+  validity: 半年
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://www.volcengine.com/product/tts
+  rule_url: https://www.volcengine.com/docs/tts
+  remark: 试用额度用尽后按量计费；注意调用频率限制；具体实名要求以官网为准。
+  tags:
+  - 国内可访问
+- name: 百度智能云 文字识别 OCR
+  slug: baidu-ocr
+  type: AI推理工具
+  model_name: 通用文字识别
+  free_type: 每月重置
+  quota: 通用文字识别个人认证 1,000 次 / 月、企业认证 2,000 次 / 月（长期有效，按接口发放），具体数值以官网为准
+  validity: 每月重置、长期有效
+  need_credit_card: 否
+  need_realname: 是
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://cloud.baidu.com/product/ocr
+  rule_url: https://cloud.baidu.com/ai_free.html
+  remark: 实名认证后自动发放，个人/企业额度不同；按接口单独发放，当月未用完不结转。
+  tags:
+  - 国内可访问
+  - 需实名
+  - 每月免费
+- name: Oracle Cloud Always Free
+  slug: oracle-always-free
+  type: 云服务器·容器
+  model_name: ''
+  free_type: 永久免费
+  quota: ARM Ampere A1 共 4 OCPU + 24 GB 内存（可拆成最多 4 台）、另 2 台 AMD x86 微实例（各 1/8 OCPU
+    + 1 GB）、200 GB 块存储、10 TB/月出网流量，具体以官网为准
+  validity: 永久（Always Free，非试用）
+  need_credit_card: 是
+  need_realname: 是
+  openai_compatible: 否
+  access_note: 国内可直连（控制台可访问，实例在境外，延迟较高）
+  official_url: https://www.oracle.com/cloud/free/
+  rule_url: https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm
+  remark: 免费额度天花板：4 核 24G 在付费市场要 80–100 美元/月。三大坑：①热门区域长期 Out of capacity，抢机器要靠刷；②CPU
+    长期低于 10% 利用率可能被停机；③风控会无预警封号且难以申诉，别把唯一副本放这里。注册需实体 Visa/Mastercard 验证（预授权约 $1 后退回），注册时关代理、用手机热点，保证
+    IP / 发卡国 / 账单地址三者一致。
+  source_id: vendor-infra
+  tags:
+  - 永久免费
+  - 海外服务
+  - 需实名
+  - 大内存
+  - 高风险回收
+- name: Altare
+  slug: altare
+  type: 云服务器·容器
+  model_name: ''
+  free_type: 永久免费
+  quota: Always Free 每团队一份：6 GB 内存 + 150% CPU + 10 GB 磁盘组成共享池，最多拆成 4 台服务器；含 10 GB
+    U3 对象存储（S3 兼容、5 bucket、出网免费）、1 GB KV（每月 300 万次读）、Postgres/MySQL/Valkey 各 1 个，具体以官网为准
+  validity: 永久（Always Free，非试用）
+  need_credit_card: 以官网为准
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（境外服务，大陆访问不稳定；控制台核查时返回 503）
+  official_url: https://altare.gg/
+  rule_url: https://altare.gg/en/pricing
+  remark: 资源池是共享的——4 台是拆分额度（6 GB 内存分给 4 台），不是每台 6 GB。Bolts 积分（250 bolts = $1）可永久扩容，1
+    GB 内存约 222.75 bolts，签到/活跃/邀请可攒，但领奖和商店需绑 Discord；官网条款禁批量小号刷分。AI 模型调用不在免费档（需 API
+    credit 或 $10/月起 Token Plan）。伦敦整机（Workstations）在 Plus $7.99/月档，免费档只有标准节点；Workstations
+    beta 超额需绑卡。注册是否要卡官网未明示，以官网为准。
+  source_id: vendor-infra
+  tags:
+  - 永久免费
+  - 海外服务
+  - 资源池
+  - 大内存
+- name: 阿里云 函数计算 FC
+  slug: aliyun-fc
+  type: 云服务器·容器
+  model_name: ''
+  free_type: 每月重置
+  quota: 每月免费额度（约 100 万次调用 + 40 万 GB·秒算力，含公网流量若干 GB），具体数值以官网为准
+  validity: 每月重置
+  need_credit_card: 否
+  need_realname: 是
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://www.aliyun.com/product/fc
+  rule_url: https://help.aliyun.com/zh/fc/product-overview/billing-overview
+  remark: Serverless 形态，不用管服务器；免费额度按月发放、不结转。适合定时任务、轻量 API、Webhook 转发。冷启动比容器方案慢，重计算场景不合适。需实名。
+  source_id: vendor-cn-cloud
+  tags:
+  - 国内可访问
+  - 需实名
+  - 每月免费
+  - Serverless
+- name: 腾讯云 云函数 SCF
+  slug: tencent-scf
+  type: 云服务器·容器
+  model_name: ''
+  free_type: 每月重置
+  quota: 每月免费额度（约 100 万次调用 + 40 万 GB·秒资源使用量），具体数值以官网为准
+  validity: 每月重置
+  need_credit_card: 否
+  need_realname: 是
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://cloud.tencent.com/product/scf
+  rule_url: https://cloud.tencent.com/document/product/583/12282
+  remark: 同阿里云 FC，Serverless 按调用计费、免费额度月度重置。与微信生态（公众号/小程序回调）打通最省事。需实名。
+  source_id: vendor-cn-cloud
+  tags:
+  - 国内可访问
+  - 需实名
+  - 每月免费
+  - Serverless
+- name: 腾讯云 EdgeOne Pages
+  slug: tencent-edgeone-pages
+  type: 静态托管
+  model_name: ''
+  free_type: 永久免费
+  quota: 免费版支持静态站点托管 + 全球边缘加速 + 自动 HTTPS，含一定额度的构建次数与流量，具体额度以官网为准
+  validity: 长期（免费版）
+  need_credit_card: 否
+  need_realname: 是
+  openai_compatible: 否
+  access_note: 国内可直连（国内节点需备案；境外节点免备案）
+  official_url: https://edgeone.ai/zh/products/pages
+  rule_url: https://edgeone.ai/document
+  remark: Cloudflare Pages 的国内替代：腾讯自家边缘节点，大陆访问比 CF Pages 稳。注意「国内加速」需要域名已备案，未备案只能用境外节点（速度退化为普通海外站）。需腾讯云实名。
+  source_id: vendor-cn-cloud
+  tags:
+  - 国内可访问
+  - 需实名
+  - 永久免费
+  - 边缘加速
+- name: Netlify
+  slug: netlify
+  type: 静态托管
+  model_name: ''
+  free_type: 永久免费
+  quota: 免费版 100 GB / 月带宽、300 分钟构建、12.5 万次函数调用/月，无商业用途限制，具体额度以官网为准
+  validity: 长期（Free）
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（境外服务，大陆访问不稳定）
+  official_url: https://www.netlify.com/
+  rule_url: https://www.netlify.com/pricing/
+  remark: 与 Vercel 最大差别：免费版明确允许商业用途（挂广告、做 Affiliate 都行），Vercel Hobby 禁止商用。构建分钟数 300
+    容易在频繁推送时用完。
+  source_id: vendor-infra
+  tags:
+  - 海外服务
+  - 需科学上网
+  - 永久免费
+  - 可商用
+- name: Deno Deploy
+  slug: deno-deploy
+  type: 静态托管
+  model_name: ''
+  free_type: 永久免费
+  quota: 免费版每月 100 万次请求、100 GB 出网流量、内置 KV 存储，具体额度以官网为准
+  validity: 长期（Free）
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（境外服务，大陆访问不稳定）
+  official_url: https://deno.com/deploy
+  rule_url: https://docs.deno.com/deploy/
+  remark: 边缘运行 TypeScript/JavaScript，冷启动接近 0，静态资源 + 动态接口一个平台搞定。生态比 CF Workers 小，但不需要学
+    Wrangler，部署体验更简洁。
+  source_id: vendor-infra
+  tags:
+  - 海外服务
+  - 需科学上网
+  - 永久免费
+  - 边缘计算
+- name: Render
+  slug: render
+  type: 静态托管
+  model_name: ''
+  free_type: 永久免费
+  quota: 静态站点免费且不限带宽；免费 Web Service 每月 750 小时，闲置 15 分钟自动休眠，具体额度以官网为准
+  validity: 长期（Free）
+  need_credit_card: 以官网为准
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（境外服务，大陆访问不稳定）
+  official_url: https://render.com/
+  rule_url: https://render.com/docs/free
+  remark: 免费 Web Service 会休眠，冷启动 30 秒以上，只适合演示不适合线上服务。静态站点部分体验不错、带宽不限。数据库免费档 90 天后过期，别放生产数据。
+  source_id: vendor-infra
+  tags:
+  - 海外服务
+  - 需科学上网
+  - 永久免费
+  - 会休眠
+- name: Cloudflare R2
+  slug: cloudflare-r2
+  type: 存储·CDN
+  model_name: ''
+  free_type: 永久免费
+  quota: 每月 10 GB 存储、100 万次 A 类操作（写）、1000 万次 B 类操作（读），出网流量永久零费用；免费层只适用于 Standard 存储类，Infrequent
+    Access 不计免费额度。超出后 Standard 存储 $0.015/GB·月、A 类 $4.50/百万次、B 类 $0.36/百万次，具体以官网为准
+  validity: 长期（每月重置）
+  need_credit_card: 是
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（Cloudflare 在大陆访问不稳定）
+  official_url: https://www.cloudflare.com/developer-platform/r2/
+  rule_url: https://developers.cloudflare.com/r2/pricing/
+  remark: 核心卖点：出网流量零费用（S3 每 GB 约 $0.09，R2 为 0），做图床/文件分发最省钱。开通要在控制台走一遍 checkout 添加
+    R2 订阅，需留 PayPal 或银行卡（Visa / Mastercard / Amex）与账单地址，免费层 $0 不会扣钱，但要授权超出部分按月扣款——所以是「不用花钱，但要留卡」。Infrequent
+    Access 存储类另有 $0.01/GB 检索费与 30 天最短存储期。兼容 S3 API，现有代码改个 endpoint 即可。
+  source_id: vendor-infra
+  tags:
+  - 海外服务
+  - 需科学上网
+  - 永久免费
+  - 需绑卡
+  - 零出网费
+  - S3兼容
+- name: Backblaze B2
+  slug: backblaze-b2
+  type: 存储·CDN
+  model_name: ''
+  free_type: 永久免费
+  quota: 前 10 GB 存储永久免费；每月免费出网额度 = 月均存储量的 3 倍（存 10 GB 可免费用 30 GB 出网），经 Cloudflare
+    等 CDN 伙伴回源出网不计流量费。超出 3 倍后按 $0.01/GB，存储超出免费额度按 $6.95/TB/月起。Class A/B/C 请求免费，Class
+    D 每万次 $0.004、每天前 2500 次免费，具体以官网为准
+  validity: 长期（每月按平均存储量重算出网额度）
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（境外服务，大陆访问不稳定）
+  official_url: https://www.backblaze.com/cloud-storage
+  rule_url: https://www.backblaze.com/cloud-storage/pricing
+  remark: 注册只要邮箱、不要求信用卡，这点与 Cloudflare R2 相反（R2 出网永久零费用但要留卡）。注意 $6.95/TB 是存储单价，不是出网单价——出网超额按
+    $0.01/GB 计（约 $10/TB）。Class D 是列表类操作，批量扫文件时留意每天前 2500 次免费额度。适合备份、图床、归档；不适合高频小文件读写与强一致性场景。S3
+    兼容，换 endpoint 即可迁移。
+  source_id: vendor-infra
+  tags:
+  - 海外服务
+  - 需科学上网
+  - 永久免费
+  - 免信用卡
+  - S3兼容
+- name: Supabase
+  slug: supabase
+  type: 后端·数据库
+  model_name: ''
+  free_type: 永久免费
+  quota: 免费版 500 MB Postgres 数据库、1 GB 文件存储、5 万月活用户认证、2 个活跃项目，API 请求不限量，具体额度以官网为准
+  validity: 长期（Free）
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（境外服务，大陆访问不稳定）
+  official_url: https://supabase.com/
+  rule_url: https://supabase.com/pricing
+  remark: 开源 Firebase 替代：Postgres + Auth + Storage + 实时订阅 + Edge Functions 一套齐全。最大坑：免费项目
+    7 天无访问会被暂停（数据不丢，一键唤醒），做演示给别人看很尴尬。存储超 500 MB 会变只读。
+  source_id: vendor-infra
+  tags:
+  - 海外服务
+  - 需科学上网
+  - 永久免费
+  - Postgres
+  - 含认证
+- name: Neon
+  slug: neon
+  type: 后端·数据库
+  model_name: ''
+  free_type: 永久免费
+  quota: 免费版 100 个项目 × 每项目 0.5 GB 存储、每项目每月 100 CU-hours 算力，支持分支（branching），具体额度以官网为准
+  validity: 长期（Free）
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（境外服务，大陆访问不稳定）
+  official_url: https://neon.com/
+  rule_url: https://neon.com/pricing
+  remark: Serverless Postgres，算力 5 分钟空闲即缩到 0，不收费也无「暂停」限制（比 Supabase 宽松）。冷启动约 500 ms。数据库分支功能对多环境开发极友好。与
+    Vercel/Next.js 集成最顺。
+  source_id: vendor-infra
+  tags:
+  - 海外服务
+  - 需科学上网
+  - 永久免费
+  - Postgres
+  - 支持分支
+- name: Turso
+  slug: turso
+  type: 后端·数据库
+  model_name: ''
+  free_type: 永久免费
+  quota: 免费版 5 GB 总存储、每月 5 亿行读 + 1000 万行写、最多 100 个数据库，具体额度以官网为准
+  validity: 长期（Free）
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（境外服务，大陆访问不稳定）
+  official_url: https://turso.tech/
+  rule_url: https://docs.turso.tech/
+  remark: libSQL（SQLite 分支），按「行」计量而非按请求，5 GB 存储是免费档里最宽松的一档。适合「一租户一库」的多租户结构。10 天不活跃会被归档。
+  source_id: vendor-infra
+  tags:
+  - 海外服务
+  - 需科学上网
+  - 永久免费
+  - SQLite
+  - 多租户
+- name: Upstash
+  slug: upstash
+  type: 后端·数据库
+  model_name: ''
+  free_type: 永久免费
+  quota: Redis 免费版每月 50 万次命令、256 MB 存储；另有 QStash（消息队列）免费额度，具体以官网为准
+  validity: 长期（Free）
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（境外服务，大陆访问不稳定）
+  official_url: https://upstash.com/
+  rule_url: https://upstash.com/pricing
+  remark: 按请求计费的 Serverless Redis，免费版限 1 个数据库、50 万命令/月，做缓存和限流够用。QStash 的定时任务/消息队列免费额度比自建
+    cron 省事，与 Vercel 集成一键完成。
+  source_id: vendor-infra
+  tags:
+  - 海外服务
+  - 需科学上网
+  - 永久免费
+  - Redis
+  - Serverless
+- name: MongoDB Atlas
+  slug: mongodb-atlas
+  type: 后端·数据库
+  model_name: ''
+  free_type: 永久免费
+  quota: M0 共享集群 512 MB 存储，永久免费，可在 AWS / Azure / GCP 三云任选区域，具体以官网为准
+  validity: 长期（M0）
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（境外服务，大陆访问不稳定）
+  official_url: https://www.mongodb.com/products/platform/atlas-database
+  rule_url: https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/
+  remark: 免费档唯一的成熟托管 MongoDB，512 MB 跑 CRUD 原型够用。共享集群有噪声邻居问题，超过 100 ops/秒会被限流。30 天不活跃会被暂停。
+  source_id: vendor-infra
+  tags:
+  - 海外服务
+  - 需科学上网
+  - 永久免费
+  - MongoDB
+- name: Cloudflare Vectorize
+  slug: cloudflare-vectorize
+  type: 向量数据库
+  model_name: ''
+  free_type: 每月重置
+  quota: 免费档每月 5000 万次向量维度查询、1000 万维存储（按 dimension 计），具体额度以官网为准
+  validity: 每月重置
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（Cloudflare 在大陆访问不稳定）
+  official_url: https://developers.cloudflare.com/vectorize/
+  rule_url: https://developers.cloudflare.com/vectorize/platform/pricing/
+  remark: 与 Workers AI 配套做 RAG 最短路径：生成 embedding + 存向量 + 检索全在 CF 边缘完成，不用自己搭库。计量单位是「维度」不是「向量条数」，算额度时注意换算。
+  source_id: vendor-infra
+  tags:
+  - 海外服务
+  - 需科学上网
+  - 每月免费
+  - RAG检索
+  - 边缘计算
+- name: Qdrant Cloud
+  slug: qdrant-cloud
+  type: 向量数据库
+  model_name: ''
+  free_type: 永久免费
+  quota: 免费版 1 GB 集群存储、支持多 collection，具体额度以官网为准
+  validity: 长期（Free）
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（境外服务，大陆访问不稳定）
+  official_url: https://cloud.qdrant.io/
+  rule_url: https://qdrant.tech/documentation/cloud/
+  remark: 开源向量库的商业托管版，1 GB 免费额度在同类里偏大方，且支持完整 API（不是阉割版）。开源版可自托管，从免费云迁到自建很方便。
+  source_id: vendor-infra
+  tags:
+  - 海外服务
+  - 需科学上网
+  - 永久免费
+  - 开源可自托管
+- name: 腾讯云 文字识别 OCR
+  slug: tencent-ocr
+  type: AI推理工具
+  model_name: 通用印刷体 / 卡证 / 票据 / 表格识别
+  free_type: 每月重置
+  quota: 每月 1000 次免费调用（通用文字识别、卡证、票据等基础接口共享同一资源包，每月 1 号发放、当月有效），具体以官网为准
+  validity: 每月重置、月底清零
+  need_credit_card: 否
+  need_realname: 是
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://cloud.tencent.com/product/ocr
+  rule_url: https://cloud.tencent.com/document/product/866/17619
+  remark: 与百度 OCR 同档（都是 1000 次/月），差别在于腾讯的多个基础接口共享同一份额度，接口开得多也不会叠加。账号 1 年不用 OCR 会暂停发放，重新使用两分钟内自动恢复。部分高阶接口（发票核验、多模态文档抽取）首次开通另送独立额度。
+  source_id: vendor-cn-cloud
+  tags:
+  - 国内可访问
+  - 需实名
+  - 每月免费
+- name: Pollinations.AI
+  slug: pollinations-ai
+  type: AI推理工具
+  model_name: FLUX / Turbo 等文生图模型
+  free_type: 永久免费
+  quota: 提供免费图像生成 API，无需注册、无需 API Key，直接 GET 一个 URL 就能出图，具体限速以官网为准
+  validity: 长期（开源项目）
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（境外服务，大陆访问不稳定）
+  official_url: https://pollinations.ai/
+  rule_url: https://github.com/pollinations/pollinations
+  remark: 最省事的免费生图：把 prompt 拼进 URL 就返回图片，适合做 demo、占位图、批量生成。开源可自建。免费公共实例有速率限制且不保证可用性，正式产品不要依赖。
+  source_id: vendor-global-llm
+  tags:
+  - 海外服务
+  - 需科学上网
+  - 永久免费
+  - 文生图
+  - 无Key
+- name: ElevenLabs
+  slug: elevenlabs
+  type: AI推理工具
+  model_name: Eleven Multilingual v2 / Turbo / Flash
+  free_type: 每月重置
+  quota: 免费版每月约 1 万字符 TTS 额度（约 10 分钟语音），需署名、非商用，具体以官网为准
+  validity: 每月重置
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（境外服务，大陆不可直连）
+  official_url: https://elevenlabs.io/
+  rule_url: https://elevenlabs.io/pricing
+  remark: 音色自然度仍是第一梯队，中文效果也不错。免费档硬性要求「注明来源 + 非商用」，商用必须付费，否则违反条款。1 万字符大约 10 分钟音频，做
+    Demo 够、做长内容不够。
+  source_id: vendor-global-llm
+  tags:
+  - 海外服务
+  - 需科学上网
+  - 每月免费
+  - 语音合成
+  - 非商用
+- name: Replicate
+  slug: replicate
+  type: AI推理工具
+  model_name: FLUX / SDXL / Whisper / Llama 等数千个开源模型
+  free_type: 新用户一次性
+  quota: 新账号赠送试用额度（部分渠道报 $500，实际以官网注册页为准），按秒计费消耗，具体以官网为准
+  validity: 额度有效期以官网为准
+  need_credit_card: 以官网为准
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（境外服务，大陆不可直连）
+  official_url: https://replicate.com/
+  rule_url: https://replicate.com/pricing
+  remark: 上千个开源模型一站式跑（生图/语音/视频/微调都有），按运行秒数计费，用 cog 打包自有模型。第三方站点对赠送额度的说法差别很大（$500 /
+    小额），注册前先看官网实际数字，不要按传说额度做预算。
+  source_id: vendor-global-llm
+  tags:
+  - 海外服务
+  - 需科学上网
+  - 试用额度
+  - 多模型
+- name: Hugging Face Inference
+  slug: huggingface-inference
+  type: AI推理工具
+  model_name: Llama / Qwen / Mistral / Whisper / Stable Diffusion 等
+  free_type: 每月重置
+  quota: ⚠️ 官方定价文档当前标注 Free Users 月度 credits 为 None：免费账号需购买 credits 或升级 PRO（$2/月）才能使用
+    Inference Providers，原「每月 $0.10 免费额度」已不成立，具体以官网为准
+  validity: 免费账号已无月度免费额度；PRO/Team/Enterprise 每月发放 credits
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 国内可直连（huggingface.co 大陆访问不稳定，镜像站 hf-mirror.com 可下载模型）
+  official_url: https://huggingface.co/
+  rule_url: https://huggingface.co/docs/inference-providers/pricing
+  remark: ⚠️ 2026-11 复核：官方 Inference Providers 定价文档写明「Free users can use Inference
+    Providers by purchasing credits, or by upgrading to PRO」，表格中 Free Users 的 Monthly
+    Credits 为 None、Extra usage 为 yes (credits purchase required)。按用户拍板保留条目并如实说明。真正免费的部分在别的条目：Hugging
+    Face Spaces（ZeroGPU 每日免费 GPU 分钟）、模型/数据集下载；本条目原先的「免费推理额度」主张已不成立。第三方对 $0.10 与 None
+    反复改口，一律以官方当前页为准。
+  source_id: vendor-global-llm
+  tags:
+  - 国内可访问
+  - 模型社区
+  - 需购额度
+  - 政策已变更
+- name: Groq Cloud
+  slug: groq-cloud
+  type: 大模型API
+  model_name: GPT-OSS-120B / 20B、Qwen3.8-27B、Whisper、Orpheus TTS
+  free_type: 每日重置
+  quota: 免费档按模型限速：主流量本模型 30 RPM / 1000 次/天 / 8000 tokens/分钟 / 20 万 tokens/天；Whisper
+    20 RPM、2000 次/天（7200 音频秒/小时）；Orpheus TTS 10 RPM、100 次/天，具体数值以官网为准
+  validity: 长期（免费档不消耗金额，只受速率限制）
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 需要特殊网络（境外服务，大陆不可直连，需自备网络环境）
+  official_url: https://console.groq.com/
+  rule_url: https://console.groq.com/docs/rate-limits
+  remark: 免费档不需要信用卡；限速按「组织」而非按 key 计算，多开 key 不叠加额度。8K tokens/分钟的 TPM 通常比请求数更早触顶。Llama
+    系列已于 2026-08 移出免费档。以 LPU 推理速度著称（数百 tokens/秒）。
+  source_id: vendor-global-llm
+  tags:
+  - 海外服务
+  - 需科学上网
+  - OpenAI兼容
+  - 每日免费
+  - 极速推理
+- name: Cerebras Cloud
+  slug: cerebras-cloud
+  type: 大模型API
+  model_name: gpt-oss-120b / qwen-3.8-27b 等开源模型
+  free_type: 新用户一次性
+  quota: 添加经验证的有效支付方式后发放一次性 $5 赠金（promotional credit）；Free Trial 限速约 5 RPM、TPD 100
+    万 tokens（这是速率上限，不是每日重置的免费额度），具体数值以官网为准
+  validity: 赠金激活后 30 天过期；用完或过期且未另购 PayGo credits，API 与 Playground 会暂停
+  need_credit_card: 是
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 需要特殊网络（境外服务，大陆不可直连）
+  official_url: https://cloud.cerebras.ai/
+  rule_url: https://inference-docs.cerebras.ai/support/rate-limits
+  remark: ⚠️ 2026-11 复核修正：官方定价页与限速文档明确「Add a valid payment method to receive a one-time
+    $5 promotional credit」「Cerebras doesn't currently offer a no-cost tier that renews
+    automatically」，此前标注的每日重置 / 免信用卡 / 长期免费均已失效。官方措辞是 payment method（有效支付方式），本站按「需绑卡」口径标记以便筛选；领取时不扣费、也不会自动转付费（You
+    will not be charged or automatically enrolled in paid usage）。晶圆级芯片推理速度很快，但只适合
+    30 天内做基准测试。
+  source_id: vendor-global-llm
+  tags:
+  - 海外服务
+  - 需科学上网
+  - OpenAI兼容
+  - 需绑卡
+  - 一次性额度
+- name: Mistral La Plateforme
+  slug: mistral-platform
+  type: 大模型API
+  model_name: Mistral Large 3 / Small 3.1 / Ministral、Codestral
+  free_type: 永久免费
+  quota: 2026-11 起免费套餐不再提供 API 访问，须升级付费套餐（Pro 等）才能生成 API 密钥并调用；原 Experiment 免费档的限速额度已取消。
+  validity: 2026-11 起免费档停发 API，需付费套餐
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 需要特殊网络（法国服务，大陆不可直连）
+  official_url: https://console.mistral.ai/
+  rule_url: https://docs.mistral.ai/getting-started/models/
+  remark: ⚠️ 2026-11 起重大变更：免费套餐（Free plan）已不再发放 API 密钥，控制台「New key」按钮置灰，必须升级付费套餐才能激活
+    API 密钥并调用 API（官方提示：Your organization is on the Free plan. Upgrade to activate
+    your API keys and access the full API）。Codestral 对代码补全友好；模型权重在 Hugging Face 可下载，可本地部署。
+  source_id: vendor-global-llm
+  tags:
+  - 海外服务
+  - 需科学上网
+  - OpenAI兼容
+  - 永久免费
+- name: Cohere
+  slug: cohere
+  type: 大模型API
+  model_name: Command A / Command R+ / Embed / Rerank
+  free_type: 每月重置
+  quota: Trial key 免费：约 20 RPM、每月 1000 次调用，覆盖 Chat / Embed / Rerank，具体数值以官网为准
+  validity: 每月重置
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（境外服务，大陆不可直连）
+  official_url: https://dashboard.cohere.com/
+  rule_url: https://docs.cohere.com/docs/rate-limits
+  remark: Trial key 明确标注「仅限非商业用途」，上线产品前需换成 Production key。Rerank 是同类免费档里少见的强项，做 RAG
+    检索重排很实用。不兼容 OpenAI 协议，需用官方 SDK。
+  source_id: vendor-global-llm
+  tags:
+  - 海外服务
+  - 需科学上网
+  - 每月免费
+  - RAG检索
+- name: NVIDIA NIM
+  slug: nvidia-nim
+  type: 大模型API
+  model_name: Llama 3.3 70B、Mistral Large、Qwen3 235B、Nemotron 等
+  free_type: 每月重置
+  quota: 个人开发者免费 1000 credits（约可调用 4000 次推理请求，按模型大小折算），另有每分钟约 40 RPM 限制，具体数值以官网为准
+  validity: credits 有效期以官网为准
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 需要特殊网络（境外服务，大陆不可直连）
+  official_url: https://build.nvidia.com/
+  rule_url: https://docs.api.nvidia.com/nim/
+  remark: 按 credits 计费而非按天重置，大模型消耗更快；NIM 的价值在于同一套 OpenAI 兼容接口能切到很多开源模型，适合横向对比。
+  source_id: vendor-global-llm
+  tags:
+  - 海外服务
+  - 需科学上网
+  - OpenAI兼容
+  - 多模型聚合
+- name: Cloudflare Workers AI
+  slug: cloudflare-workers-ai
+  type: 大模型API
+  model_name: Llama 3.3 70B、QwQ 32B、Mistral、Whisper、FLUX 生图等
+  free_type: 每日重置
+  quota: 免费档每天 10,000 neurons（AI 计算单位）额度，文本/语音/图像模型共用，具体折算以官网为准
+  validity: 每日 00:00 UTC 重置
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（Cloudflare 在大陆访问不稳定）
+  official_url: https://developers.cloudflare.com/workers-ai/
+  rule_url: https://developers.cloudflare.com/workers-ai/platform/pricing/
+  remark: 按 neuron 计量，文本模型消耗慢、生图/语音消耗快。必须部署在 Worker 里调用（无独立公网端点），适合已经用 CF 全家桶的项目。若已在
+    CF 上托管站点，这是零成本接入 AI 的最短路径。
+  source_id: vendor-global-llm
+  tags:
+  - 海外服务
+  - 需科学上网
+  - 每日免费
+  - 边缘计算
+- name: 讯飞星火 Spark Lite
+  slug: xfyun-spark-lite
+  type: 大模型API
+  model_name: Spark Lite / Spark Pro / Spark Max
+  free_type: 永久免费
+  quota: Spark Lite 永久免费、不限 token 总量（有 QPS 限制）；新用户另有 Spark Pro/Max 若干万 tokens 体验包，具体数值以官网为准
+  validity: Lite 长期；体验包以官网为准
+  need_credit_card: 否
+  need_realname: 是
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://xinghuo.xfyun.cn/sparkapi
+  rule_url: https://www.xfyun.cn/doc/spark/Web.html
+  remark: Lite 免费但限 QPS，高并发需付费升档；不支持 OpenAI 协议，要用讯飞自己的 WebSocket / HTTP 接口，接入成本比 OpenAI
+    兼容平台高。需实名。
+  source_id: vendor-cn-llm
+  tags:
+  - 国内可访问
+  - 需实名
+  - 永久免费
+- name: 国家超算互联网
+  slug: scnet-ai
+  type: 大模型API
+  model_name: DeepSeek-V4-Flash 等国产开源模型
+  free_type: 限时免费
+  quota: DeepSeek-V4-Flash 邀测期最高赠送 6000 万 tokens（90 天有效），具体数值与活动状态以官网为准
+  validity: 活动期 / 90 天
+  need_credit_card: 否
+  need_realname: 是
+  openai_compatible: 是
+  access_note: 国内可直连
+  official_url: https://www.scnet.cn/
+  rule_url: https://www.scnet.cn/ui/mall/
+  remark: 国家队算力平台，额度给得大方但属邀测活动、随时可能结束或调整；需实名。适合短期大用量实验，不适合长期依赖。
+  source_id: vendor-cn-llm
+  tags:
+  - 国内可访问
+  - 需实名
+  - 限时活动
+  - 国家队
+- name: 通义灵码（Qoder CN）
+  slug: tongyi-lingma
+  type: AI编程助手
+  model_name: 通义千问 Qwen 系列
+  free_type: 永久免费
+  quota: 个人基础版免费、不限次数（功能较 Pro 受限，如部分智能体/企业知识库不可用），具体权益以官网为准
+  validity: 长期（个人版）
+  need_credit_card: 否
+  need_realname: 是
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://lingma.aliyun.com/
+  rule_url: https://help.aliyun.com/zh/lingma/
+  remark: VS Code / JetBrains 双插件，Java / Go 场景优化好，国内市占率最高。正在品牌升级为 Qoder CN，看到两个名字是同一产品。需阿里云账号实名。
+  source_id: vendor-cn-llm
+  tags:
+  - 国内可访问
+  - 需实名
+  - 永久免费
+  - IDE插件
+- name: 腾讯云 CodeBuddy
+  slug: tencent-codebuddy
+  type: AI编程助手
+  model_name: 混元 / DeepSeek / Claude 等多模型可切
+  free_type: 每月重置
+  quota: 个人体验版每月 500 credits（有频率限制），Pro 版 58 元/月含 2000 credits，具体数值以官网为准
+  validity: 每月重置
+  need_credit_card: 否
+  need_realname: 是
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://copilot.tencent.com/
+  rule_url: https://cloud.tencent.com/document/product/1749
+  remark: 最大特色是与微信开发者工具深度集成，小程序原生语法生成准；SPEC 规范驱动模式对团队协作友好。支持多模型切换是国产工具里少见的。500 credits
+    跑重度 Agent 会比较快见底。
+  source_id: vendor-cn-llm
+  tags:
+  - 国内可访问
+  - 需实名
+  - 每月免费
+  - 小程序开发
+- name: Trae（字节跳动）
+  slug: trae-ide
+  type: AI编程助手
+  model_name: Doubao、DeepSeek（国内版）；Claude、GPT-4o（国际版）
+  free_type: 永久免费
+  quota: 国内版个人完全免费、每月约 1000 万 tokens，无功能阉割；国际版 $12/月起，具体以官网为准
+  validity: 长期（国内版）
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 国内可直连（国内版）
+  official_url: https://www.trae.cn/
+  rule_url: https://docs.trae.ai/
+  remark: 基于 VS Code 架构的 AI 原生 IDE，Builder（生成整个项目）/ SOLO（全自动开发）两种模式，是国内免费档里 Agent
+    能力最强的之一。有 JetBrains 插件版（Ctrl+U 唤起），不换 IDE 也能用。注意国内版与国际版是两套模型和计价。
+  source_id: vendor-cn-llm
+  tags:
+  - 国内可访问
+  - 永久免费
+  - AI原生IDE
+  - Agent
+- name: 文心快码 Comate（百度）
+  slug: baidu-comate
+  type: AI编程助手
+  model_name: 文心大模型 ERNIE + Zulu 智能体
+  free_type: 永久免费
+  quota: 个人版免费、不限次数（专业版 59 元/月起），具体权益以官网为准
+  validity: 长期（个人版）
+  need_credit_card: 否
+  need_realname: 是
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://comate.baidu.com/
+  rule_url: https://comate.baidu.com/zh/pricing
+  remark: C++ 生成质量在国内工具中口碑较好，政企/金融场景支持私有化部署（个人版用不到）。不支持自选模型，绑定文心系。需百度账号实名。
+  source_id: vendor-cn-llm
+  tags:
+  - 国内可访问
+  - 需实名
+  - 永久免费
+  - IDE插件
+- name: CodeGeeX（智谱 AI）
+  slug: codegeex
+  type: AI编程助手
+  model_name: CodeGeeX-4（自研 130 亿参数）
+  free_type: 永久免费
+  quota: 个人版完全免费且为全功能（非阉割版），支持 300+ 编程语言；开源版可本地部署、无调用限制，具体以官网为准
+  validity: 长期
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://codegeex.cn/
+  rule_url: https://codegeex.cn/docs
+  remark: 少见的「免费版即全功能 + 完全开源可私有化」组合，数据敏感或有内网要求的团队首选。代码翻译、自动注释、代码审查齐全。能力上限不如 Trae/通义灵码，但可控性最强。
+  source_id: vendor-cn-llm
+  tags:
+  - 国内可访问
+  - 永久免费
+  - 开源
+  - 可私有化部署
+- name: 华为云 CodeArts Snap
+  slug: huawei-codearts-snap
+  type: AI编程助手
+  model_name: 盘古 + 华为云 CodeArts 系列模型
+  free_type: 永久免费
+  quota: 个人体验版免费（功能与额度受限），专业版/企业版按席位收费，具体权益以官网为准
+  validity: 长期（体验版）
+  need_credit_card: 否
+  need_realname: 是
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://www.huaweicloud.com/product/codearts.html
+  rule_url: https://support.huaweicloud.com/productdesc-codeartssnap/codeartsdoer_pd_0001.html
+  remark: 对 Java / C++ / 鸿蒙（ArkTS）开发优化明显，DevOps 一体化程度高。项目本来就在华为云上的话最省事，否则优势不明显。需华为云实名。
+  source_id: vendor-cn-llm
+  tags:
+  - 国内可访问
+  - 需实名
+  - 永久免费
+  - IDE插件
+- name: 讯飞 iFlyCode
+  slug: xfyun-iflycode
+  type: AI编程助手
+  model_name: 星火大模型
+  free_type: 永久免费
+  quota: 个人版免费（有调用次数/频率限制），企业版按席位收费，具体权益以官网为准
+  validity: 长期（个人版）
+  need_credit_card: 否
+  need_realname: 是
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://www.xfyun.cn/services/iflycode
+  rule_url: https://www.xfyun.cn/doc/spark/Web.html
+  remark: 卖点是对中文指令的理解，中文注释/需求描述转代码相对顺手。生态和插件完善度不如通义灵码、Trae，属备选。需实名。
+  source_id: vendor-cn-llm
+  tags:
+  - 国内可访问
+  - 需实名
+  - 永久免费
+  - IDE插件
+- name: GitHub Copilot Free
+  slug: github-copilot-free
+  type: AI编程助手
+  model_name: 自动选择（含 GPT / Claude 系列）
+  free_type: 每月重置
+  quota: 免费档每月 2,000 次代码补全 + 50 次对话请求，模型由 GitHub 自动选择（以官网为准）
+  validity: 每月重置
+  need_credit_card: 否
+  need_realname: 是
+  openai_compatible: 否
+  access_note: 需要特殊网络（GitHub 在国内可访问，但 Copilot 服务端需海外网络较稳）
+  official_url: https://github.com/features/copilot
+  rule_url: https://docs.github.com/en/copilot/about-github-copilot/plans-for-github-copilot
+  remark: 免费档不能自选模型，只有 Auto；2,000 次补全对活跃开发者约 4~10 个工作日用完。学生认证可免费用 Pro。
+  source_id: public-apis
+  tags:
+  - 代码补全
+  - 每月重置
+  - 学生免费
+- name: Kilo Code
+  slug: kilo-code
+  type: AI编程助手
+  model_name: 免费路由池（Nemotron / MiniMax / 混元等）
+  free_type: 永久免费
+  quota: 内置 Auto Free 路由，自动把请求转到当前可用的免费模型，无需自备 API Key、无需信用卡（以官网为准）
+  validity: 长期有效，免费模型池随官方调整
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（免费模型走海外网关）
+  official_url: https://kilocode.ai/
+  rule_url: https://kilocode.ai/docs
+  remark: VS Code / JetBrains / CLI / 云端都能用；免费模型列表实时变动，今天能用的明天可能下架，适合尝鲜不适合当生产依赖。
+  source_id: cn-juejin
+  tags:
+  - 开源Agent
+  - 免Key
+  - 多模型
+- name: OpenCode
+  slug: opencode
+  type: AI编程助手
+  model_name: OpenCode Zen 免费模型池
+  free_type: 永久免费
+  quota: 开源终端 Agent，自带 Zen 免费模型（DeepSeek Flash、MiMo、Nemotron 等），装完即可用、无需 API Key（以官网为准）
+  validity: 长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（Zen 免费模型走海外网关）
+  official_url: https://opencode.ai/
+  rule_url: https://opencode.ai/docs
+  remark: 终端派 Agent，开源可审计；免费模型池与 Kilo 类似，随官方调整。适合想全程在命令行里干活的人。
+  source_id: cn-juejin
+  tags:
+  - 终端Agent
+  - 开源
+  - 免Key
+- name: CloudConvert
+  slug: cloudconvert
+  type: 免费API
+  model_name: 文件格式转换（200+ 格式）
+  free_type: 每日重置
+  quota: 免费档每天 25 次转换，单文件最大 1 GB，支持 200+ 格式与 REST API（以官网为准）
+  validity: 每日重置
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 国内可直连（网页可直接访问，API 稳定性偶有波动）
+  official_url: https://cloudconvert.com/
+  rule_url: https://cloudconvert.com/api/v2
+  remark: 文档/音视频/电子书转换里格式覆盖最全的一家；API 按「转换分钟」计费，免费 25 次是每天重置而非每月。
+  source_id: public-apis
+  tags:
+  - 文件转换
+  - 每日重置
+  - 有API
+- name: iLovePDF API
+  slug: ilovepdf-api
+  type: 免费API
+  model_name: PDF 处理（合并/拆分/OCR/转换）
+  free_type: 每月重置
+  quota: 免费档每月 250 个文档，支持合并、拆分、压缩、Office 互转与 OCR（以官网为准）
+  validity: 每月重置
+  need_credit_card: 以官网为准
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 国内可直连（网页端长期可访问）
+  official_url: https://www.ilovepdf.com/
+  rule_url: https://developer.ilovepdf.com/
+  remark: 每月 250 个文档对个人项目够用；PDF 转 Markdown 对喂 LLM 很实用，这是它相较同类的新增能力。
+  source_id: public-apis
+  tags:
+  - PDF处理
+  - OCR
+  - 每月重置
+- name: Pexels API
+  slug: pexels-api
+  type: 免费API
+  model_name: 免费图库（照片 + 视频）
+  free_type: 永久免费
+  quota: 免费 API Key 默认每小时 200 次、每月 20,000 次请求，可商用免署名；在应用内标注来源可申请提额（以官网为准）
+  validity: 长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 国内可直连（api.pexels.com 可访问）
+  official_url: https://www.pexels.com/api/
+  rule_url: https://help.pexels.com/hc/en-us/articles/47677890260761
+  remark: 完全免费且允许商用，是配图/占位图最省事的来源；官方明令禁止用 API 复刻 Pexels 自身功能（如做壁纸 App），注意合规。
+  source_id: public-apis
+  tags:
+  - 免费图库
+  - 可商用
+  - 免署名
+- name: Vector Express
+  slug: vector-express
+  type: 免费API
+  model_name: 矢量图格式转换
+  free_type: 永久免费
+  quota: 免 API Key 即可调用矢量文件转换接口（SVG/EPS/PDF/AI 等互转），无公开调用上限（以官网为准）
+  validity: 长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 国内可直连（实测可访问）
+  official_url: https://vector.express/
+  rule_url: https://vector.express/
+  remark: 小众但实用：设计稿批量转格式不用装 Illustrator；无 SLA，别放在关键链路。
+  source_id: public-apis
+  tags:
+  - 矢量转换
+  - 免Key
+- name: Appwrite Cloud
+  slug: appwrite-cloud
+  type: 后端·数据库
+  model_name: 数据库 / 认证 / 存储 / 函数
+  free_type: 永久免费
+  quota: 免费档含 5 GB 带宽、2 GB 存储、75 万次函数执行、75,000 MAU，1 个免费项目（以官网为准）
+  validity: 长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（Cloud 版海外节点；亦可自托管）
+  official_url: https://appwrite.io/
+  rule_url: https://appwrite.io/pricing
+  remark: 开源 BaaS（BSD-3），免费档额度在同业里偏大；超限后项目会被冻结而非自动扣费，这点比 Supabase 温和。可 Docker 自托管。
+  source_id: free-for-dev
+  tags:
+  - 开源BaaS
+  - 可自托管
+  - 认证
+- name: Convex
+  slug: convex
+  type: 后端·数据库
+  model_name: 响应式文档数据库 + TypeScript 函数
+  free_type: 每月重置
+  quota: 免费档每月 100 万次函数调用、0.5 GB 数据库存储，超出按 $2.20/百万次计费（以官网为准）
+  validity: 每月重置
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务，可自托管）
+  official_url: https://www.convex.dev/
+  rule_url: https://docs.convex.dev/
+  remark: 端到端 TypeScript、客户端可订阅查询，实时协作类应用省掉大量胶水代码；数据模型是自有文档库，迁出成本高于 Postgres 系。
+  source_id: free-for-dev
+  tags:
+  - 实时数据库
+  - TypeScript
+  - 可自托管
+- name: Firebase Spark
+  slug: firebase-spark
+  type: 后端·数据库
+  model_name: Firestore / Auth / Hosting
+  free_type: 每月重置
+  quota: Spark 免费档：Firestore 1 GiB 存储、每天 5 万次读 / 2 万次写、认证 5 万 MAU、Hosting 10 GB 存储（以官网为准）
+  validity: 每月重置
+  need_credit_card: 否
+  need_realname: 是
+  openai_compatible: 否
+  access_note: 需要特殊网络（Firebase 控制台与后端需海外网络）
+  official_url: https://firebase.google.com/
+  rule_url: https://firebase.google.com/docs/firestore/quotas
+  remark: Spark 不含 Cloud Functions / Cloud Storage，这两项必须升 Blaze（绑卡）才能用，很多教程没讲清；超配额时该产品会被直接停到月底。
+  source_id: free-for-dev
+  tags:
+  - 移动端后端
+  - 实时同步
+  - 需绑卡才完整
+- name: Railway
+  slug: railway
+  type: 云服务器·容器
+  model_name: 应用托管 / 托管数据库
+  free_type: 新用户一次性
+  quota: 新账号一次性 $5 额度（30 天），之后 Free 档每月赠 $1 不结转额度，限 1 项目 3 服务，每服务 0.5 GB 内存（以官网为准）
+  validity: 首月 $5，之后每月 $1
+  need_credit_card: 以官网为准
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://railway.com/
+  rule_url: https://docs.railway.com/reference/pricing
+  remark: 严格说已不是「永久免费」，$1/月只够跑一个极小服务；部署体验是同类最好，适合做 Demo，长期跑要转 $5/月 Hobby。
+  source_id: free-for-dev
+  tags:
+  - 应用托管
+  - 按量计费
+  - 额度很小
+- name: Koyeb
+  slug: koyeb
+  type: 云服务器·容器
+  model_name: 免费 Nano 实例
+  free_type: 永久免费
+  quota: 1 个免费 Web 服务（512 MB / 0.1 vCPU，法兰克福或华盛顿）+ 1 个免费数据库（1 GB，每月 5 小时活跃时间），闲置 1
+    小时后 scale-to-zero（以官网为准）
+  validity: 长期有效
+  need_credit_card: 否
+  need_realname: 是
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://www.koyeb.com/
+  rule_url: https://www.koyeb.com/docs
+  remark: 2026-02 起必须绑卡（$29 预授权冻结）才能开免费实例，注册默认落在 $29/月 Pro 上，务必自己切回免费；免费数据库只有 5 小时活跃时间。
+  source_id: free-for-dev
+  tags:
+  - 容器托管
+  - 需绑卡
+  - 缩容到零
+- name: Zeabur
+  slug: zeabur
+  type: 云服务器·容器
+  model_name: 应用托管（中国大陆访问友好）
+  free_type: 每月重置
+  quota: 免费开发者计划每月赠 $5 使用额度，超额停服不扣费，无需信用卡（以官网为准）
+  validity: 每月重置
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 国内可直连（节点含香港/新加坡，大陆访问较快）
+  official_url: https://zeabur.com/
+  rule_url: https://zeabur.com/docs
+  remark: 同类里少见的「国内访问速度可用」选项，$5/月额度够跑一两个小服务；免费档不会休眠，比 Render 体验好。
+  source_id: free-for-dev
+  tags:
+  - 容器托管
+  - 每月重置
+  - 国内速度快
+- name: Deepgram
+  slug: deepgram
+  type: AI推理工具
+  model_name: Nova 语音识别 / Aura 语音合成
+  free_type: 新用户一次性
+  quota: 注册赠 $200 额度且不过期、无需信用卡；按 Nova 转写价折算约 4.6 万分钟语音转写，或约 660 万字符 TTS（以官网为准）
+  validity: 不过期，用完为止
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://deepgram.com/
+  rule_url: https://developers.deepgram.com/docs/models-languages-overview
+  remark: 语音类里最实在的额度，$200 足够把整个 STT 链路验证完；免费账号每分钟只能新建 5 路流式连接。
+  source_id: public-apis
+  tags:
+  - 语音识别
+  - 语音合成
+  - 海量赠送
+- name: AssemblyAI
+  slug: assemblyai
+  type: AI推理工具
+  model_name: Universal-2 / Universal-3.5 Pro
+  free_type: 新用户一次性
+  quota: 注册赠 $50 额度，无需信用卡；按 Universal-2 每小时 $0.15 折算约 330 小时转写（以官网为准）
+  validity: 赠额用完为止
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://www.assemblyai.com/
+  rule_url: https://www.assemblyai.com/docs
+  remark: 说话人分离（diarization）和情感分析开箱可用；立体声按双声道计费，成本翻倍，提前降混成单声道。
+  source_id: public-apis
+  tags:
+  - 语音识别
+  - 说话人分离
+- name: Google Cloud Text-to-Speech
+  slug: google-cloud-tts
+  type: AI推理工具
+  model_name: Standard / WaveNet / Neural2 / Chirp 3 HD
+  free_type: 每月重置
+  quota: 每月免费 400 万字符（Standard 与 WaveNet 各 400 万），Neural2 与 Chirp 3 HD 各 100 万字符；需先开通结算账号（以官网为准）
+  validity: 每月重置
+  need_credit_card: 以官网为准
+  need_realname: 是
+  openai_compatible: 否
+  access_note: 需要特殊网络（Google Cloud 需海外网络与结算账号）
+  official_url: https://cloud.google.com/text-to-speech
+  rule_url: https://cloud.google.com/text-to-speech/pricing
+  remark: 免费额度在各大厂 TTS 里最宽，但必须绑卡开通结算，超额会自动扣费；务必先设预算告警。
+  source_id: public-apis
+  tags:
+  - 语音合成
+  - 大厂免费档
+  - 需绑卡
+- name: Azure AI Speech
+  slug: azure-ai-speech
+  type: AI推理工具
+  model_name: Neural TTS / 实时语音识别
+  free_type: 每月重置
+  quota: F0 免费层每月 50 万字符神经网络语音合成，外加 5 小时实时语音转写（不支持批量转写，以官网为准）
+  validity: 每月重置
+  need_credit_card: 否
+  need_realname: 是
+  openai_compatible: 否
+  access_note: 需要特殊网络（Azure 国际版需海外网络；Azure 中国区为独立运营、定价不同）
+  official_url: https://azure.microsoft.com/en-us/products/ai-services/ai-speech
+  rule_url: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/speech-services/
+  remark: 50 万字符/月是「持续免费」而非总量赠额，做长期小流量播报很合适；F0 层不支持批量转写。
+  source_id: public-apis
+  tags:
+  - 语音合成
+  - 语音识别
+  - 每月重置
+- name: IBM Watson Text to Speech
+  slug: ibm-watson-tts
+  type: AI推理工具
+  model_name: Watson TTS Lite
+  free_type: 每月重置
+  quota: Lite 免费层每月 1 万字符语音合成，超出按每千字符约 $0.02 计费（以官网为准）
+  validity: 每月重置
+  need_credit_card: 以官网为准
+  need_realname: 是
+  openai_compatible: 否
+  access_note: 需要特殊网络（IBM Cloud 海外区域）
+  official_url: https://www.ibm.com/products/text-to-speech
+  rule_url: https://cloud.ibm.com/docs/text-to-speech
+  remark: 1 万字符约 10 分钟音频，只够试音；真正价值是支持私有化部署（Cloud Pak for Data），合规场景少见的选项。
+  source_id: public-apis
+  tags:
+  - 语音合成
+  - 可私有化部署
+- name: OCR.Space
+  slug: ocr-space
+  type: AI推理工具
+  model_name: OCR Engine 2 / Engine 3
+  free_type: 每月重置
+  quota: 免费层每月 25,000 次请求（每 IP 每天 500 次），单文件 1 MB、PDF 最多 3 页；Engine 3 每月另限 1000 页（以官网为准）
+  validity: 每月重置
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 国内可直连（实测可访问，偶有波动）
+  official_url: https://ocr.space/ocrapi
+  rule_url: https://ocr.space/ocrapi/freekey
+  remark: 每月 2.5 万次是 OCR 类免费额度里的天花板，支持 200+ 语言与表格识别；免费档单个 PDF 只能 3 页，长文档要客户端先拆分。
+  source_id: public-apis
+  tags:
+  - OCR
+  - 表格识别
+  - 每月重置
+- name: Clarifai
+  slug: clarifai
+  type: AI推理工具
+  model_name: 通用图像识别 / 自定义模型
+  free_type: 每月重置
+  quota: Community 免费层每月 1,000 次操作、1 个应用，可用视觉/文本/生成类模型（以官网为准）
+  validity: 每月重置
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://www.clarifai.com/
+  rule_url: https://docs.clarifai.com/
+  remark: 1,000 次操作/月只够 Demo；优势是同一套 API 覆盖图像分类、检测、嵌入与生成，换模型不用重写。
+  source_id: public-apis
+  tags:
+  - 图像识别
+  - 内容审核
+- name: Imagga
+  slug: imagga
+  type: AI推理工具
+  model_name: Tagging / Categorization / NSFW
+  free_type: 每月重置
+  quota: 免费层每月 100 次请求，用于图像自动打标、分类与视觉搜索（以官网为准）
+  validity: 每月重置
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://imagga.com/
+  rule_url: https://docs.imagga.com/
+  remark: 每月 100 次太紧，只够验证接口是否通；真要跑量必须上付费档，别指望免费层。
+  source_id: public-apis
+  tags:
+  - 图像打标
+  - 视觉搜索
+- name: LibreTranslate
+  slug: libretranslate
+  type: AI推理工具
+  model_name: Argos Translate 本地模型
+  free_type: 永久免费
+  quota: 开源自托管（AGPL-3.0）不限次数、可完全离线；公共实例当前需 API Key，官方托管 API 约 $29/月起（以官网为准）
+  validity: 长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 国内可直连（自托管部署后无网络限制）
+  official_url: https://libretranslate.com/
+  rule_url: https://github.com/LibreTranslate/LibreTranslate
+  remark: 唯一「彻底不看额度」的翻译方案——自己 Docker 起一个，文本不出内网；代价是质量不如谷歌/DeepL，小语种尤其明显。
+  source_id: public-apis
+  tags:
+  - 翻译
+  - 开源自托管
+  - 可离线
+- name: Detect Language
+  slug: detect-language
+  type: AI推理工具
+  model_name: 语言检测
+  free_type: 每月重置
+  quota: 免费层每月 1,000 次语言检测请求，无需信用卡（以官网为准）
+  validity: 每月重置
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://detectlanguage.com/
+  rule_url: https://detectlanguage.com/documentation
+  remark: 单一能力工具，只做语言识别；如果只是判中英文，本地用 fastText 更省事。
+  source_id: public-apis
+  tags:
+  - 语言检测
+  - 文本处理
+- name: DeepAI
+  slug: deepai
+  type: AI推理工具
+  model_name: 文生图 / 图像处理 / 文本生成
+  free_type: 新用户一次性
+  quota: 注册赠送少量试用额度，可调用文生图、图像超分、文本生成等接口（以官网为准）
+  validity: 赠额用完为止
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://deepai.org/
+  rule_url: https://deepai.org/docs
+  remark: 老牌小厂，模型偏旧但接口简单；仅适合快速验证想法，不建议业务依赖。
+  source_id: public-apis
+  tags:
+  - 文生图
+  - 图像处理
+- name: Cloudmersive
+  slug: cloudmersive
+  type: AI推理工具
+  model_name: 图像识别 / OCR / 文本分析
+  free_type: 每月重置
+  quota: 免费层每月约 800 次 API 调用（含文档转换、图像识别、文本分析，以官网为准）
+  validity: 每月重置
+  need_credit_card: 以官网为准
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://cloudmersive.com/
+  rule_url: https://api.cloudmersive.com/docs/
+  remark: 一个 key 覆盖几百个杂项接口（病毒扫描、格式转换、人脸识别），当工具箱用；每个接口单价不同，免费额度消耗速度不一。
+  source_id: public-apis
+  tags:
+  - 图像识别
+  - 文档转换
+  - API超市
+- name: eidosSpeech
+  slug: eidosspeech
+  type: AI推理工具
+  model_name: 神经语音合成
+  free_type: 每月重置
+  quota: 免费层提供 1,200+ 神经语音、75+ 语言，具体字符额度以官网账户页为准（以官网为准）
+  validity: 每月重置
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://eidosspeech.xyz/
+  rule_url: https://eidosspeech.xyz/
+  remark: 小团队项目，官网未公开明确字符上限，属于「声称免费但要自己试」的类型；收录仅为品类补充，稳定性自行评估。
+  source_id: public-apis
+  tags:
+  - 语音合成
+  - 多语言
+- name: Kavel
+  slug: kavel
+  type: AI推理工具
+  model_name: AI 图像生成与编辑
+  free_type: 永久免费
+  quota: 免 API Key、免注册即可调用图像生成与编辑接口（以官网为准）
+  validity: 长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://kavel.readthedocs.io/
+  rule_url: https://kavel.readthedocs.io/
+  remark: 「完全不用注册」在文生图里少见，适合快速做原型；但无 SLA、随时可能限流或关停，不要放进生产链路。
+  source_id: public-apis
+  tags:
+  - 文生图
+  - 免注册
+  - 免Key
+- name: WolframAlpha API
+  slug: wolfram-alpha-api
+  type: AI推理工具
+  model_name: Full Results / LLM API / Short Answers
+  free_type: 每月重置
+  quota: 非商业用途每月免费 2,000 次 API 调用，可在开发者门户自取 AppID（以官网为准）
+  validity: 每月重置
+  need_credit_card: 以官网为准
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://products.wolframalpha.com/api
+  rule_url: https://products.wolframalpha.com/api/pricing
+  remark: 给 LLM 补「可验证的数学/单位换算/事实计算」能力最省事的接口；非商业限制要看清，商用需单独谈。
+  source_id: public-apis
+  tags:
+  - 计算引擎
+  - 数学
+  - 非商业免费
+- name: Together AI
+  slug: together-ai
+  type: 大模型API
+  model_name: Llama 3.3 / DeepSeek V3 / Qwen
+  free_type: 新用户一次性
+  quota: 注册赠送约 $5 试用额度（部分活动期 $25），可调用 Llama 3.3 70B、DeepSeek V3、Qwen3 等 200+ 开源模型；额度用完转按量付费（以官网为准）
+  validity: 赠金通常 14 天内有效，过期作废
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 需要特殊网络（海外站点，国内需自备网络环境）
+  official_url: https://www.together.ai/pricing
+  rule_url: https://docs.together.ai/docs/quickstart
+  remark: 免费档限速很低（约 1 RPM），只够跑通接口和原型验证；赠金不结转，多账号刷额度会被风控。
+  source_id: public-apis
+  tags:
+  - 开源模型
+  - OpenAI兼容
+  - 注册赠金
+- name: Jina AI
+  slug: jina-ai
+  type: 大模型API
+  model_name: jina-embeddings-v5 / jina-reranker-v3 / Reader
+  free_type: 新用户一次性
+  quota: 每个新 API Key 赠 1000 万 tokens，通用于 Embeddings / Reranker / Reader / Classifier；Reader（r.jina.ai）不带
+    key 也能免费用，每次调用另有 20~500 RPM 限制（以官网为准）
+  validity: 一次性赠额，用完不补充
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://jina.ai
+  rule_url: https://jina.ai/reader/
+  remark: 网页转 Markdown（Reader）是最实用的免 key 能力，抓取网页喂 RAG 很方便；Search 接口每次至少耗 1 万 tokens，1000
+    万赠额最多约 1000 次搜索。
+  source_id: public-apis
+  tags:
+  - 向量嵌入
+  - 网页转Markdown
+  - 免Key可用
+- name: SambaNova Cloud
+  slug: sambanova-cloud
+  type: 大模型API
+  model_name: DeepSeek / Llama 系列
+  free_type: 新用户一次性
+  quota: 注册赠送约 $5 试用额度，可调用 DeepSeek、Llama 等开源模型，无需信用卡（以官网为准）
+  validity: 赠金约 3 个月有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://cloud.sambanova.ai/
+  rule_url: https://docs.sambanova.ai/cloud/docs/get-started/quickstart
+  remark: 主打自研 RDU 芯片的高吞吐推理；赠金到期即失效，不会自动转免费档。
+  source_id: free-for-dev
+  tags:
+  - 开源模型
+  - OpenAI兼容
+  - 注册赠金
+- name: Baseten
+  slug: baseten
+  type: 大模型API
+  model_name: 开源模型托管 / 自定义部署
+  free_type: 新用户一次性
+  quota: 注册赠送约 $30 试用额度，可用于模型推理与专用部署（以官网为准）
+  validity: 赠金未明确有效期，用完为止
+  need_credit_card: 以官网为准
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://www.baseten.co/
+  rule_url: https://docs.baseten.co/quickstart
+  remark: 定位是「把开源模型部署成生产 API」，$30 更适合验证部署链路而非长期免费调用；按 GPU 时长计费，跑起来烧得快。
+  source_id: free-for-dev
+  tags:
+  - 模型部署
+  - 注册赠金
+- name: Nebius AI Studio
+  slug: nebius-ai-studio
+  type: 大模型API
+  model_name: Llama / Qwen / DeepSeek 等开源模型
+  free_type: 新用户一次性
+  quota: 注册赠送约 $1 试用额度用于接口测试（以官网为准）
+  validity: 赠金用完为止
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 需要特殊网络（欧洲服务商，国内需自备网络）
+  official_url: https://studio.nebius.com/
+  rule_url: https://docs.nebius.com/studio/inference/quickstart
+  remark: 额度很小，只够跑通链路；优势是欧盟合规与开源模型齐全，适合对数据出境有要求的项目做备选。
+  source_id: free-for-dev
+  tags:
+  - 开源模型
+  - 欧盟合规
+- name: Scaleway Generative APIs
+  slug: scaleway-generative-apis
+  type: 大模型API
+  model_name: Llama 70B / Qwen3 235B 等
+  free_type: 新用户一次性
+  quota: 新账号赠 100 万免费 tokens，可调用 Llama、Qwen3 235B 等开源模型（以官网为准）
+  validity: 赠额用完为止
+  need_credit_card: 以官网为准
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 需要特殊网络（法国服务商）
+  official_url: https://www.scaleway.com/en/generative-apis/
+  rule_url: https://www.scaleway.com/en/docs/generative-apis/quickstart/
+  remark: 数据存放在巴黎，GDPR 合规；100 万 tokens 用 Qwen3 235B 大约够几十万字的往返对话。
+  source_id: free-for-dev
+  tags:
+  - 开源模型
+  - 欧盟合规
+  - OpenAI兼容
+- name: Predibase
+  slug: predibase
+  type: 大模型API
+  model_name: 开源模型微调 / 推理
+  free_type: 新用户一次性
+  quota: 注册赠送约 $25 试用额度，30 天内有效，可用于模型微调与推理（以官网为准）
+  validity: 30 天
+  need_credit_card: 以官网为准
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://predibase.com/
+  rule_url: https://docs.predibase.com/
+  remark: 主打 LoRA 微调，$25 适合做一次小模型微调验证；30 天硬期限，别攒着不用。
+  source_id: free-for-dev
+  tags:
+  - 模型微调
+  - 注册赠金
+- name: Morph LLM
+  slug: morph-llm
+  type: 大模型API
+  model_name: 快速代码编辑模型
+  free_type: 每月重置
+  quota: 免费档每月 25 万 credits，$0 起用，无需信用卡（以官网为准）
+  validity: 每月重置
+  need_credit_card: 以官网为准
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://morphllm.com/
+  rule_url: https://docs.morphllm.com/
+  remark: 专做「代码 diff 应用」这类高频小任务，速度是卖点；每月重置比一次性赠金更适合长期跑 Agent 工具链。
+  source_id: free-for-dev
+  tags:
+  - 代码模型
+  - 每月重置
+  - OpenAI兼容
+- name: Nous Research Portal
+  slug: nous-research-portal
+  type: 大模型API
+  model_name: Hermes 系列；目录内 FREE 模型（LongCat-2.5:Free / Qwen4 Max / Step 3.7 Flash
+    / Hy4 flash / Solar Mini 4）
+  free_type: 永久免费
+  quota: 免费层 50 RPM / 500,000 TPM，无需信用卡；官方模型目录当前另标 5 个 FREE 模型（LongCat-2.5:Free、Qwen4
+    Max、Step 3.7 Flash、Hy4 flash、Solar Mini 4），免费范围与限速以官网实时页面为准
+  validity: 长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://portal.nousresearch.com/
+  rule_url: https://portal.nousresearch.com/api-docs
+  remark: 真正「永久免费档」而非试用赠金，50 RPM 在免费档里算宽裕；官方 API 文档列出 Hermes-4.3-36B / Hermes-4-70B
+    / Hermes-4-405B，base URL 为 https://inference-api.nousresearch.com/v1 ，OpenAI SDK
+    可直接接入。官方模型目录还标有 5 个 FREE 模型，但目录里同时混有按 token 计费的付费模型，认准 FREE 标签；免费范围以官网实时页面为准。模型偏研究向，中文能力一般。
+  source_id: free-for-dev
+  tags:
+  - 永久免费
+  - 开源模型
+  - 免信用卡
+  - 多模型目录
+- name: Inference.net
+  slug: inference-net
+  type: 大模型API
+  model_name: Llama / Qwen 等开源模型
+  free_type: 新用户一次性
+  quota: 注册赠送约 $25 试用额度，另设研究资助申请（以官网为准）
+  validity: 赠金用完为止
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://inference.net/
+  rule_url: https://docs.inference.net/
+  remark: 相对小众，稳定性与长期经营存疑，仅作备选；注册前先确认额度是否仍发放。
+  source_id: free-for-dev
+  tags:
+  - 开源模型
+  - 注册赠金
+- name: Reka AI
+  slug: reka-ai
+  type: 大模型API
+  model_name: Reka Core / Flash / Edge
+  free_type: 每月重置
+  quota: 免费层每月约 $10 额度循环发放，可调用 Reka 自研多模态模型（以官网为准）
+  validity: 每月重置，不结转
+  need_credit_card: 以官网为准
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://www.reka.ai/
+  rule_url: https://docs.reka.ai/
+  remark: 视频/图像理解是差异点；每月 $10 循环在免费档里少见，但要留意逐年下调额度的先例。
+  source_id: free-for-dev
+  tags:
+  - 多模态
+  - 每月重置
+- name: Fireworks AI
+  slug: fireworks-ai
+  type: 大模型API
+  model_name: Llama / DeepSeek / Qwen 等
+  free_type: 新用户一次性
+  quota: 注册赠送约 $1 试用额度，可调用平台全部开源模型（以官网为准）
+  validity: 赠金用完为止
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://fireworks.ai/
+  rule_url: https://docs.fireworks.ai/getting-started/quickstart
+  remark: 赠额从早期 $50 一路降到 $1，缩水明显，别按老攻略估算；优势是推理延迟低、支持微调部署。
+  source_id: free-for-dev
+  tags:
+  - 开源模型
+  - 低延迟
+- name: AI21 Studio
+  slug: ai21-studio
+  type: 大模型API
+  model_name: Jamba 系列
+  free_type: 新用户一次性
+  quota: 注册赠送约 $10 试用额度，约 3 个月有效，可调用 Jamba 系列模型（以官网为准）
+  validity: 约 3 个月
+  need_credit_card: 以官网为准
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://studio.ai21.com/
+  rule_url: https://docs.ai21.com/
+  remark: Jamba 是 SSM-Transformer 混合架构，长上下文表现不错；免费额度只够评估，不适合长期用。
+  source_id: free-for-dev
+  tags:
+  - 长上下文
+  - 注册赠金
+- name: Voyage AI
+  slug: voyage-ai
+  type: 向量数据库
+  model_name: voyage-4 / voyage-4-large / voyage-4-lite
+  free_type: 新用户一次性
+  quota: 新用户赠 2 亿免费 tokens，用于 Embeddings 与 Reranking；超出后按量计费（voyage-4-lite 约 $0.02/百万
+    tokens，以官网为准）
+  validity: 赠额用完为止
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://www.voyageai.com/
+  rule_url: https://docs.voyageai.com/docs/pricing
+  remark: 2 亿 tokens 在嵌入类免费额度里属于顶格，够把几万篇文档灌进 RAG；已被 MongoDB 收购，长期政策需留意。
+  source_id: free-for-dev
+  tags:
+  - 向量嵌入
+  - 海量赠送
+  - 检索重排
+- name: Cursor
+  slug: cursor
+  type: AI编程助手
+  model_name: 自动选择（GPT / Claude 系列等）
+  free_type: 每月重置
+  quota: Hobby 免费档每月 2,000 次 Tab 补全 + 50 次慢速 Premium 请求，无需信用卡（以官网为准）
+  validity: 每月重置
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务，国内访问需稳定国际网络）
+  official_url: https://cursor.com/
+  rule_url: https://cursor.com/pricing
+  remark: 免费档 50 次 Premium 请求用完后降级为慢速；重度使用建议轮换其他工具。品牌与计费可能随收购调整，具体以官网实时为准。
+  source_id: free-for-dev
+  tags:
+  - 代码补全
+  - 每月重置
+  - 海外服务
+- name: Windsurf
+  slug: windsurf
+  type: AI编程助手
+  model_name: 自动选择（含 Cascade 多文件智能体）
+  free_type: 每月重置
+  quota: 免费档每月 25 次 prompt credits + 无限 Tab 补全，无需信用卡（以官网为准）
+  validity: 每月重置
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://windsurf.com/
+  rule_url: https://windsurf.com/pricing
+  remark: 原 Codeium 衍生；Tab 补全永久不限量是其最大卖点，多文件 Cascade 智能体限每月 25 次。已被 OpenAI 收购，留意官网变动。
+  source_id: free-for-dev
+  tags:
+  - 代码补全
+  - 多文件智能体
+  - 海外服务
+- name: 豆包 MarsCode
+  slug: marscode
+  type: AI编程助手
+  model_name: 豆包代码大模型
+  free_type: 永久免费
+  quota: 个人用户完全免费（部分渠道称每月约 5000 次补全额度，以官网为准），云端 IDE + VS Code / JetBrains 插件双形态，支持
+    100+ 语言
+  validity: 长期有效
+  need_credit_card: 否
+  need_realname: 是
+  openai_compatible: 否
+  access_note: 国内可直连（字节出品，国内服务器低延迟）
+  official_url: https://www.marscode.cn/
+  rule_url: https://www.marscode.cn/
+  remark: 国产免费首选，中文理解与国内框架支持好；高级能力与企业版收费，个人版长期免费。复杂冷门语言与 Copilot 仍有差距。
+  source_id: cn-juejin
+  tags:
+  - 国产免费
+  - 国内可访问
+  - 云端IDE
+- name: Gemini Code Assist
+  slug: gemini-code-assist
+  type: AI编程助手
+  model_name: Gemini 系列（Google）
+  free_type: 每日重置
+  quota: 免费档每日约 6,000 次请求（月度近 18 万次），支持 VS Code / JetBrains 插件，需 Google 账号（以官网为准）
+  validity: 每日重置
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（Google 服务）
+  official_url: https://codeassist.google/
+  rule_url: https://cloud.google.com/code-assist
+  remark: 海外免费额度天花板级别，算法/底层代码生成强；国内访问稳定性依赖网络。个人版免费，团队版按席位收费。
+  source_id: free-for-dev
+  tags:
+  - Google
+  - 每日重置
+  - 海外服务
+- name: Continue
+  slug: continue
+  type: AI编程助手
+  model_name: 可接任意 OpenAI 兼容大模型
+  free_type: 永久免费
+  quota: 开源免费（AGPL），VS Code / JetBrains 插件，自带会话与上下文管理，需自备大模型 API Key（可接国内模型）
+  validity: 长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 国内可直连（工具本地运行，需自备 API Key，可接国内大模型）
+  official_url: https://continue.dev/
+  rule_url: https://docs.continue.dev/
+  remark: 开源可自托管，数据留在本地；适合对隐私与可审计有要求的团队。本身不含免费模型额度，需自备 Key。
+  source_id: cn-juejin
+  tags:
+  - 开源
+  - 本地运行
+  - 自托管
+- name: Cline
+  slug: cline
+  type: AI编程助手
+  model_name: 可接任意 OpenAI 兼容大模型
+  free_type: 永久免费
+  quota: 开源免费（Apache-2.0）VS Code Agent，支持终端/浏览器/文件编辑多模式，需自备大模型 API Key
+  validity: 长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 国内可直连（工具本地运行，需自备 API Key，可接国内大模型）
+  official_url: https://cline.bot/
+  rule_url: https://docs.cline.bot/
+  remark: 终端派自主规划 Agent，能读写文件、跑命令；免费指的是工具本身，模型调用走你自己的 Key 与额度。
+  source_id: cn-juejin
+  tags:
+  - 开源
+  - Agent
+  - 本地运行
+- name: Aider
+  slug: aider
+  type: AI编程助手
+  model_name: 可接任意大模型（GPT / Claude / 国内模型等）
+  free_type: 永久免费
+  quota: 开源免费（Apache-2.0）终端 AI 结对编程工具，直接在 Git 仓库里改代码，需自备大模型 API Key
+  validity: 长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 国内可直连（工具本地运行，需自备 API Key，可接国内大模型）
+  official_url: https://aider.chat/
+  rule_url: https://aider.chat/docs/
+  remark: 老牌终端 Agent，对 Git 工作流友好；免费仅指工具，模型费用自理。适合命令行重度用户。
+  source_id: cn-juejin
+  tags:
+  - 开源
+  - 终端Agent
+  - Git
+- name: Roo Code
+  slug: roo-code
+  type: AI编程助手
+  model_name: 可接任意 OpenAI 兼容大模型
+  free_type: 永久免费
+  quota: 开源免费（Apache-2.0）VS Code Agent，支持多 Mode（Code / Architect / Ask），可自定义模型与 Prompt，需自备
+    API Key
+  validity: 长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 国内可直连（工具本地运行，需自备 API Key，可接国内大模型）
+  official_url: https://roocode.com/
+  rule_url: https://docs.roocode.com/
+  remark: Cline 社区分支，Mode 分工更细、可玩性高；免费指工具本身，模型额度自理。
+  source_id: cn-juejin
+  tags:
+  - 开源
+  - Agent
+  - 本地运行
+- name: Hugging Face Spaces
+  slug: huggingface-spaces
+  type: 云服务器·容器
+  model_name: 应用托管（Gradio / Docker / Static）
+  free_type: 永久免费
+  quota: Free CPU Basic（2 vCPU 16 GB）不限量；ZeroGPU 每日 5 分钟；Static Spaces 全免费；Gradio/Docker
+    需付费计划（以官网为准）
+  validity: 长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://huggingface.co/spaces
+  rule_url: https://huggingface.co/pricing
+  remark: 托管 AI Demo 的事实标准，CPU Basic 不限量、Static 全免；GPU 与 Docker 高级需求需付费。国内访问需网络。
+  source_id: free-for-dev
+  tags:
+  - AI应用托管
+  - Gradio
+  - 海外服务
+- name: Cloudflare Workers
+  slug: cloudflare-workers
+  type: 云服务器·容器
+  model_name: 边缘无服务器计算
+  free_type: 永久免费
+  quota: 免费档每日 10 万请求、单请求 10 ms CPU、128 MB 内存（以官网为准）
+  validity: 长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 国内可直连（Cloudflare 节点国内可访问）
+  official_url: https://workers.cloudflare.com/
+  rule_url: https://workers.cloudflare.com/pricing
+  remark: 边缘函数，延迟低、国内可直连；免费 10 万请求/天覆盖绝大多数轻量接口。注意与「Cloudflare Workers AI」（推理）是不同产品。
+  source_id: free-for-dev
+  tags:
+  - 边缘计算
+  - Serverless
+  - 国内可访问
+- name: Northflank Free
+  slug: northflank
+  type: 云服务器·容器
+  model_name: 应用 / 数据库托管
+  free_type: 永久免费
+  quota: Free Sandbox：2 个服务、2 个任务、1 个数据库，资源上限约 $20/月；创建资源需绑定信用卡（以官网为准）
+  validity: 长期有效
+  need_credit_card: 以官网为准
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://northflank.com/
+  rule_url: https://northflank.com/pricing
+  remark: 一站式托管（容器/数据库/Job），免费 Sandbox 额度尚可；但建资源需绑卡，介意者慎选。国内访问需网络。
+  source_id: free-for-dev
+  tags:
+  - 容器托管
+  - 数据库托管
+  - 海外服务
+- name: CockroachDB Serverless
+  slug: cockroachdb
+  type: 后端·数据库
+  model_name: 分布式 SQL（PostgreSQL 兼容）
+  free_type: 永久免费
+  quota: Basic serverless $0：每月 50M RU + 10 GiB 存储，支持 scale-to-zero（以官网为准）
+  validity: 长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://www.cockroachlabs.com/
+  rule_url: https://www.cockroachlabs.com/pricing/
+  remark: PostgreSQL 协议兼容的分布式数据库，免费档够跑小应用；超出按 RU 计费。国内访问需网络。
+  source_id: free-for-dev
+  tags:
+  - PostgreSQL兼容
+  - 分布式
+  - 海外服务
+- name: Neo4j AuraDB Free
+  slug: neo4j-aura
+  type: 后端·数据库
+  model_name: 图数据库（Cypher）
+  free_type: 永久免费
+  quota: Free 档 1 个数据库，最多 200k 节点 / 400k 关系，无需信用卡（以官网为准）
+  validity: 长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://neo4j.com/cloud/aura/
+  rule_url: https://neo4j.com/pricing/
+  remark: 图数据库事实标准，免费档适合学习与小规模关系图谱；闲置 72 小时暂停、30 天删除。国内访问需网络。
+  source_id: free-for-dev
+  tags:
+  - 图数据库
+  - Cypher
+  - 海外服务
+- name: Aiven Free
+  slug: aiven
+  type: 后端·数据库
+  model_name: PostgreSQL / MySQL / Kafka / OpenSearch 等
+  free_type: 永久免费
+  quota: 永久免费：PostgreSQL / MySQL 各 1 GB RAM + 1 GB 存储、Kafka 250 KB/s 出入（3 天保留）、OpenSearch
+    20 GB / 4 GB，无需信用卡（以官网为准）
+  validity: 长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://aiven.io/
+  rule_url: https://aiven.io/pricing
+  remark: 一家托管多种开源数据组件的平台，免费档额度在同业里偏大；Kafka 仅 3 天保留，注意数据时效。国内访问需网络。
+  source_id: free-for-dev
+  tags:
+  - 托管数据库
+  - Kafka
+  - 海外服务
+- name: InfluxDB Cloud Serverless
+  slug: influxdb
+  type: 后端·数据库
+  model_name: 时序数据库
+  free_type: 新用户一次性
+  quota: 赠送 $250 起始信用，写入限制约 5 MB / 5 分钟、保留 30 天（以官网为准）
+  validity: 起始信用用完或按量计费
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://www.influxdata.com/
+  rule_url: https://www.influxdata.com/products/influxdb-cloud/
+  remark: 时序/指标场景首选；免费档是 $250 信用而非永久免，注意额度消耗。国内访问需网络。
+  source_id: free-for-dev
+  tags:
+  - 时序数据库
+  - 监控
+  - 海外服务
+- name: Tinybird
+  slug: tinybird
+  type: 后端·数据库
+  model_name: 实时分析（ClickHouse 底座）
+  free_type: 永久免费
+  quota: 永久免费：0.25 vCPU、10 GB 存储、每日 1,000 请求、10 QPS（以官网为准）
+  validity: 长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://tinybird.co/
+  rule_url: https://tinybird.co/pricing
+  remark: 把 SQL 直接发布成 API，适合实时分析/埋点；免费档 QPS 与日请求受限，生产需升级。国内访问需网络。
+  source_id: free-for-dev
+  tags:
+  - 实时分析
+  - SQL转API
+  - 海外服务
+- name: Redis Cloud Free
+  slug: redis-cloud
+  type: 后端·数据库
+  model_name: 内存数据库（Redis）
+  free_type: 永久免费
+  quota: Free 档 30 MB 数据集、30 连接、5 GB 带宽/月（以官网为准）
+  validity: 长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://redis.io/cloud/
+  rule_url: https://redis.io/cloud/pricing/
+  remark: 托管 Redis，免费档 30MB 适合缓存/会话等轻量场景；容量小，别当主存储。国内访问需网络。
+  source_id: free-for-dev
+  tags:
+  - 内存数据库
+  - 缓存
+  - 海外服务
+- name: TiDB Cloud Starter
+  slug: tidb-cloud
+  type: 后端·数据库
+  model_name: 分布式 HTAP（MySQL 兼容）
+  free_type: 永久免费
+  quota: Starter 免费档：每实例 5 GiB 行存 + 5 GiB 列存 + 50M RU，每组织最多 5 实例（以官网为准）
+  validity: 长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://www.pingcap.com/tidb-cloud/
+  rule_url: https://www.pingcap.com/tidb-cloud-pricing/
+  remark: MySQL 协议的分布式 HTAP 数据库，免费档适合学习与中小项目；列存适合分析。国内访问需网络。
+  source_id: free-for-dev
+  tags:
+  - MySQL兼容
+  - HTAP
+  - 海外服务
+- name: QuickChart
+  slug: quickchart
+  type: 免费API
+  model_name: 图表 / 二维码图片生成
+  free_type: 永久免费
+  quota: 公共端点免费（限速）：约 1,000 张图/月、60 张/分钟，无需 Key；亦可自托管（AGPLv3）（以官网为准）
+  validity: 长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://quickchart.io/
+  rule_url: https://quickchart.io/documentation/
+  remark: 把 Chart.js 配置渲染成 PNG/SVG，适合邮件/PDF/报表嵌图；免费公共端点限速，量大可自托管。国内访问需网络。
+  source_id: free-for-dev
+  tags:
+  - 图表API
+  - 二维码
+  - 海外服务
+- name: Disease.sh
+  slug: disease-sh
+  type: 免费API
+  model_name: 公共卫生数据（COVID / 流感）
+  free_type: 永久免费
+  quota: 免费、无需 Key、无需鉴权，公平使用限速约数百次/分钟（以官网为准）
+  validity: 长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://disease.sh/
+  rule_url: https://github.com/disease-sh/api
+  remark: 聚合 WHO/JHU 等公开数据的健康统计 API，免 Key 直连；数据随上游更新。适合看板/数据新闻。国内访问需网络。
+  source_id: public-apis
+  tags:
+  - 健康数据
+  - 免Key
+  - 海外服务
+- name: exchangerate.host
+  slug: exchangerate-host
+  type: 免费API
+  model_name: 汇率 / 加密货币汇率
+  free_type: 每月重置
+  quota: 免费档每月 100 次请求（日更新），需注册 API Key；超额按量计费（以官网为准）
+  validity: 每月重置
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务，APILayer 旗下）
+  official_url: https://exchangerate.host/
+  rule_url: https://exchangerate.host/
+  remark: 曾经无限免 Key，现已改为每月 100 次免费 + 需 Key；做汇率换算小工具够用，量大会快速触顶。国内访问需网络。
+  source_id: public-apis
+  tags:
+  - 汇率API
+  - 每月重置
+  - 海外服务
+- name: BigDataCloud Free
+  slug: bigdatacloud
+  type: 免费API
+  model_name: IP 地理定位 / 反向地理编码
+  free_type: 永久免费
+  quota: 免费档约 10,000 次/月（IP 地理定位 + 反向地理编码 + ASN 等），无需信用卡（以官网为准）
+  validity: 长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://www.bigdatacloud.com/
+  rule_url: https://www.bigdatacloud.com/pricing
+  remark: IP 地理定位精度高、每日公开基准测试；免费档 1 万次/月够中小项目。国内访问需网络。
+  source_id: public-apis
+  tags:
+  - IP地理定位
+  - 反地理编码
+  - 海外服务
+- name: Resend Free
+  slug: resend
+  type: 免费API
+  model_name: 事务邮件发送
+  free_type: 每月重置
+  quota: 免费档每月 3,000 封邮件、每日 100 封上限、3 个验证域名，无需信用卡（以官网为准）
+  validity: 每月重置
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://resend.com/
+  rule_url: https://resend.com/pricing
+  remark: 开发者向邮件服务，React Email 体验好；免费 3k/月够开发/低量生产。国内发信需网络且注意送达率。
+  source_id: free-for-dev
+  tags:
+  - 邮件API
+  - 事务邮件
+  - 海外服务
+- name: IPinfo Free
+  slug: ipinfo
+  type: 免费API
+  model_name: IP 地理与情报
+  free_type: 每月重置
+  quota: Legacy 免费档每月 50,000 次（注册 token，无需信用卡），返回国家/地区/城市/ASN/时区（以官网为准）
+  validity: 每月重置
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://ipinfo.io/
+  rule_url: https://ipinfo.io/pricing
+  remark: IP 数据事实标准之一，免费 5 万次/月额度大；VPN/代理检测等高级字段需付费。国内访问需网络。
+  source_id: public-apis
+  tags:
+  - IP地理
+  - VPN检测
+  - 海外服务
+- name: Hasura Cloud Free
+  slug: hasura-cloud
+  type: 免费API
+  model_name: 即时 GraphQL / REST API 引擎
+  free_type: 永久免费
+  quota: Free 档最多 3 个项目、每月 300 万 API 请求、100 MB 数据吞吐、10 并发 WebSocket，无需信用卡（以官网为准）
+  validity: 长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://hasura.io/
+  rule_url: https://hasura.io/pricing/
+  remark: 对接数据库自动生成 GraphQL/REST API，省掉手写 resolver；免费档 3 项目 + 300 万请求/月够原型。亦可自托管。国内访问需网络。
+  source_id: free-for-dev
+  tags:
+  - GraphQL
+  - BaaS
+  - 海外服务
+- name: Composio
+  slug: composio
+  type: 免费API
+  model_name: AI Agent 工具连接平台
+  free_type: 每月重置
+  quota: 免费档每月含免费工具调用额度（官方页面口径不一，约 2 万~10 万次/月，以官网为准），免信用卡，可连接 1500+ SaaS 应用
+  validity: 每月重置
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://composio.dev/
+  rule_url: https://composio.dev/pricing
+  remark: 给 AI Agent 接 Gmail/Slack/GitHub 等外部工具的统一鉴权层；免费档额度官网不同页面口径不一致，接入前以官网实时为准。国内访问需网络。
+  source_id: free-for-dev
+  tags:
+  - Agent工具
+  - MCP
+  - 海外服务
+- name: Open-Meteo
+  slug: open-meteo
+  type: 免费API
+  model_name: 天气预报数据
+  free_type: 永久免费
+  quota: 免费、无需 Key（非商用），约 10,000 次/天，覆盖全球多模型、最高 16 天预报（以官网为准）
+  validity: 长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 国内可直连（公开 API，国内可访问）
+  official_url: https://open-meteo.com/
+  rule_url: https://open-meteo.com/en/docs
+  remark: 免 Key 天气 API 标杆，非商用免费、额度大方；商用需订阅。适合天气看板/小程序。国内可直连。
+  source_id: public-apis
+  tags:
+  - 天气API
+  - 免Key
+  - 国内可访问
+- name: Suno
+  slug: suno
+  type: AI推理工具
+  model_name: 音乐生成（v4.5-all 等）
+  free_type: 每日重置
+  quota: 免费档每日 50 credits（约 10 首歌），不可商用、无月度下载额度（以官网为准）
+  validity: 每日重置
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://suno.com/
+  rule_url: https://suno.com/subscribe
+  remark: 当前最热门的 AI 写歌工具；免费档生成可在线听与分享，下载与商用需付费。国内访问需稳定网络。
+  source_id: free-for-dev
+  tags:
+  - AI音乐
+  - 每日重置
+  - 海外服务
+- name: 可灵 Kling
+  slug: kling
+  type: AI推理工具
+  model_name: 视频生成（Kling 系列）
+  free_type: 每日重置
+  quota: 免费档每日 66 credits，输出带水印、非商用、单条最长约 5 秒片段（以官网为准）
+  validity: 每日重置
+  need_credit_card: 否
+  need_realname: 是
+  openai_compatible: 否
+  access_note: 国内可直连（快手出品，国内服务器）
+  official_url: https://klingai.com/
+  rule_url: https://klingai.com/
+  remark: 国产视频生成第一梯队，免费档额度在同类里偏大；需登录账号，部分高级功能需实名。长视频与去水印需付费。
+  source_id: cn-juejin
+  tags:
+  - AI视频
+  - 国产免费
+  - 国内可访问
+- name: 通义万相 Wanx
+  slug: tongyi-wanx
+  type: AI推理工具
+  model_name: 图像 / 视频生成（Wanx 系列）
+  free_type: 新用户一次性
+  quota: 经阿里云百炼提供，新人约 90 天免费额度，含约 100 张文生图 + 50 秒视频生成（以官网为准）
+  validity: 约 90 天（新人专享，到期清零）
+  need_credit_card: 否
+  need_realname: 是
+  openai_compatible: 否
+  access_note: 国内可直连（阿里云百炼）
+  official_url: https://tongyi.aliyun.com/wanxiang
+  rule_url: https://help.aliyun.com/zh/model-studio/
+  remark: 与「阿里云百炼」同一平台的不同模型族，本条目专指万相图像/视频生成能力；免费额度 90 天到期不结转，需阿里云实名。
+  source_id: cn-juejin
+  tags:
+  - 图像生成
+  - 视频生成
+  - 国内可访问
+- name: Udio
+  slug: udio
+  type: AI推理工具
+  model_name: 音乐生成
+  free_type: 每日重置
+  quota: 免费档每日 10 credits + 每月 100 credits 上限，最多 3 首整曲/天，不可商用（以官网为准）
+  validity: 每日重置（月度 100 credits 封顶）
+  need_credit_card: 以官网为准
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://udio.com/
+  rule_url: https://udio.com/about
+  remark: Suno 的主要竞品，人声与编曲质量高；免费档限制较多，商用需付费。国内访问需稳定网络。
+  source_id: free-for-dev
+  tags:
+  - AI音乐
+  - 每日重置
+  - 海外服务
+- name: Ideogram
+  slug: ideogram
+  type: AI推理工具
+  model_name: 图像生成（含文字渲染）
+  free_type: 每日重置
+  quota: 免费档每日 10 slow credits（每 credit 约 4 张变体），图入库公开、不可商用（以官网为准）
+  validity: 每日重置
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://ideogram.ai/
+  rule_url: https://ideogram.ai/subscription
+  remark: 以「图中文字渲染」见长，海报/封面场景好用；免费档默认公开画廊，商用需付费。国内访问需网络。
+  source_id: free-for-dev
+  tags:
+  - 图像生成
+  - 文字渲染
+  - 海外服务
+- name: Recraft
+  slug: recraft
+  type: AI推理工具
+  model_name: 图像生成 / 矢量设计
+  free_type: 每日重置
+  quota: 免费档每日约 50 credits（部分渠道称 100/月或 30/天，以官网为准），图入库公开、不可商用
+  validity: 每日重置
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://www.recraft.ai/
+  rule_url: https://www.recraft.ai/pricing
+  remark: 强项是图标/插画/矢量（SVG）生成，设计向；免费档额度口径官网变动频繁，以官网实时为准。
+  source_id: free-for-dev
+  tags:
+  - 图像生成
+  - 矢量设计
+  - 海外服务
+- name: Leonardo.AI
+  slug: leonardo-ai
+  type: AI推理工具
+  model_name: 图像 / 视频生成
+  free_type: 每日重置
+  quota: 免费档每日 150 fast tokens，无需信用卡，输出默认公开（以官网为准）
+  validity: 每日重置
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://leonardo.ai/
+  rule_url: https://leonardo.ai/pricing
+  remark: 模型库丰富、出图质量高，免费档每日 150 tokens 够轻量使用；2026-12 起原 Remove.bg API 能力并入其 API，相关集成可关注。
+  source_id: free-for-dev
+  tags:
+  - 图像生成
+  - 视频生成
+  - 海外服务
+- name: Luma Dream Machine
+  slug: luma-dream-machine
+  type: AI推理工具
+  model_name: 视频 / 图像生成
+  free_type: 每月重置
+  quota: 免费档每月约 30 次生成，输出带水印、单条约 5 秒（以官网为准）
+  validity: 每月重置
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://lumalabs.ai/dream-machine
+  rule_url: https://lumalabs.ai/pricing
+  remark: 运镜与真实感强，免费档每月额度较小；长视频与高分辨率需付费。国内访问需网络。
+  source_id: free-for-dev
+  tags:
+  - AI视频
+  - 每月重置
+  - 海外服务
+- name: PixVerse
+  slug: pixverse
+  type: AI推理工具
+  model_name: 视频生成
+  free_type: 每日重置
+  quota: 免费档注册赠送 60 credits + 每日 30 credits，输出 540p、带水印（以官网为准）
+  validity: 每日重置
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://pixverse.ai/
+  rule_url: https://pixverse.ai/
+  remark: 模板化特效（如动物变身）出圈，免费档可做轻量短视频；去水印与高清需付费。国内访问需网络。（定价页路径变动，rule_url 暂指官网首页，以官网为准）
+  source_id: free-for-dev
+  tags:
+  - AI视频
+  - 每日重置
+  - 海外服务
+- name: Runway
+  slug: runway
+  type: AI推理工具
+  model_name: 视频 / 图像生成（Gen-4 等）
+  free_type: 新用户一次性
+  quota: 免费档一次性赠送 125 credits（按 Gen-4 Turbo 计），输出带水印（以官网为准）
+  validity: 一次性赠送，不每月重置
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://runwayml.com/
+  rule_url: https://runwayml.com/pricing
+  remark: 影视级视频生成标杆，免费档为一次性额度而非月重置，用完即止；后续需订阅。国内访问需网络。
+  source_id: free-for-dev
+  tags:
+  - AI视频
+  - 一次性额度
+  - 海外服务
+- name: Krea AI
+  slug: krea-ai
+  type: AI推理工具
+  model_name: 图像生成 / 编辑（Krea 3 / Krea 2）
+  free_type: 每日重置
+  quota: 免费档每日 100 compute units，无需信用卡，含图像生成与编辑，不含视频模型与商用授权（以官网为准）
+  validity: 每日重置
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://www.krea.ai/
+  rule_url: https://www.krea.ai/pricing
+  remark: 实时生成与编辑体验好，免费档仅图像、无水印但无商用授权；视频与 LoRA 训练需付费。国内访问需网络。
+  source_id: free-for-dev
+  tags:
+  - 图像生成
+  - 图像编辑
+  - 海外服务
+- name: Mureka
+  slug: mureka
+  type: AI推理工具
+  model_name: 音乐生成（v7.5-all 等）
+  free_type: 每日重置
+  quota: 免费档每日 4 首歌（v7.5-all 模型），不可下载、不可商用（以官网为准）
+  validity: 每日重置
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 国内可直连（昆仑天工出品，有 mureka.cn 国内站）
+  official_url: https://www.mureka.ai/
+  rule_url: https://www.mureka.ai/subscribe
+  remark: 昆仑天工（昆仑万维）出品，中文人声尚可；免费档只能在线试听、不能下载与商用，Pro 起才开放下载与商用授权。
+  source_id: cn-juejin
+  tags:
+  - AI音乐
+  - 国产免费
+  - 国内可访问
+- name: Pika
+  slug: pika
+  type: AI推理工具
+  model_name: 视频生成
+  free_type: 每日重置
+  quota: 免费档提供每日刷新的有限生成额度（具体数量以官网为准），输出带水印
+  validity: 每日重置
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://pika.art/
+  rule_url: https://pika.art/subscribe
+  remark: 早期出圈的 AI 视频工具，免费档额度较小、带水印；高清与去水印需订阅。国内访问需网络。
+  source_id: free-for-dev
+  tags:
+  - AI视频
+  - 每日重置
+  - 海外服务
+- name: Cloudinary Free
+  slug: cloudinary
+  type: 存储·CDN
+  model_name: 图片/视频云处理
+  free_type: 每月重置
+  quota: 免费档每月 25 credits（1 credit = 1 GB 存储 或 1 GB 带宽 或 1000 次转换），3 名用户（以官网为准）
+  validity: 每月重置
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://cloudinary.com/
+  rule_url: https://cloudinary.com/pricing
+  remark: 媒体处理老牌，URL 参数即转即裁即水印；免费 25 credits 对小图床够用。国内访问需网络。
+  source_id: free-for-dev
+  tags:
+  - 图片处理
+  - 视频处理
+  - 海外服务
+- name: ImageKit Free
+  slug: imagekit
+  type: 存储·CDN
+  model_name: 图片/视频优化与 CDN
+  free_type: 永久免费
+  quota: Forever Free：20 GB 带宽、3 GB 存储、2 用户、500 视频单位（以官网为准）
+  validity: 长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://imagekit.io/
+  rule_url: https://imagekit.io/docs
+  remark: 实时图片优化 + CDN，永久免费档比多数图床大方；自带 URL 变换。国内访问需网络。
+  source_id: free-for-dev
+  tags:
+  - 图片优化
+  - CDN
+  - 海外服务
+- name: Pinata Free
+  slug: pinata
+  type: 存储·CDN
+  model_name: IPFS / 文件 Pinning
+  free_type: 永久免费
+  quota: 免费档 1 GB IPFS 存储、500 文件、10 GB 带宽、10K 请求、1 网关（以官网为准）
+  validity: 长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://pinata.cloud/
+  rule_url: https://pinata.cloud/pricing
+  remark: IPFS 固定（Pinning）主流服务，适合去中心化存储/ NFT 元数据；免费档额度有限。国内访问需网络。
+  source_id: free-for-dev
+  tags:
+  - IPFS
+  - 去中心化存储
+  - 海外服务
+- name: Gumlet Free
+  slug: gumlet
+  type: 存储·CDN
+  model_name: 视频托管与流式传输
+  free_type: 永久免费
+  quota: Free Forever：60 存储分钟、每月 100 GB 带宽、60 直播分钟（以官网为准）
+  validity: 长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务）
+  official_url: https://www.gumlet.com/
+  rule_url: https://www.gumlet.com/pricing/
+  remark: 视频托管 + 自适应流式，免费用来看少量课程/产品视频够用；存储按分钟计。国内访问需网络。
+  source_id: free-for-dev
+  tags:
+  - 视频托管
+  - 流媒体
+  - 海外服务
+- name: 七牛云 对象存储 Kodo
+  slug: qiniu-kodo
+  type: 存储·CDN
+  model_name: 对象存储 + CDN
+  free_type: 每月重置
+  quota: 每月免费额度：标准存储 10 GB、CDN 回源流量 10 GB、上传不限、PUT/DELETE 10 万次、GET 100 万次（以官网为准）
+  validity: 每月重置（需实名认证，当月不结转）
+  need_credit_card: 否
+  need_realname: 是
+  openai_compatible: 否
+  access_note: 国内可直连（国内老牌云厂商，访问快）
+  official_url: https://www.qiniu.com/products/kodo
+  rule_url: https://developer.qiniu.com/af/manual/12968/freequota
+  remark: 个人博客/图床首选国内方案，每月 10GB 存储 + 10GB 流量长期白嫖；需完成实名认证后自动到账。超出按量计费。
+  source_id: cn-juejin
+  tags:
+  - 对象存储
+  - 国内可访问
+  - 图床
+- name: Google Colab
+  slug: google-colab
+  type: 云服务器·容器
+  free_type: 永久免费
+  quota: 免费版提供 GPU/TPU（硬件类型随供需动态分配，常见为 T4，高峰可能排队，Google 不公布具体额度）；单次会话最长 12 小时，闲置即断线；CPU
+    运行时可用；集成 Google Drive（约 15GB 临时存储），无持久化。免费档长期有效，具体以官网实时规则为准。
+  validity: 免费档长期有效（GPU 可用量随平台负载波动，非固定上限）
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络
+  official_url: https://colab.research.google.com/
+  rule_url: https://research.google.com/colaboratory/faq.html
+  remark: 免费 GPU 不保证随时可用、闲置会断线、无持久化存储（需存到 Drive）；大模型训练建议 7B 以下或 QLoRA。Pro/Pro+ 为付费档。需
+    Google 账号登录。
+  source_id: free-for-dev
+  tags:
+  - 需要特殊网络
+  - 免费GPU
+  - 永久免费
+- name: Kaggle
+  slug: kaggle
+  type: 云服务器·容器
+  free_type: 永久免费
+  quota: 免费 Notebook 每周 GPU 配额约 30 小时（P100 或双 T4），TPU v3-8 每周约 20 小时；CPU 会话 4 核 /
+    30GB RAM，GPU 会话 4 核 / 29GB RAM；单次会话 CPU/GPU 最长 12 小时、TPU 9 小时，/kaggle/working
+    约 20GB 自动保存盘。具体以官网实时规则为准。
+  validity: 免费档长期有效（GPU/TPU 配额按周重置，高峰可能排队）
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络
+  official_url: https://www.kaggle.com/
+  rule_url: https://www.kaggle.com/docs/efficient-gpu-usage
+  remark: 需手机号验证才能启用 GPU/TPU；内置数万公开数据集与竞赛生态；条款限制为个人非商业用途。运行深度学习/数据科学 Notebook 的可靠免费环境。
+  source_id: free-for-dev
+  tags:
+  - 需要特殊网络
+  - 免费GPU
+  - 永久免费
+- name: Apify
+  slug: apify
+  type: 免费API
+  free_type: 每月重置
+  quota: 免费版每月赠送 $5 平台额度（无需信用卡，约数千次调用，视具体 Actor 计费；Web Fetch 类约 3333 次），含数千个现成 Actor、云存储、调度与
+    Webhook；超出按用量计费。具体以官网实时规则为准。
+  validity: 每月重置（额度不结转）
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://www.apify.com/
+  rule_url: https://apify.com/pricing
+  remark: 网页抓取/自动化平台，适合 RAG 数据采集管线；重 Playwright 任务或长 URL 列表消耗额度较快。提供 MCP Server（mcp.apify.com）供
+    AI 智能体调用。
+  source_id: public-apis
+  tags:
+  - 国内可访问
+  - 免费API
+  - 每月重置
+- name: Abstract API
+  slug: abstract-api
+  type: 免费API
+  free_type: 永久免费
+  quota: 免费档每月 100 次 API 请求（含邮箱验证、IP 地理定位、手机号验证等开发者 API 套件），速率限制 1 次/秒，无需信用卡、限非商业用途。具体以官网实时规则为准。
+  validity: 免费档长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://www.abstractapi.com
+  rule_url: https://www.abstractapi.com/pricing
+  remark: 单一控制台聚合多个实用 API（邮箱/IP/电话/汇率等），文档友好、易集成；免费档仅 100 次/月、速率低，适合原型与测试，生产需升级付费档。
+  source_id: public-apis
+  tags:
+  - 国内可访问
+  - 免费API
+  - 永久免费
+- name: APIVerve
+  slug: apiverve
+  type: 免费API
+  free_type: 永久免费
+  quota: 免费档每月 200 积分（覆盖 300+ API（官网现称 367+），多数调用 1 积分/次、个别如 IP 查询为 10 积分），速率限制 5
+    次/分钟，无需信用卡、需注明出处且限非商业用途。具体以官网实时规则为准。
+  validity: 免费档长期有效（积分按月重置不结转）
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://www.apiverve.com
+  rule_url: https://apiverve.com/pricing
+  remark: 一个密钥调用 300+ 生产级 API（IP、邮箱、图像、翻译、截图、PDF 等）；免费档限非商业、需署名，并提供有限 MCP 接入。生产/商业用途需升级。
+  source_id: public-apis
+  tags:
+  - 国内可访问
+  - 免费API
+  - 永久免费
+- name: APITemplate.io
+  slug: apitemplate-io
+  type: 免费API
+  free_type: 永久免费
+  quota: 免费档每月 50 张图片/PDF 生成额度、3 个模板，无需信用卡；支持 HTML/CSS 或通过可视化编辑器制作模板，REST API 与 Zapier/Make/n8n/Airtable
+    集成。具体以官网实时规则为准。
+  validity: 免费档长期有效
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://apitemplate.io
+  rule_url: https://apitemplate.io/pricing
+  remark: 通过 JSON 数据 + 模板自动生成发票、报告、证书等 PDF/图片；免费档仅 3 模板、50 文件/月，量大利好需付费档。适合自动化文档生成场景。
+  source_id: public-apis
+  tags:
+  - 国内可访问
+  - 免费API
+  - 永久免费
+- name: Amazon CloudFront
+  slug: cloudfront
+  type: 存储·CDN
+  free_type: 永久免费
+  quota: Always Free 永久免费档：每月 1TB 数据传出至互联网、1000 万次 HTTP/HTTPS 请求、200 万次 CloudFront
+    Functions 调用、200 万次 KeyValueStore 读取、10 个 Distribution Tenant、免费 SSL 证书，全功能可用。具体以官网实时规则为准。
+  validity: 永久免费（AWS 账户注册即可用，不限期）
+  need_credit_card: 是
+  need_realname: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://aws.amazon.com/cloudfront/
+  rule_url: https://aws.amazon.com/cloudfront/pricing/
+  remark: AWS 全球 CDN/边缘加速，免费档覆盖绝大多数个人小站流量；注册需绑定信用卡与手机号验证（非国内实名）。超出免费额度按区域标准费率计费，建议设预算告警。
+  source_id: free-for-dev
+  tags:
+  - 国内可访问
+  - 永久免费
+  - CDN
+- name: Typhoon（SCB 10X）
+  slug: typhoon-scb10x
+  type: 大模型API
+  model_name: typhoon-v2.5-30b-a3b-instruct（泰语优化）、OCR、实时泰语 ASR
+  free_type: 永久免费
+  quota: 研究展示型 API，全部 Typhoon 模型 $0；限制 5 请求/秒、200 请求/分钟/模型，无需信用卡，具体数值以官网为准
+  validity: 长期（研究展示，无明确到期）
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 需要特殊网络（海外服务，大陆不可直连）
+  official_url: https://opentyphoon.ai/
+  rule_url: https://docs.opentyphoon.ai/en/faq/
+  remark: 泰国 SCB 10X（汇商银行风投）训练，针对泰语优化（Qwen3-30B-A3B 的泰语微调），OpenAI 兼容端点 api.opentyphoon.ai/v1；免费档收集用量数据用于改进模型、官方声明不与第三方共享；生产场景建议转
+    Together AI。
+  source_id: vendor-global-llm
+  tags:
+  - 海外服务
+  - 需科学上网
+  - OpenAI兼容
+  - 永久免费
+- name: Z.ai（智谱全球版 GLM）
+  slug: zai-glm-global
+  type: 大模型API
+  model_name: glm-4.7-flash、glm-4.5-flash、glm-4.6v-flash（均长期免费）
+  free_type: 永久免费
+  quota: 三款 Flash 模型输入/输出均 $0（非试用额度、无到期、无月用量上限、无需信用卡）；限制为并发数（约 1 并发、~1 次/秒），具体数值以官网为准
+  validity: 长期（官方 Free 档，非促销）
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 需要特殊网络（海外平台 api.z.ai，与国内 open.bigmodel.cn 账号体系独立）
+  official_url: https://z.ai/model-api
+  rule_url: https://docs.z.ai/guides/overview/pricing
+  remark: 智谱 AI 国际平台（与国内 bigmodel.cn 账号/密钥独立，无大陆手机号要求）；OpenAI 兼容端点 api.z.ai/api/paas/v4，也支持
+    Anthropic 兼容；glm-4.7-flash 约 200K 上下文、偏编程与 Agent；免费档数据不用于训练。
+  source_id: vendor-global-llm
+  tags:
+  - 海外服务
+  - 需科学上网
+  - OpenAI兼容
+  - 永久免费
+  - 多模态
+- name: Ollama Cloud
+  slug: ollama-cloud
+  type: 大模型API
+  model_name: 免费档若干开源模型（Llama / Qwen / Gemma / DeepSeek 等 :cloud 后缀）
+  free_type: 永久免费
+  quota: 云端免费档含若干开源模型、无需信用卡；限制为单并发 + 每 5 小时/每周会话额度（官方未公开具体数值），以官网为准
+  validity: 长期（Free 档）
+  need_credit_card: 否
+  need_realname: 否
+  openai_compatible: 是
+  access_note: 需要特殊网络（海外服务，大陆不可直连）
+  official_url: https://ollama.com/cloud
+  rule_url: https://ollama.com/pricing
+  remark: Ollama 官方云端托管，复用本地 Ollama API 格式（base url api.ollama.com），本地工具可无缝切云端；免费档模型数少、限额未公开、仅单并发，适合尝鲜与轻量调用，不适合高并发生产。
+  source_id: vendor-global-llm
+  tags:
+  - 海外服务
+  - 需科学上网
+  - OpenAI兼容
+  - 本地可平替
+- name: 商汤日日新 SenseNova Token Plan
+  slug: sensenova-token-plan
+  added_on: '2026-11-06'
+  type: 大模型API
+  model_name: SenseNova 6.8 Flash Lite / U1 Fast / U1.5 Lite（原生多模态）
+  free_type: 限时免费
+  quota: Free 公测档 ¥0/月，每模型每 5 小时 1,500 次调用（特殊模型除外），最多 20 个 API Key；官方标注「限时放量、付费档位即将上线」，具体数值以官网为准
+  validity: 公测期免费，官方已明示 Lite / Pro 付费档即将上线，政策随时可能调整，以官网为准
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 是
+  access_note: 国内可直连
+  official_url: https://platform.sensenova.cn/
+  rule_url: https://www.sensenova.cn/token-plan
+  remark: 官方 token-plan 页明写「公测期完全免费开放，付费档位即将上线」，属限时免费而非永久档，别当长期白嫖。注册并完成账号验证后在控制台创建
+    sk- 开头密钥；兼容 OpenAI 图像接口规范（base https://token.sensenova.cn/v1 ，/v1/images/generations
+    与 /v1/images/edits），U1.5 Lite 为生图模型、不能直接当 Chat Model 配到 Cursor/Cline，对话可用 sensenova-6.8-flash-lite。公测期
+    watermark=false 可免费出无水印原图，后续转付费按需调整。
+  source_id: vendor-cn-llm
+  tags:
+  - 国内可访问
+  - OpenAI兼容
+  - 限时免费
+  - 多模态
+- name: 美团 LongCat API 开放平台
+  slug: longcat-api
+  added_on: '2026-11-06'
+  type: 大模型API
+  model_name: LongCat-2.5（1M 上下文 / 最大输出 256K tokens）
+  free_type: 每日重置
+  quota: 官方开放平台提供每日免费 Token 额度、按自然日刷新；官方 ChangeLog 记载额度可经有效反馈提升，且曾批量退役旧模型，具体数值与适用模型以官网用量页为准
+  validity: 每日重置；平台仍处快速迭代期，模型清单与免费额度调整频繁，以官网为准
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 是
+  access_note: 国内可直连
+  official_url: https://longcat.chat/platform/
+  rule_url: https://longcat.chat/platform/docs/zh/
+  remark: 官方快速开始文档写明同时兼容 OpenAI 与 Anthropic 双协议：OpenAI 格式 base https://api.longcat.chat/openai
+    （/v1/chat/completions）、Anthropic 格式 base https://api.longcat.chat/anthropic （/v1/messages），可直接用
+    OpenAI / Anthropic SDK。手机号注册后在 API Keys 页手动创建密钥。官方 ChangeLog 显示平台有模型退役与额度调整记录，第三方流传的每日额度数字口径互相矛盾，本站不采信、一律以官网用量页为准。
+  source_id: vendor-cn-llm
+  tags:
+  - 国内可访问
+  - OpenAI兼容
+  - 每日免费
+  - 双协议
+- name: 云知声 U Plan
+  slug: unisound-uplan
+  added_on: '2026-11-17'
+  type: 大模型API
+  model_name: U2-Flash（编程 / 办公）、U2-Med（专业医疗），另含 U2-RadiMed / ASR / TTS / OCR 等
+  free_type: 每月重置
+  quota: Free 档 ¥0/月，每周 2,500 积分（另 5 小时动态窗口 500 积分），覆盖 U2-Flash / U2-Med；需在订阅页手动点「立即领取」，不自动发放。周积分按
+    7 天周期刷新、不结转；另有语音/文档/医疗影像等赠送额度，具体数值以官网为准
+  validity: 长期有效（Free 档官方未标注到期）；官方未标注「限时」，积分按周刷新、未用完不结转，以官网为准
+  need_realname: 是
+  need_credit_card: 否
+  openai_compatible: 是
+  access_note: 国内可直连
+  official_url: https://maas.unisound.com/token-plan
+  rule_url: https://maas.unisound.com/docs/token-plan/quickstart
+  remark: 国产 MaaS 平台（云知声旗下），Free 档 OpenAI 兼容：Base URL 填 https://maas-api.unisound.com/v1
+    、模型名 u2-flash，可直接用 OpenAI SDK；官方 quickstart 写明支持 Codex / Claude Code / OpenCode
+    / Trae 等工具接入。领取后在「控制台 > 订阅管理 > U Plan」拿套餐专属 API Key（每账户一把、不可自建）。平台注册需实名认证（官方 U2-Decision
+    页写明「注册、实名认证、获取 API KEY」流程），免费档无需绑卡。官方订阅概要载明当前限时免除忙时加倍消耗、积分按输入/输出 Token 系数抵扣；Free
+    档官方未标注到期时间，但周积分 7 天刷新、未用完不结转，本站按「每月重置」中性标注、以官网实时页面为准。医疗模型 U2-Med / U2-RadiMed
+    是云知声强项，做普通对话/编程用 U2-Flash 即可。
+  source_id: vendor-cn-llm
+  tags:
+  - 国内可访问
+  - OpenAI兼容
+  - 每月免费
+  - 实名认证
+- name: Firecrawl
+  slug: firecrawl
+  added_on: '2026-12-03'
+  type: 免费API
+  model_name: 网页抓取 / 站点爬取，输出 LLM 可直接用的 Markdown
+  free_type: 每月重置
+  quota: Free 档每月 1,000 积分，1 积分约等于 1 页基础抓取（Search 每 10 条结果 2 积分，JSON 抽取每页 5 积分），2
+    个并发浏览器，抓取 / 映射 / 搜索 10 次/分钟，无需绑卡，具体以官网为准
+  validity: 每月刷新、长期有效（官方未标注截止）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://www.firecrawl.dev/
+  rule_url: https://www.firecrawl.dev/pricing
+  remark: 官方定价页写明失败请求不计费、积分不结转、超出后按 $5 加购 1,000 积分（仅付费档）。开源版可自托管，适合给 RAG 与 agent 抓网页。
+  source_id: free-for-dev
+  tags:
+  - 国内可访问
+  - 每月免费
+- name: Context.dev
+  slug: context-dev
+  added_on: '2026-12-03'
+  type: 免费API
+  model_name: 网页抓取 / 搜索 / 站点地图，返回结构化数据
+  free_type: 每月重置
+  quota: Free 档每月 1,000 积分（标准抓取 1 积分/次，带 JSON 抽取 5 积分/页），2 个并发、10 次/分钟，包含 JS 渲染与代理，具体以官网为准
+  validity: 每月刷新、长期有效（官方未标注截止）
+  need_realname: 否
+  need_credit_card: 以官网为准
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://www.context.dev/
+  rule_url: https://www.context.dev/pricing
+  remark: 官方定价页未说明是否需绑卡，以注册流程为准。按积分统一计费，搜索、爬取、品牌信息、人物检索共用同一池。
+  source_id: free-for-dev
+  tags:
+  - 国内可访问
+  - 每月免费
+- name: Brave Search API
+  slug: brave-search-api
+  added_on: '2026-12-03'
+  type: 免费API
+  model_name: 独立索引的网页 / 新闻 / 图片搜索，适合 RAG 与 agent
+  free_type: 每月重置
+  quota: Free 档每月 $5 额度（Search 按 $5 / 1,000 次请求计，约 1,000 次/月），Search 接口 50 次/秒；需绑定信用卡做身份验证，按预付费额度扣减，具体以官网为准
+  validity: 每月刷新，官方未标注截止
+  need_realname: 否
+  need_credit_card: 是
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://brave.com/search/api/
+  rule_url: https://brave.com/search/api/
+  remark: 官方页面同时出现「每月 $5 免费额度」与「每月最高 $20 免费调用」两种说法，实际额度以控制台为准；绑卡是为防滥用，不是订阅，不用不会扣费。
+  source_id: free-for-dev
+  tags:
+  - 国内可访问
+  - 每月免费
+  - 海外服务
+- name: Algolia
+  slug: algolia
+  added_on: '2026-12-03'
+  type: 免费API
+  model_name: 托管搜索（拼写容错 / 相关性 / 前端组件库）
+  free_type: 每月重置
+  quota: Free 档每月 10,000 次搜索请求、50,000 条记录、5,000 次推荐请求、5,000 次爬取，无需信用卡，具体以官网为准
+  validity: 每月刷新、长期有效（官方标注无到期）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://www.algolia.com/
+  rule_url: https://www.algolia.com/pricing
+  remark: 超出后搜索按 $0.50 / 1,000 次起、记录按 $0.40 / 1,000 条计（Grow 档）。NeuralSearch 与 AI 排序在付费档（Grow
+    Plus 及以上），免费档是关键词搜索。
+  source_id: free-for-dev
+  tags:
+  - 国内可访问
+  - 每月免费
+- name: Geekflare API
+  slug: geekflare-api
+  added_on: '2026-12-03'
+  type: 免费API
+  model_name: 网页抓取 / 搜索 / 截图 / DNS 查询，共 16 个接口
+  free_type: 每月重置
+  quota: Free 档每月 500 积分、1 名成员、1 次/秒，失败请求不计费；网页抓取 0.25–1 积分/页，搜索 2 积分，截图 / PDF 5 积分，元数据
+    / DNS 0.5 积分，具体以官网为准
+  validity: 每月刷新、长期有效（官方 FAQ 写明每月重置）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://geekflare.com/api/
+  rule_url: https://geekflare.com/api/
+  remark: 16 个接口共用一个积分池、一把 Key，可直接当 MCP 服务给 Claude / ChatGPT / Cursor 用；免费档日志保留 7
+    天。
+  source_id: free-for-dev
+  tags:
+  - 国内可访问
+  - 每月免费
+- name: IPstack
+  slug: ipstack
+  added_on: '2026-12-03'
+  type: 免费API
+  model_name: IP 地理位置查询
+  free_type: 每月重置
+  quota: Free 档每月 100 次请求，仅返回地理位置字段，不含时区 / 货币 / 连接与威胁模块，不支持商业用途，具体以官网为准
+  validity: 每月刷新、长期有效（官方标注无需信用卡）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://ipstack.com/
+  rule_url: https://ipstack.com/pricing
+  remark: 免费档限非商业使用；要商用或要完整字段需 Basic 档（$12.99/月、50,000 次）。也可作为 MCP 工具接进 agent。
+  source_id: free-for-dev
+  tags:
+  - 国内可访问
+  - 每月免费
+- name: Browse AI
+  slug: browse-ai
+  added_on: '2026-12-03'
+  type: 免费API
+  model_name: 网页数据抽取与监控（无代码 / REST API）
+  free_type: 每月重置
+  quota: Free 档每月 50 积分（约 50 页或 500 行数据），1 个域名，robots 不限，REST API 与 webhook 同享；无需绑卡、长期有效，具体以官网为准
+  validity: 每月刷新、长期有效（官方明确不是试用）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://www.browse.ai/
+  rule_url: https://www.browse.ai/pricing
+  remark: 计费规则是「一页算一积分、十行算一积分，取大者」；监控每跑一次都计积分，数据保留 90 天。
+  source_id: free-for-dev
+  tags:
+  - 国内可访问
+  - 每月免费
+- name: Pantry
+  slug: pantry
+  added_on: '2026-12-03'
+  type: 后端·数据库
+  model_name: 云端 JSON 存储（CRUD API）
+  free_type: 永久免费
+  quota: 免费：100 个 basket（JSON 对象），每个最大 1.44 MB，合计约 100 MB 存储；无需自建数据库，具体以官网为准
+  validity: 长期免费（项目开源，官方未设到期）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://getpantry.cloud/
+  rule_url: https://getpantry.cloud/
+  remark: 适合小项目、hackathon 与原型；提供 CRUD API、只读公开 URL、可选 JSON Schema 校验；不提供 SQL 与事务。
+  source_id: free-for-dev
+  tags:
+  - 国内可访问
+  - 永久免费
+  - 免Key
+- name: Agent Data Hub
+  slug: agent-data-hub
+  added_on: '2026-12-03'
+  type: 免费API
+  model_name: 官方统计数据 / 汇率 / 央行利率（只读数据连接器）
+  free_type: 每日重置
+  quota: 免费：每个 IP 每天 1,000 次数据调用（全部工具共享，UTC 0 点重置），无需账号与 API Key，具体以官网为准
+  validity: 长期有效（官方未标注截止）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://api.agentdatahub.de/
+  rule_url: https://api.agentdatahub.de/docs
+  remark: 只读连接器，覆盖 466 个端点、4 万余条目录（World Bank / Eurostat / Destatis / ECB / OECD 等），每条结果带来源、许可证与数据新鲜度；MCP
+    地址 https://api.agentdatahub.de/mcp。
+  source_id: free-for-dev
+  tags:
+  - 国内可访问
+  - 每日免费
+  - 免Key
+- name: XposedOrNot
+  slug: xposedornot
+  added_on: '2026-12-03'
+  type: 免费API
+  model_name: 邮箱 / 域名泄露查询
+  free_type: 每日重置
+  quota: 免费：按 IP 限流，社区 API 单工具每小时 25–100 次、每天 50–500 次（邮箱泄露查询为 100 次/天），无需账号与 Key，具体以官网为准
+  validity: 长期有效（官方 FAQ 说明免费档长期开放）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://xposedornot.com/
+  rule_url: https://xposedornot.com/mcp
+  remark: MCP 端点 https://api.xposedornot.com/mcp，可直接接 Claude / Cursor / Cline；要更高并发需付费
+    xonAPI+。
+  source_id: free-for-dev
+  tags:
+  - 国内可访问
+  - 每日免费
+  - 免Key
+- name: Voxell Forge
+  slug: voxell-forge
+  added_on: '2026-12-03'
+  type: 大模型API
+  model_name: Turbo 文本嵌入（1024 维）、Pro（2560 维）
+  free_type: 永久免费
+  quota: Turbo 文本嵌入模型免费使用、无需绑卡；Pro（2560 维）为付费。官方未公布免费档的速率与配额，具体以官网为准
+  validity: 长期有效（官方文档标注 Turbo 免费）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 是
+  access_note: 国内可直连
+  official_url: https://voxell.ai/
+  rule_url: https://voxell.ai/docs/
+  remark: OpenAI 兼容，base URL 填 https://api.voxell.ai/v1，用 Google 账号登录后拿 Key。同站还有 RAG（Answers）与自托管实时同步（Lux），那些不是免费档。
+  source_id: free-for-dev
+  tags:
+  - 国内可访问
+  - 永久免费
+  - OpenAI兼容
+- name: v0
+  slug: v0
+  added_on: '2026-12-03'
+  type: AI编程助手
+  model_name: React / shadcn-ui / Tailwind 界面生成（Vercel 出品）
+  free_type: 每日重置
+  quota: Free 档新用户一次性 $5 额度，另有每天 7 条消息上限；支持 Design Mode 与 GitHub 同步，具体以官网为准
+  validity: 每日额度长期有效（官方未标注截止），新用户额度一次性
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://v0.app/
+  rule_url: https://v0.app/pricing
+  remark: 生成的是可复制粘贴的 React 代码，可直接部署到 Vercel。付费 Plus $30/月含每月 $30 额度与每日登录 $2 额度。
+  source_id: free-for-dev
+  tags:
+  - 国内可访问
+  - 每日免费
+- name: Roboflow
+  slug: roboflow
+  added_on: '2026-12-03'
+  type: AI推理工具
+  model_name: 视觉模型训练与推理（RF-DETR / YOLO / SAM / Qwen3-VL 等 50+）
+  free_type: 每月重置
+  quota: Free 档每月 10 积分，约可训练 30 个模型或跑 80,000 次推理；20 个项目，工作区与模型默认私有，具体以官网为准
+  validity: 每月刷新、长期有效（官方未标注截止）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://roboflow.com/
+  rule_url: https://roboflow.com/pricing
+  remark: 训练、推理、标注都消耗积分；自托管 Inference 免费，模型权重可下载（部分模型商用需额外许可）。数据默认私有，可选择性发布到 Roboflow
+    Universe。
+  source_id: free-for-dev
+  tags:
+  - 国内可访问
+  - 每月免费
+- name: Modal
+  slug: modal
+  added_on: '2026-12-03'
+  type: 云服务器·容器
+  model_name: Serverless GPU / CPU 容器，按秒计费
+  free_type: 每月重置
+  quota: Starter 档 $0 起、按用量计费，每月含 $30 免费额度；3 个席位、250 个容器 / 10 个 GPU 并发、每月 1 TiB 出网，具体以官网为准
+  validity: 每月发放、长期有效（官方未标注截止）
+  need_realname: 否
+  need_credit_card: 以官网为准
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://modal.com/
+  rule_url: https://modal.com/pricing
+  remark: 只按实际计算时间计费，闲置不计费；H100 约 $0.001192/秒、CPU 约 $0.0000131/核/秒。学术用户可申请最高 $10,000
+    额度，初创另有 credit 计划。
+  source_id: free-for-dev
+  tags:
+  - 国内可访问
+  - 每月免费
+- name: Catalyst by Zoho
+  slug: catalyst-zoho
+  added_on: '2026-12-03'
+  type: 云服务器·容器
+  model_name: Serverless 函数 / 容器 / 数据库 / 前端托管 / QuickML
+  free_type: 每月重置
+  quota: 免费档每月自动重置、长期有效：Functions 25,000 GB-秒、AppSail 900 GB-分钟、Data Store 2 GB、Stratus
+    文件存储 5 GB、Web Client 托管 30 万次请求、QuickML 100 万输入 / 50 万输出 token、Zia 各接口 100 次，具体以官网为准
+  validity: 每月重置、长期有效（官方 FAQ 明确无到期）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://catalyst.zoho.com/
+  rule_url: https://catalyst.zoho.com/free-tier.html
+  remark: 注册免费档无需绑卡。单项目超出免费额度后按每项目最低 $5/月计费，不用就删项目；新用户另有 $250 六个月额度（领这个要绑卡）。
+  source_id: free-for-dev
+  tags:
+  - 国内可访问
+  - 每月免费
+- name: Langfuse
+  slug: langfuse
+  added_on: '2026-12-03'
+  type: AI观测·评测
+  model_name: LLM 追踪 · 提示词管理 · 评测
+  free_type: 永久免费
+  quota: Cloud Hobby 档 $0、无需信用卡：每月 50,000 units（一次观测计 1 unit）、2 个用户、数据保留 30 天、摄取限
+    1,000 请求/分钟；MIT 许可能自托管，自托管不计用量
+  validity: 长期有效（免费档常设，官方未标注截止日期）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://langfuse.com/
+  rule_url: https://langfuse.com/pricing
+  remark: 真正不限量得自托管，Cloud 免费档 30 天就删数据；Hobby 只有 2 个席位，团队一上人就得升 Core（$29/月）。MIT 开源，但被
+    ClickHouse 收购后的路线值得留意。
+  source_id: vendor-ai-observability
+  tags:
+  - 海外服务
+  - 国内可访问
+  - 永久免费
+  - 开源
+  - 可自托管
+- name: LangSmith
+  slug: langsmith
+  added_on: '2026-12-03'
+  type: AI观测·评测
+  model_name: Agent 追踪 · 评测 · LangGraph 部署
+  free_type: 永久免费
+  quota: Developer 档 $0/席位：1 个席位、每月 5,000 条 base trace，超量按 $0.005/条计；base trace 默认只保留
+    14 天，开启在线评测会自动延长留存
+  validity: 长期有效（免费档常设）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://smith.langchain.com/
+  rule_url: https://www.langchain.com/pricing
+  remark: 按 trace 计费、不按 span 计，多步 Agent 一次运行算 1 条，这点比按 span 计的同行省。但 1 个席位 + 14 天留存，只够单人调试；自托管只在
+    Enterprise 且要 license。
+  source_id: vendor-ai-observability
+  tags:
+  - 海外服务
+  - 国内可访问
+  - 永久免费
+- name: Arize AX / Phoenix
+  slug: arize
+  added_on: '2026-12-03'
+  type: AI观测·评测
+  model_name: AX 托管云 + Phoenix 开源自托管
+  free_type: 永久免费
+  quota: AX Free $0、无需信用卡：每月 25,000 个 trace span、1 GB 摄取量、15 天留存，用户数与评测次数不限；Phoenix
+    可自托管，用量只受自己机器限制
+  validity: 长期有效（免费档常设，官方未标注截止日期）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://arize.com/
+  rule_url: https://arize.com/pricing/
+  remark: Phoenix 是 Elastic License 2.0 的「源码可见」项目，不是 OSI 开源，别拿它对外提供托管服务。25k span 在
+    Agent 场景烧得很快，一次请求通常就 8–15 个 span。
+  source_id: vendor-ai-observability
+  tags:
+  - 海外服务
+  - 国内可访问
+  - 永久免费
+  - 可自托管
+- name: Braintrust
+  slug: braintrust
+  added_on: '2026-12-03'
+  type: AI观测·评测
+  model_name: 评测 · 数据集 · 生产追踪
+  free_type: 每月重置
+  quota: Starter $0、无需信用卡：每月 10,000 次评分（scores）、1 GB 处理后数据、14 天留存，另含每月 $10 模型额度；用户、项目、数据集与实验数量不限
+  validity: 每月重置、长期有效
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://www.braintrust.dev/
+  rule_url: https://www.braintrust.dev/pricing
+  remark: 免费档不限席位是最大优势——产品经理、领域专家都能进来看结果，不用按人头买许可。代价是 14 天留存做不了月度回归对比，下一档直接 $249/月。
+  source_id: vendor-ai-observability
+  tags:
+  - 海外服务
+  - 国内可访问
+  - 每月免费
+- name: Opik（Comet）
+  slug: opik-comet
+  added_on: '2026-12-03'
+  type: AI观测·评测
+  model_name: 追踪 · 评测 · 提示词自动优化
+  free_type: 每月重置
+  quota: Cloud 免费档 $0、无需信用卡：每月 25,000 spans、最多 10 名成员、60 天数据留存；Pro $19/月提到 100k spans；Apache
+    2.0 自托管不限量
+  validity: 每月重置、长期有效
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://www.comet.com/site/products/opik/
+  rule_url: https://www.comet.com/site/pricing/
+  remark: 自托管跑的是完整产品，不是阉割版，这点比多数「开源自托管只给社区版」的同行实在。云免费档 60 天留存也比 Langfuse 慷慨；但仍按 span
+    计，多步 Agent 要自己估量。
+  source_id: vendor-ai-observability
+  tags:
+  - 海外服务
+  - 国内可访问
+  - 每月免费
+  - 开源
+  - 可自托管
+- name: LangWatch
+  slug: langwatch
+  added_on: '2026-12-03'
+  type: AI观测·评测
+  model_name: 追踪 · 评测 · Agent 模拟压测
+  free_type: 每月重置
+  quota: Developer 免费档：每月 50,000 events、2 个用户、14 天数据访问，另含各 3 个场景 / 模拟 / 自定义评测；无需信用卡
+  validity: 每月重置、长期有效
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://langwatch.ai/
+  rule_url: https://langwatch.ai/pricing
+  remark: 特色是用 AI 扮演用户跑多轮对话压测，上线前找漏洞比人肉点强。免费档 14 天 + 2 席位只够验证；正式团队要 Growth（按席位 + 事件计费）。自托管不加
+    license 也能跑基础功能，SSO/RBAC 才要 Enterprise。
+  source_id: vendor-ai-observability
+  tags:
+  - 海外服务
+  - 国内可访问
+  - 每月免费
+  - 可自托管
+- name: Latitude
+  slug: latitude
+  added_on: '2026-12-03'
+  type: AI观测·评测
+  model_name: 生产追踪 · 故障聚类 · 评测数据集
+  free_type: 每月重置
+  quota: Starter $0：每月 20,000 credits、30 天数据留存、席位不限（超额硬截断、不自动扣费）；Pro $99/月给 100k credits；MIT
+    许可能自托管
+  validity: 每月重置、长期有效
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://latitude.so/
+  rule_url: https://latitude.so/pricing
+  remark: 强项在事后：把相似的失败会话聚成一个 issue，再派 Claude Code / Cursor 去改并开 PR。数据托管在欧洲（西班牙公司），在意数据出境的可以看这条。
+  source_id: vendor-ai-observability
+  tags:
+  - 海外服务
+  - 国内可访问
+  - 每月免费
+  - 开源
+  - 可自托管
+- name: Maxim AI
+  slug: maxim-ai
+  added_on: '2026-12-03'
+  type: AI观测·评测
+  model_name: 评测 · Agent 模拟 · 生产观测
+  free_type: 永久免费
+  quota: Developer 档 Free Forever：最多 3 个席位、1 个工作区、每月 10,000 条日志、3 天数据留存；模拟运行与在线评测不含在免费档，需
+    Professional（$29/席/月起）
+  validity: 长期有效（官方标 Free Forever）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://www.getmaxim.ai/evals
+  rule_url: https://www.getmaxim.ai/evals/pricing
+  remark: 免费档给的是日志 + 基础实验，3 天留存基本只能当调试窗口，压测和在线评测都在付费档。官网首页现在主推 Bifrost 网关，评测平台的定价要进
+    /evals/pricing 才看得到。
+  source_id: vendor-ai-observability
+  tags:
+  - 海外服务
+  - 国内可访问
+  - 永久免费
+- name: Future AGI
+  slug: future-agi
+  added_on: '2026-12-03'
+  type: AI观测·评测
+  model_name: 追踪 · 评测 · 网关 · 护栏
+  free_type: 每月重置
+  quota: 免费档无卡：每月 50 GB trace 存储、2,000 AI credits、10 万次网关请求、100 万文本模拟 token + 60 分钟语音模拟，30
+    天留存，成员与项目不限
+  validity: 每月重置、长期有效
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://futureagi.com/
+  rule_url: https://futureagi.com/pricing
+  remark: 把追踪、评测、网关、护栏、模拟塞进一条流水线，不想拼五个工具的小团队可以看。核心 Apache 2.0，Docker Compose 可自托管。2,000
+    credits 只够轻量跑，LLM 评审走 BYOK 才不烧额度。
+  source_id: vendor-ai-observability
+  tags:
+  - 海外服务
+  - 国内可访问
+  - 每月免费
+  - 开源
+  - 可自托管
+- name: telemetry.dev
+  slug: telemetry-dev
+  added_on: '2026-12-03'
+  type: AI观测·评测
+  model_name: OpenTelemetry 追踪 · 成本 · MCP 分析
+  free_type: 每月重置
+  quota: Free $0、无需信用卡：每月 30,000 个摄取单元（每个 span / 日志 / 指标各算 1 个）、14 天留存、1 个项目、2 个席位；用量到
+    36,000 单元即拒收
+  validity: 每月重置、长期有效
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://telemetry.dev/
+  rule_url: https://telemetry.dev/pricing
+  remark: 按 span 计的单位，一条 5 个 span 的 trace 就是 5 个单元，接生产前先算量。超限不是扣费而是返回 429 拒收，数据就断了。纯
+    OTLP 接入，已有 OpenTelemetry 体系的话迁移成本最低。
+  source_id: vendor-ai-observability
+  tags:
+  - 海外服务
+  - 国内可访问
+  - 每月免费
+- name: evalship
+  slug: evalship
+  added_on: '2026-12-03'
+  type: AI观测·评测
+  model_name: PR 级评测门禁 · 生产调用监控
+  free_type: 永久免费
+  quota: Free $0：公开仓库不限量免费；私有仓库 1 个、2 个用户、30 天评测历史，每月评测事件额度官网定价页标为 25 万条（该数字近期调整过，下单前以官网为准）
+  validity: 长期有效（免费档常设）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://evalship.com/
+  rule_url: https://evalship.com/docs/pricing
+  remark: 它不做追踪面板，只管「这次改动弄坏了哪些 eval」，靠 GitHub App 在每个 PR 上留评论、必要时卡住合并，和 Langfuse /
+    Braintrust 并存而不是替代。eval 跑在你自己的机器或 CI 上，模型 Key 不用交给它。
+  source_id: vendor-ai-observability
+  tags:
+  - 海外服务
+  - 国内可访问
+  - 永久免费
+- name: AgentOps
+  slug: agentops
+  added_on: '2026-12-03'
+  type: AI观测·评测
+  model_name: 智能体追踪 · 会话回放 · 成本追踪
+  free_type: 每月重置
+  quota: Basic $0、无需信用卡：每月 5,000 events（一次 LLM 调用、工具调用或多智能体交互各计 1 个），含框架无关 SDK、400+
+    模型的调用成本追踪、会话回放与分析；日志留存与导出要升 Pro
+  validity: 每月重置、长期有效
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://www.agentops.ai/
+  rule_url: https://www.agentops.ai/#pricing
+  remark: 按「事件」不按请求计，一次多智能体运行几十个事件是常态，5,000/月认真开发两三天就见底，当评估档用、别当免费额度用。强项是多智能体时间线回放，CrewAI
+    / AutoGen / LangGraph 是一等公民；只有单次 LLM 调用的话用它偏浪费。
+  source_id: vendor-ai-observability
+  tags:
+  - 海外服务
+  - 国内可访问
+  - 每月免费
+- name: Weights & Biases Weave
+  slug: weave
+  added_on: '2026-12-03'
+  type: AI观测·评测
+  model_name: 追踪 · 评估 · 评分器（挂在 W&B 平台内）
+  free_type: 永久免费
+  quota: Free 档 $0（官方定位个人开发）：每月 1 GB Weave 数据摄取、5 GB 存储、最多 5 个 model seats，含追踪、评估、scorer
+    与生产监控；超出摄取按 $0.10/MB 计，Pro $60/月起给 1.5 GB 摄取与 100 GB 存储
+  validity: 长期有效（免费档常设）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://wandb.ai/site/weave/
+  rule_url: https://wandb.ai/site/pricing
+  remark: 免费额度按「摄取字节」算而不是按条数，1 GB 在真实流量下很快见底，超量 $0.10/MB 折合 $100/GB——这才是把人推去 Pro 的真正原因。已经在
+    W&B 里记实验的团队接入几乎零成本，评估结果就落在原来那堆 run 旁边；不用的团队，单为追踪引入一整套平台偏重。2026 年被 CoreWeave 收购，定价与品牌正向
+    CoreWeave Forge 迁移，下单前看清合同主体。
+  source_id: vendor-ai-observability
+  tags:
+  - 海外服务
+  - 国内可访问
+  - 永久免费
+- name: Confident AI（DeepEval）
+  slug: confident-ai
+  added_on: '2026-12-03'
+  type: AI观测·评测
+  model_name: LLM 评测 · 回归测试 · 追踪看板
+  free_type: 永久免费
+  quota: Free Forever $0：2 个用户席位、1 个项目、每周 5 次测试运行（超出锁定）、1 GB-month trace spans（超出丢弃）；配套的
+    DeepEval 是 Apache-2.0 开源库，本地与 CI 里跑评测不限次数
+  validity: 长期有效（免费档常设）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连
+  official_url: https://www.confident-ai.com/
+  rule_url: https://www.confident-ai.com/pricing
+  remark: 免费档的价值主要在 DeepEval 这个库本身——开源、能塞进 pytest，评测在你自己的机器或 CI 上跑，只有要把结果推到云端看板才受「每周
+    5 次」限制。云端下一档直接 $200/月，中间没有档位，个人和小团队基本就停在免费档。多数指标要调 LLM 打分，那部分 token 钱自付。
+  source_id: vendor-ai-observability
+  tags:
+  - 海外服务
+  - 国内可访问
+  - 永久免费
+- name: Perch AI
+  slug: perch-ai
+  added_on: '2026-12-03'
+  type: AI推理工具
+  model_name: Agent 客户端（Web / 桌面 / CLI）+ 托管模型用量
+  free_type: 每月重置
+  quota: Starter $0：每月 20,000 PT 模型用量（1,000 PT = $1，即每月 $20），免费模型含 Laguna S 2.1、DeepSeek
+    V4.1 Flash（1M 上下文）、GLM 5.3 Flash；Qwen 3.8 Max 限免已于 2026-11-20 结束；截图与 BYOK 不占额度，具体以官网为准
+  validity: 每月重置，额度不结转
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（境外服务，大陆访问不稳定）
+  official_url: https://www.perchai.app/
+  rule_url: https://www.perchai.app/pricing
+  remark: 官网 FAQ 明写 No card needed、无候补名单，注册即生效。注意 PT 是按美元计价的用量单位不是 token 数，花多少去 Usage
+    页看。套餐不含直接 API（Pro/Ultra 也不含），官方警告直调内部接口可能被拦截限流、反复尝试会封号；第三方 perch2api 把内部接口包成 OpenAI
+    兼容网关，正是官方禁止的那件事，别用主力账号试。Starter Data Program（Perch 出资的用量经脱敏用于训练评估）默认开，介意去 Settings
+    → Privacy 关掉；BYOK 接自己的 Key 不受 Perch 限额，也不动这 20 刀。
+  source_id: vendor-official
+  tags:
+  - 海外服务
+  - 每月免费
+  - 免信用卡
+  - Agent
+- name: Daytona
+  slug: daytona-sandbox
+  added_on: '2026-12-04'
+  type: 云服务器·容器
+  model_name: 1 核 1G 容器沙箱（daytonaio/sandbox）
+  free_type: 新用户一次性
+  quota: 免卡注册即得 $100 算力额度；再绑信用卡额外 +$100，凑齐官网宣传的 $200（实测钱包默认 $100，绑卡才到 $200）。额度有效期
+    2026-12-02 注册后一年内（文章实测口径至 2027-12-02）。按秒计费：vCPU $0.0504/h、内存 $0.0162/GiB/h、存储
+    $0.000108/GiB/h（前 5G 免费）；1 核 1G 机约可跑 62 天、4 核 8G 约 12 天、H100 约 40 小时。GPU：4090
+    $0.57/h、H100 $2.47/h、H200 $2.87/h，具体以官网为准
+  validity: 免费额度一年内有效
+  need_realname: 否
+  need_credit_card: 以官网为准
+  openai_compatible: 否
+  access_note: 需要特殊网络（境外服务，中国大陆访问未核实）
+  official_url: https://www.daytona.io/
+  rule_url: https://www.daytona.io/pricing
+  remark: '给的是容器沙箱不是独立虚拟机（返回字段 sandboxClass: container）：进机器 nproc 显示的 64 核、free 显示的
+    700 多 G 内存都是宿主机，实际配额就是 1 核 1G。控制台创建按钮偶发卡转圈，改用 API key 调接口可一次建成。15 分钟无操作自动停机、7
+    天无动归档，停机/归档都不删数据。SDK 2.x 接口路径有变（d.get() → d.v0.get()），照抄老教程会报错。免费额度用尽后按秒计费，需绑卡。'
+  source_id: vendor-infra
+  tags:
+  - 海外服务
+  - 容器沙箱
+  - 免费算力
+  - GPU
+- name: Fish Audio
+  slug: fish-audio
+  added_on: '2026-12-04'
+  type: 大模型API
+  model_name: 语音合成 TTS / 声音克隆（Fish Speech 系列）
+  free_type: 每月重置
+  quota: 免费版 $0/月、无需信用卡：每月 8,000 积分，约可生成 7 分钟语音（官方 FAQ：每分钟生成消耗约 600–625 积分），单次最多 500
+    字符；提供 REST 与 WebSocket 接口，具体以官网为准
+  validity: 每月刷新、长期有效（官方未标注截止）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（境外服务，大陆访问未核实）
+  official_url: https://fish.audio/
+  rule_url: https://fish.audio/plan/
+  remark: 免费档够测试音色和短句，长文本要拆成 500 字符以内分段。声音克隆功能与商用授权范围以官网定价页为准；免费档生成的音频商用限制官网未在定价页写明，商用前自行核对条款。
+  source_id: free-for-dev
+  tags:
+  - 海外服务
+  - 每月免费
+  - 免绑卡
+  - 语音合成
+- name: NLP Cloud
+  slug: nlp-cloud
+  added_on: '2026-12-04'
+  type: 大模型API
+  model_name: NLP 任务 API（NER / 情感 / 分类 / 翻译 / 摘要，spaCy 与 transformers 开源模型）
+  free_type: 永久免费
+  quota: Free 档 $0、无需信用卡：所有预训练模型可免费测试，速率约 3 请求/分钟、并发 2（官方教程口径；定价页标 Free 档 $0、Parallel
+    Requests 2，各模型具体请求频率标 Variable）。按量付费档另赠 $15 初始额度，但那档需绑卡，不计入免费档。具体以官网为准
+  validity: 长期有效（官方未标注截止）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（境外服务，大陆访问未核实）
+  official_url: https://nlpcloud.com/
+  rule_url: https://nlpcloud.com/zh/pricing.html
+  remark: 免费档定位就是测试模型质量，速率很低（分钟级请求数），不适合生产。注册后在 dashboard 直接拿 API token。另有 $15 赠金属于后付费档、需绑卡，别和免费档混为一谈。数据隐私口径为
+    HIPAA/GDPR/CCPA 合规、不存数据、不拿客户数据训练。
+  source_id: free-for-dev
+  tags:
+  - 海外服务
+  - 长期免费
+  - 免绑卡
+  - NLP
+- name: Tavily
+  slug: tavily
+  added_on: '2026-12-04'
+  type: 免费API
+  model_name: AI Agent 联网搜索 API（实时网页检索 + 结构化结果）
+  free_type: 每月重置
+  quota: Researcher 免费档 $0/月、无需信用卡：每月 1,000 API credits，含邮件支持；按量档 $0.008/credit。另有创业公司计划
+    10 万 credits、学生免费计划，属专项申请。具体以官网为准
+  validity: 每月刷新、长期有效（官方未标注截止）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（境外服务，大陆访问未核实）
+  official_url: https://tavily.com/
+  rule_url: https://tavily.com/pricing
+  remark: 给 AI Agent 做实时联网检索用，返回结构化、分块的内容，主打低延迟（官方称 /search p50 约 180ms）。免费档 1,000
+    credits/月够个人试验；搜索结果配额按 credit 计，不同 endpoint 消耗不同。官网已宣布加入 Nebius，服务条款与定价以后续官网为准。
+  source_id: free-for-dev
+  tags:
+  - 海外服务
+  - 每月免费
+  - 免绑卡
+  - AI搜索
+- name: Devin
+  slug: devin
+  added_on: '2026-12-04'
+  type: AI编程助手
+  model_name: SWE-2 Flash Medium（Free 档可选）；SWE-1.6 Slow（产品内可见）
+  free_type: 永久免费
+  quota: 官网 Free 档 $0：轻量 Agent 编码额度、模型可选范围受限，无限 inline edits 与无限 Tab completions。官方文档写明
+    SWE-2 Flash Medium 可在 Free plan 选择，High / Max 需付费；SWE-2 Flash 当前免费至 2026-12-04
+    18:00 UTC，之后按 token 计费。免费模型不计入配额，达到上限后等待下一次每日或每周重置。SWE-1.6 Slow 在产品模型选择器中可见，但官网未列免费承诺。
+  validity: Free 档长期有效；SWE-2 Flash 当前免费窗口至 2026-12-04 18:00 UTC，之后以官网价格为准
+  need_realname: 否
+  need_credit_card: 以官网为准
+  openai_compatible: 否
+  access_note: 需要特殊网络（境外服务，大陆访问未核实）
+  official_url: https://devin.ai/download
+  rule_url: https://devin.ai/pricing
+  remark: Devin 是 Cognition 的编程 Agent，提供 Desktop / CLI / Cloud；免费档主要落在本地 Desktop 与
+    CLI，官方模型页写明 SWE-2 Flash 不在 Devin Cloud。官方博客说 Teams / Pro / Max 的免费 SWE 能力会长期保留、Teams
+    每用户 2 个 Free mode 并发会话，这不等于个人 Free 档有云端 Agent。模型与价格变动很快，收录时按官网定价页与模型文档实时核对。
+  source_id: vendor-coding-agent
+  tags:
+  - 海外服务
+  - 限时免费
+  - 代码补全
+  - Free档

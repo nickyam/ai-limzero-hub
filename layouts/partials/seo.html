@@ -23,7 +23,7 @@
 {{- $isDetail := false -}}
 {{- with .Params.official_url }}{{ $isDetail = true }}{{ end -}}
 
-{{- $all := hugo.Data.resources -}}
+{{- $all := hugo.Data.resources_active -}}
 {{- $types := slice -}}
 {{- range $all -}}
   {{- if not (in $types .type) }}{{ $types = $types | append .type }}{{ end -}}

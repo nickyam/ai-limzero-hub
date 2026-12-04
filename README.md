@@ -75,6 +75,7 @@ ai-limzero-hub/
 ├── config.toml                 # Hugo 配置（baseURL、板块名、Slogan、SearchIndex 输出）
 ├── data/
 │   ├── resources.yaml          # ★ 全部资源条目（唯一来源，编辑这里）
+│   ├── resources_active.yaml   # gen_resources.py 产物：对外可见条目（勿手改）
 │   ├── featured.yaml           # 首页/板块卡精选（只存 slug 与 id）
 │   ├── portal.yaml             # 生成物：首页与板块的数字、分类、条目行
 │   ├── sources.yaml            # 信源台账（扩充资源时的候选池，三层结构）
@@ -244,6 +245,8 @@ rsync -az --delete \
 | `type` | 分类：大模型API / AI编程助手 / AI观测·评测 / AI推理工具 / 免费API / 云服务器·容器 / 静态托管 / 存储·CDN / 后端·数据库 / 向量数据库 |
 | `slug` | URL 片段，英文小写+中划线，全局唯一（重复会让详情页互相覆盖） |
 | `added_on` | 收录日期 `YYYY-MM-DD`，**可选**；`ingest.py` 自动填当天。带该字段的条目在首页/分类页按日期倒序置顶，并在 `config.toml` 的 `newDays`（默认 30）天内显示 NEW 徽章。老条目不填，保持原顺序 |
+| `status` | 生命周期状态，**可选**：`active`（默认）或 `expired`。标 `expired` 后对外自动隐藏，主库仍保留记录 |
+| `expires_on` | 失效日期 `YYYY-MM-DD`，**可选**。到期后自动对外隐藏并提醒人工复核；适合"限时免费"条目 |
 | `model_name` | 模型名称（非大模型留空） |
 | `free_type` | 新用户一次性 / 每日重置 / 每月重置 / 永久免费 / 学生专属 / 限时免费 |
 | `quota` | 额度说明（token 数量、输入/输出是否分开） |
@@ -325,9 +328,16 @@ python3 scripts/check_urls.py            # 新链接有效性
 
 ---
 
-## 下架失效资源
+## 下架失效资源（半自动）
 
-免费层政策随时会变，厂商砍掉额度时需要把对应条目从 `data/resources.yaml` 中删除，重新构建即可下线。
+免费层政策随时会变。现在有两条退出路径，**都不直接删主库记录**：
+
+1. 已知到期日：在条目上写 `expires_on: "YYYY-MM-DD"`。到日期后 `gen_resources.py` 自动把它从对外数据里排除，详情页被清理，首页计数、精选、最近更新和搜索索引同步减少。
+2. 人工确认失效（链接 404、免费档取消、厂商关停）：把条目改成 `status: expired`。下一次构建即对外隐藏。
+
+被隐藏的条目仍留在 `data/resources.yaml`，带上原因或修改说明即可；`validate.py` 会提示已隐藏条数，便于复核。
+
+对外可见子集写在 `data/resources_active.yaml`，由 `scripts/gen_resources.py` 生成，Hugo 模板、门户数据和链接巡检都读这份；**不要手工编辑**。
 
 定期巡检链接：
 
@@ -335,7 +345,9 @@ python3 scripts/check_urls.py            # 新链接有效性
 python3 scripts/check_urls.py --timeout 20 --delay 0.5
 ```
 
-脚本只输出报告、不修改 YAML；404/410 判为失效，403/429/超时/WAF 拦截判为「需人工确认」（避免误杀）。
+脚本只输出报告、不修改 YAML；404/410 判为失效，403/429/超时/WAF 拦截判为「需人工确认」（避免误杀）。已隐藏资源会被跳过，不消耗巡检请求。
+
+如果确认是永久下线、连记录也不保留，才从 `data/resources.yaml` 删除整条并重新构建；旧详情页会随生成器清理变成 404。
 
 ---
 

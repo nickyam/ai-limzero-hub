@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{- $cat := .Params.category -}}
-{{- $items := where hugo.Data.resources "type" $cat -}}
+{{- $items := where hugo.Data.resources_active "type" $cat -}}
 {{- $freeName := site.Params.freeName -}}
 <nav class="breadcrumb">
   <a href="{{ "" | relURL }}">凌零集</a> / <a href="{{ "free/" | relURL }}">{{ $freeName }}</a> / <a href="{{ "free/categories/" | relURL }}">分类</a> / <span>{{ $cat }}</span>

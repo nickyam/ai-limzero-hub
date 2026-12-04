@@ -3,7 +3,7 @@
        卡片本来就只显示四行）。161 条约 30KB，gzip 后约 10KB。
        前端每次刷新随机抽一条，抽不到就显示服务端渲染的最新一条。 */ -}}
 {{- $out := slice -}}
-{{- range hugo.Data.resources -}}
+{{- range hugo.Data.resources_active -}}
   {{- $out = $out | append (dict
       "n" .name
       "u" (printf "free/resources/%s/" .slug | relURL)

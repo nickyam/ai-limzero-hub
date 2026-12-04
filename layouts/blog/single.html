@@ -24,7 +24,7 @@
           要摘出去，避免和置顶块重复。 */ -}}
 {{- $slug := .Params.related_slug -}}
 {{- with $slug }}
-  {{- $exact := where hugo.Data.resources "slug" . -}}
+  {{- $exact := where hugo.Data.resources_active "slug" . -}}
   {{- with $exact }}
     {{- $r := index . 0 -}}
   <section class="note-pick">
@@ -41,7 +41,7 @@
 {{- /* 分类级兜底列表：精准命中时把本篇摘出去，避免重复 */ -}}
 {{- with .Params.related_cat }}
 {{- $cat := . }}
-{{- $all := where hugo.Data.resources "type" $cat -}}
+{{- $all := where hugo.Data.resources_active "type" $cat -}}
 {{- $items := slice -}}
 {{- range $all -}}
   {{- if ne .slug $slug }}{{ $items = $items | append . -}}{{ end -}}
