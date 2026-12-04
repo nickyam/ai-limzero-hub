@@ -292,6 +292,11 @@ section.blk{margin-top:64px}
 .blk-hd p{margin:0 0 2px;font-size:13px;color:var(--muted)}
 .blk-more{margin-left:auto;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:5px;white-space:nowrap}
 .blk-more:hover{color:var(--accent)}
+/* 首页各区块是 <div class="blk">（非 section.blk），上面 64px 吃不到。
+   给相邻 section.shell 对称的上下间距，让「最近更新 / 按分类浏览」标题
+   落在上下两个卡片框之间正中间（上框→标题 = 标题→下框）。 */
+section.shell + section.shell{margin-top:40px}
+div.blk .blk-hd{margin-bottom:40px}
 
 /* 最近更新（混排时间线） */
 .feed{border:1px solid var(--border);border-radius:var(--r);overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
@@ -698,6 +703,8 @@ main > .google-auto-placed{margin:8px 0 16px}
   .blk-hd{margin-bottom:14px}
   .blk-hd h2{font-size:18px}
   .blk-hd p{display:none}
+  section.shell + section.shell{margin-top:28px}
+  div.blk .blk-hd{margin-bottom:28px}
   .feed a{grid-template-columns:1fr;gap:6px;padding:13px 15px}
   .f-a{display:none}
   .f-k{flex-direction:row;align-items:center;gap:8px}
