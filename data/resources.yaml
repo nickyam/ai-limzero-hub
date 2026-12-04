@@ -3318,3 +3318,59 @@
   remark: "给的是容器沙箱不是独立虚拟机（返回字段 sandboxClass: container）：进机器 nproc 显示的 64 核、free 显示的 700 多 G 内存都是宿主机，实际配额就是 1 核 1G。控制台创建按钮偶发卡转圈，改用 API key 调接口可一次建成。15 分钟无操作自动停机、7 天无动归档，停机/归档都不删数据。SDK 2.x 接口路径有变（d.get() → d.v0.get()），照抄老教程会报错。免费额度用尽后按秒计费，需绑卡。"
   source_id: vendor-infra
   tags: [海外服务, 容器沙箱, 免费算力, GPU]
+
+# ============ 新增（脚本追加，来源见 source_id）============
+
+- name: Fish Audio
+  slug: fish-audio
+  added_on: "2026-12-04"
+  type: 大模型API
+  model_name: 语音合成 TTS / 声音克隆（Fish Speech 系列）
+  free_type: 每月重置
+  quota: "免费版 $0/月、无需信用卡：每月 8,000 积分，约可生成 7 分钟语音（官方 FAQ：每分钟生成消耗约 600–625 积分），单次最多 500 字符；提供 REST 与 WebSocket 接口，具体以官网为准"
+  validity: 每月刷新、长期有效（官方未标注截止）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（境外服务，大陆访问未核实）
+  official_url: "https://fish.audio/"
+  rule_url: "https://fish.audio/plan/"
+  remark: 免费档够测试音色和短句，长文本要拆成 500 字符以内分段。声音克隆功能与商用授权范围以官网定价页为准；免费档生成的音频商用限制官网未在定价页写明，商用前自行核对条款。
+  source_id: free-for-dev
+  tags: [海外服务, 每月免费, 免绑卡, 语音合成]
+
+- name: NLP Cloud
+  slug: nlp-cloud
+  added_on: "2026-12-04"
+  type: 大模型API
+  model_name: NLP 任务 API（NER / 情感 / 分类 / 翻译 / 摘要，spaCy 与 transformers 开源模型）
+  free_type: 永久免费
+  quota: Free 档 $0、无需信用卡：所有预训练模型可免费测试，速率约 3 请求/分钟、并发 2（官方教程口径；定价页标 Free 档 $0、Parallel Requests 2，各模型具体请求频率标 Variable）。按量付费档另赠 $15 初始额度，但那档需绑卡，不计入免费档。具体以官网为准
+  validity: 长期有效（官方未标注截止）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（境外服务，大陆访问未核实）
+  official_url: "https://nlpcloud.com/"
+  rule_url: "https://nlpcloud.com/zh/pricing.html"
+  remark: 免费档定位就是测试模型质量，速率很低（分钟级请求数），不适合生产。注册后在 dashboard 直接拿 API token。另有 $15 赠金属于后付费档、需绑卡，别和免费档混为一谈。数据隐私口径为 HIPAA/GDPR/CCPA 合规、不存数据、不拿客户数据训练。
+  source_id: free-for-dev
+  tags: [海外服务, 长期免费, 免绑卡, NLP]
+
+- name: Tavily
+  slug: tavily
+  added_on: "2026-12-04"
+  type: 免费API
+  model_name: AI Agent 联网搜索 API（实时网页检索 + 结构化结果）
+  free_type: 每月重置
+  quota: "Researcher 免费档 $0/月、无需信用卡：每月 1,000 API credits，含邮件支持；按量档 $0.008/credit。另有创业公司计划 10 万 credits、学生免费计划，属专项申请。具体以官网为准"
+  validity: 每月刷新、长期有效（官方未标注截止）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（境外服务，大陆访问未核实）
+  official_url: "https://tavily.com/"
+  rule_url: "https://tavily.com/pricing"
+  remark: "给 AI Agent 做实时联网检索用，返回结构化、分块的内容，主打低延迟（官方称 /search p50 约 180ms）。免费档 1,000 credits/月够个人试验；搜索结果配额按 credit 计，不同 endpoint 消耗不同。官网已宣布加入 Nebius，服务条款与定价以后续官网为准。"
+  source_id: free-for-dev
+  tags: [海外服务, 每月免费, 免绑卡, AI搜索]

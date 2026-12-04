@@ -1,18 +1,18 @@
 free:
-  count: 193
+  count: 196
   cats: 10
   direct: 89
   hint: 以下条目均无需实名认证、无需绑定信用卡，中国大陆可直接访问。
   pills:
   - name: 大模型API
     slug: 大模型api
-    count: 42
+    count: 44
   - name: AI推理工具
     slug: ai推理工具
     count: 37
   - name: 免费API
     slug: 免费api
-    count: 26
+    count: 27
   - name: AI编程助手
     slug: ai编程助手
     count: 19
@@ -57,6 +57,21 @@ free:
     label: 云服务器·容器
     desc: 免卡注册即得 $100 算力额度；再绑信用卡额外 +$100，凑齐官网宣传的 $200（实测钱包默认 $100…
     date: '2026-12-04'
+  - name: Fish Audio
+    url: free/resources/fish-audio/
+    label: 大模型API
+    desc: 免费版 $0/月、无需信用卡：每月 8,000 积分，约可生成 7 分钟语音（官方 FAQ：每分钟生成消耗约 600–625 积…
+    date: '2026-12-04'
+  - name: NLP Cloud
+    url: free/resources/nlp-cloud/
+    label: 大模型API
+    desc: Free 档 $0、无需信用卡：所有预训练模型可免费测试，速率约 3 请求/分钟、并发 2（官方教程口径…
+    date: '2026-12-04'
+  - name: Tavily
+    url: free/resources/tavily/
+    label: 免费API
+    desc: Researcher 免费档 $0/月、无需信用卡：每月 1,000 API credits，含邮件支持…
+    date: '2026-12-04'
   - name: Firecrawl
     url: free/resources/firecrawl/
     label: 免费API
@@ -66,21 +81,6 @@ free:
     url: free/resources/context-dev/
     label: 免费API
     desc: Free 档每月 1,000 积分（标准抓取 1 积分/次，带 JSON 抽取 5 积分/页），2 个并发、10 次/分钟…
-    date: '2026-12-03'
-  - name: Brave Search API
-    url: free/resources/brave-search-api/
-    label: 免费API
-    desc: Free 档每月 $5 额度（Search 按 $5 / 1,000 次请求计，约 1,000 次/月）…
-    date: '2026-12-03'
-  - name: Algolia
-    url: free/resources/algolia/
-    label: 免费API
-    desc: Free 档每月 10,000 次搜索请求、50,000 条记录、5,000 次推荐请求、5,000 次爬取，无需信用卡…
-    date: '2026-12-03'
-  - name: Geekflare API
-    url: free/resources/geekflare-api/
-    label: 免费API
-    desc: Free 档每月 500 积分、1 名成员、1 次/秒，失败请求不计费；网页抓取 0.25–1 积分/页，搜索 2 积分…
     date: '2026-12-03'
 dsh:
   count: 154
