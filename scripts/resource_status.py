@@ -4,6 +4,7 @@
 字段约定（data/resources.yaml）：
   status      active（默认，可省略）| expired（人工确认失效）
   expires_on  YYYY-MM-DD，可选；到期后自动对外隐藏，但数据仍留在主库
+  expired_on / expired_reason  自动巡检标记 404/410 时写入的下架日期与原因
 
 对外隐藏不等于删数据：主库保留记录，生成器产出的 resources_active.yaml
 只含 active 条目；Hugo 模板、门户数据和链接巡检都读 active 口径。

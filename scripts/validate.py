@@ -125,6 +125,12 @@ def check_item(it: dict, idx: int, rep: Report) -> None:
             rep.err(where, f"expires_on `{exp_raw}` 必须是 YYYY-MM-DD")
         elif exp < today() and norm_status(it) == "active":
             rep.warn(where, f"expires_on {exp.isoformat()} 已到期：对外将自动隐藏，请复核后改规则或标 status=expired")
+    ex_on = it.get("expired_on")
+    if ex_on is not None and str(ex_on).strip():
+        try:
+            datetime.date.fromisoformat(str(ex_on).strip()[:10])
+        except ValueError:
+            rep.err(where, f"expired_on `{ex_on}` 必须是 YYYY-MM-DD")
 
     # 4) 访问备注必须明确表态（首页「国内直连」筛选依赖这个字符串）
     an = it.get("access_note") or ""

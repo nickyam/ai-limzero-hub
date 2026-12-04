@@ -1,6 +1,7 @@
 # 凌零集 · AI 资源清单 数据（唯一来源）。新增/修改资源只需编辑本文件后重跑生成器。
 # 字段说明见 README。
-# 生命周期：status: expired 或 expires_on 已到期的条目仍留在本文件，但会从对外页面与搜索索引隐藏；详见 README「下架失效资源（半自动）」。
+# 生命周期：status: expired 或 expires_on 已到期的条目仍留在本文件，但会从对外页面与搜索索引隐藏；
+# 链接巡检判定 404/410 时会自动写入 status/expired_on/expired_reason 并部署；详见 README「下架失效资源」。
 # 注意：以下额度数字均来自联网检索的厂商公开规则，具体以各厂商官网实时规则为准，请在发布前逐条点击 official_url / rule_url 复核。
 
 # ============ 大模型API ============
@@ -1028,6 +1029,9 @@
   tags: [国内可访问, 需实名, 永久免费, IDE插件]
 
 - name: 讯飞 iFlyCode
+  status: expired
+  expired_on: "2026-12-04"
+  expired_reason: "链接巡检判定 404/410：official_url=https://www.xfyun.cn/services/iflycode → 404"
   slug: xfyun-iflycode
   type: AI编程助手
   model_name: 星火大模型

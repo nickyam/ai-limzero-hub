@@ -1230,26 +1230,6 @@
   - 需实名
   - 永久免费
   - IDE插件
-- name: 讯飞 iFlyCode
-  slug: xfyun-iflycode
-  type: AI编程助手
-  model_name: 星火大模型
-  free_type: 永久免费
-  quota: 个人版免费（有调用次数/频率限制），企业版按席位收费，具体权益以官网为准
-  validity: 长期（个人版）
-  need_credit_card: 否
-  need_realname: 是
-  openai_compatible: 否
-  access_note: 国内可直连
-  official_url: https://www.xfyun.cn/services/iflycode
-  rule_url: https://www.xfyun.cn/doc/spark/Web.html
-  remark: 卖点是对中文指令的理解，中文注释/需求描述转代码相对顺手。生态和插件完善度不如通义灵码、Trae，属备选。需实名。
-  source_id: vendor-cn-llm
-  tags:
-  - 国内可访问
-  - 需实名
-  - 永久免费
-  - IDE插件
 - name: GitHub Copilot Free
   slug: github-copilot-free
   type: AI编程助手
