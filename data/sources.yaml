@@ -117,6 +117,17 @@ sources:
       基础设施免费档：Cloudflare（Pages/Workers/R2/D1）、Supabase、Neon、Turso、
       Upstash、Railway、Render、Fly.io、Koyeb、Deno Deploy、Netlify。
 
+  - id: vendor-coding-agent
+    name: "海外编程 Agent 免费档"
+    layer: vendor
+    kind: html-links
+    url: https://devin.ai/pricing
+    enabled: false
+    trust: high
+    note: >
+      海外编程 Agent / AI 编程助手的官方定价与文档：Devin pricing、Devin Docs 的 AI Models 与配额制用量。
+      坑：免费档常分成「长期轻量额度」和「限时模型免费」两层，必须分开写，别把限时免费写成永久。
+
   # ============ 层三：中文内容源 ============
   - id: cn-wechat-nigusi
     name: "尼古斯·不花钱用AI"
