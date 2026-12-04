@@ -1832,20 +1832,21 @@
   tags:
   - 模型部署
   - 注册赠金
-- name: Nebius AI Studio
+- name: Nebius Token Factory
   slug: nebius-ai-studio
   type: 大模型API
-  model_name: Llama / Qwen / DeepSeek 等开源模型
+  model_name: 开源模型（Llama / Qwen / DeepSeek / GLM 等，以官网为准）
   free_type: 新用户一次性
-  quota: 注册赠送约 $1 试用额度用于接口测试（以官网为准）
-  validity: 赠金用完为止
+  quota: 官方条款写明平台可酌情提供免费 credits 用于试用，具体额度以控制台为准；部分模型可能不支持免费 credits，平台可随时调整或撤回
+  validity: 免费 credits 由官方酌情提供，可随时调整或撤回；以控制台实际显示为准
   need_credit_card: 否
   need_realname: 否
   openai_compatible: 是
   access_note: 需要特殊网络（欧洲服务商，国内需自备网络）
-  official_url: https://studio.nebius.com/
-  rule_url: https://docs.nebius.com/studio/inference/quickstart
-  remark: 额度很小，只够跑通链路；优势是欧盟合规与开源模型齐全，适合对数据出境有要求的项目做备选。
+  official_url: https://tokenfactory.nebius.com/
+  rule_url: https://docs.tokenfactory.nebius.com/quickstart
+  remark: 原 Nebius AI Studio 已更名为 Nebius Token Factory，保留原 slug 避免旧链接失效。官方文档示例为 OpenAI
+    兼容 API；免费 credits 不写固定 $1，按官方条款与控制台实际显示为准。
   source_id: free-for-dev
   tags:
   - 开源模型
@@ -1869,24 +1870,6 @@
   - 开源模型
   - 欧盟合规
   - OpenAI兼容
-- name: Predibase
-  slug: predibase
-  type: 大模型API
-  model_name: 开源模型微调 / 推理
-  free_type: 新用户一次性
-  quota: 注册赠送约 $25 试用额度，30 天内有效，可用于模型微调与推理（以官网为准）
-  validity: 30 天
-  need_credit_card: 以官网为准
-  need_realname: 否
-  openai_compatible: 是
-  access_note: 需要特殊网络（海外服务）
-  official_url: https://predibase.com/
-  rule_url: https://docs.predibase.com/
-  remark: 主打 LoRA 微调，$25 适合做一次小模型微调验证；30 天硬期限，别攒着不用。
-  source_id: free-for-dev
-  tags:
-  - 模型微调
-  - 注册赠金
 - name: Morph LLM
   slug: morph-llm
   type: 大模型API
