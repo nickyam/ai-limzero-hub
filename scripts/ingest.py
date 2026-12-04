@@ -57,7 +57,7 @@ def dump_item(it: dict) -> str:
     """把 dict 渲染成与 resources.yaml 现有风格一致的 YAML 块（保持注释可读性）。"""
     keys = ["name", "slug", "added_on", "type", "model_name", "free_type", "quota", "validity",
             "need_realname", "need_credit_card", "openai_compatible", "access_note", "official_url",
-            "rule_url", "remark", "source_id", "status", "expires_on", "expired_on", "expired_reason", "tags"]
+            "rule_url", "remark", "source_id", "status", "expires_on", "expires_at", "expired_on", "expired_reason", "tags"]
     lines = []
     first = True
     for k in keys:
@@ -72,7 +72,7 @@ def dump_item(it: dict) -> str:
             if not v:
                 continue
             lines.append(f"{prefix}tags: [{', '.join(_yaml_quote(x) for x in v)}]")
-        elif k in ("added_on", "expires_on", "expired_on"):
+        elif k in ("added_on", "expires_on", "expires_at", "expired_on"):
             # 强制字符串：不加引号时 YAML 会解析成 date 对象，Hugo 里会变成 time.Time
             lines.append(f'{prefix}{k}: "{v}"')
         else:

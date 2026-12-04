@@ -55,7 +55,8 @@
 - `data/resources.yaml` 是唯一人工内容源；`python3 scripts/gen_resources.py` 生成
   `data/resources_active.yaml`（对外可见子集）、`content/free/resources/<slug>.md` 与
   `content/free/categories/<type>/_index.md`（后两类不入库）。
-- 链接 404/410 才写 `status: expired` / `expired_on` / `expired_reason`；`expires_on` 到期的活动只隐藏、不改 `status`。
+- 链接 404/410 才写 `status: expired` / `expired_on` / `expired_reason`；`expires_on` / `expires_at` 到期的活动只隐藏、不改 `status`。
+- 域名变更 / 403 / 超时 / 免费档状态存疑进 `ai_review.py` 队列；AI 读证据后高置信才写回，中低置信留队列下轮复查。
   两者都只留在主库、不进 active 子集；Hugo 模板、门户数据、链接巡检一律读 active 口径。详见 README「下架失效资源」。
 - 资源详情页 front matter 由脚本写入 `type: resources`，命中 `layouts/resources/single.html`。
 - 分类页是 `content/free/categories/<slug>/_index.md`，`layout: category`，模板直接读 `hugo.Data.resources_active`。
@@ -103,6 +104,7 @@ python3 scripts/gen_resources.py     # data/resources.yaml → data/resources_ac
 python3 tools/dsh/build_data.py      # data/dsh/*.yaml → content/dsh/plugins/*.md + data/dsh/derived.json
 python3 scripts/gen_portal_data.py   # 资源 + 插件 → data/portal.yaml（首页统计与精选）
 python3 scripts/auto_expire.py       # 链接巡检自动下架演练（默认只读；--apply --deploy 才写入上线）
+python3 scripts/ai_review.py         # AI 复核队列；--apply-decisions 只应用高置信决策
 hugo --minify                        # 本地构建（baseURL 已是根域）
 bash deploy/deploy.sh                # 部署（唯一上线路径，串起上面全部步骤 + 线上 24 项检查）
 ```
@@ -111,7 +113,8 @@ bash deploy/deploy.sh                # 部署（唯一上线路径，串起上�
 
 | 文件 / 目录 | 规则 |
 | --- | --- |
-| `data/resources.yaml` | **唯一资源内容源**，手写（含 `status` / `expires_on` / `expired_on` / `expired_reason` 生命周期字段） |
+| `data/resources.yaml` | **唯一资源内容源**，手写（含 `status` / `expires_on` / `expires_at` / `expired_on` / `expired_reason` 生命周期字段） |
+| `data/ai_review_log.jsonl` | AI 高置信写回的审计日志（只追加） |
 | `data/resources_active.yaml` | `gen_resources.py` 产物，对外可见子集；Hugo 模板只读它 |
 | `data/featured.yaml` | 首页精选清单，只存 slug / id |
 | `data/portal.yaml` | `gen_portal_data.py` 产物，构建用 |

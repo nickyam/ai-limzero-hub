@@ -2,10 +2,11 @@
 """凌零集 · 资源链接巡检 / 活动到期 → 自动隐藏或下架 → 部署。
 
 三条边界不能混：
-  1. 活动/限时到期（expires_on）只是对外隐藏，不改 status、不写主库原因；
+  1. 活动/限时到期（expires_on / expires_at）只对外隐藏，不改 status、不写主库原因；
      本次若尚未隐藏，则触发一次构建部署。
   2. 官网/规则链接 404/410 才写 status: expired + expired_on + expired_reason 并部署。
-  3. 链接 200 但免费档取消、活动结束、403/429/超时等，一律只报告，人工复核。
+  3. 链接 200 但免费档取消、活动结束、403/429/超时、域名变更等，产出 AI 复核队列；
+     由 scripts/ai_review.py 读证据，高置信才写数据，中低置信留队列下轮复查。
 
 默认 dry-run：不写文件、不部署、不提交。加 --apply 才执行；提交只 commit，不 push。
 部署失败会还原 data/resources.yaml 与生成产物，不留半截状态。
@@ -31,8 +32,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
-from check_urls import check  # noqa: E402  复用同一套 404/410 判定
-from resource_status import expires_on, inactive_reason, norm_status  # noqa: E402
+from check_urls import check_detail  # noqa: E402  复用同一套 404/410 判定
+from resource_status import expiry_info, inactive_reason, norm_status  # noqa: E402
 
 DEFAULT_DATA = os.path.join(ROOT, "data", "resources.yaml")
 PROXY_VARS = ("HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy", "ALL_PROXY", "all_proxy")
@@ -200,10 +201,10 @@ def main():
 
             time.sleep(args.delay)
         try:
-            code, verdict = check(url, args.timeout)
+            detail = check_detail(url, args.timeout)
         except Exception:
-            code, verdict = None, "manual"
-        return it, key, url, code, verdict
+            detail = (None, "manual", url, False, False)
+        return it, key, url, *detail
 
     results = []
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as ex:
@@ -216,33 +217,38 @@ def main():
     results.sort(key=lambda r: order.get((id(r[0]), r[1], r[2]), 99999))
 
     dead = [r for r in results if r[4] == "dead"]
-    manual = [r for r in results if r[4] == "manual"]
+    manual = [r for r in results if r[4] in ("manual", "host_change")]
     dead_by_slug = {}
-    for it, key, url, code, _ in dead:
+    for it, key, url, code, *_ in dead:
         slug = (it.get("slug") or "").strip()
         if not slug:
             print(f"[auto-expire] 跳过无 slug 条目：{it.get('name', '')} ({key}={url})", file=sys.stderr)
             continue
         dead_by_slug.setdefault(slug, []).append((key, url, code))
 
-    # 活动到期按 expires_on 处理：只隐藏、不改 status、不写 expired_reason。
+    # 活动/限时到期按 expires_on / expires_at 处理：只隐藏、不改 status、不写 expired_reason。
     today = datetime.date.today()
     gen_slugs = generated_active_slugs(args.data)
     date_expired = []
     for it in data:
         if not isinstance(it, dict) or norm_status(it) == "expired":
             continue
-        exp = expires_on(it)
-        if exp and exp < today:
-            date_expired.append(
-                {"slug": (it.get("slug") or "").strip(), "name": it.get("name", ""), "date": exp.isoformat()}
-            )
+        for info in expiry_info(it):
+            if info["hidden"]:
+                date_expired.append(
+                    {
+                        "slug": (it.get("slug") or "").strip(),
+                        "name": it.get("name", ""),
+                        "date": info["value"],
+                        "kind": info["kind"],
+                    }
+                )
     newly_date_expired = [x for x in date_expired if x["slug"] in gen_slugs]
 
     print("=" * 72)
     print(
         f"[auto-expire] 巡检 {len(results)} 个链接 | 明确失效 {len(dead)} | "
-        f"需人工确认 {len(manual)} | 跳过已隐藏 {skipped} 条"
+        f"AI复核 {len(manual)} | 到期 {len(date_expired)} | 跳过已隐藏 {skipped} 条"
     )
     if dead_by_slug:
         print("\n[链接失效 404/410 → status: expired]")
@@ -252,14 +258,16 @@ def main():
             for key, url, code in reasons:
                 print(f"      {key}: {url} → {code}")
     if date_expired:
-        print("\n[活动/限时到期 expires_on → 只对外隐藏，不改 status]")
+        print("\n[活动/限时到期 → 只对外隐藏，不改 status]")
         for x in date_expired:
             state = "本次需部署隐藏" if x in newly_date_expired else "已隐藏"
-            print(f"  - {x['name']}（{x['slug']}）到期 {x['date']}：{state}")
+            print(f"  - {x['name']}（{x['slug']}）{x['kind']}={x['date']}：{state}")
     if manual:
-        print("\n[需人工确认：链接仍可访问但免费档/活动状态存疑，或 403/429/超时/SSL]")
-        for it, key, url, code, _ in manual:
-            print(f"  - {it.get('name', '')} ({key}): {url} → {code}")
+        print("\n[AI 复核队列：域名变更 / 403 / 超时 / 免费档状态存疑]")
+        for it, key, url, code, verdict, final_url, host_changed, same in manual:
+            tail = f" → {final_url}" if host_changed else ""
+            scope = " 同主域" if same else (" 跨主域" if host_changed else "")
+            print(f"  - {it.get('name', '')} ({key}): {url} → {code}{tail}{scope} [{verdict}]")
     if not dead and not manual and not date_expired:
         print("全部链接正常，无新增异常。")
 

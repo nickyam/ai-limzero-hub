@@ -127,8 +127,9 @@ ai-limzero-hub/
 │   ├── gen_portal_data.py      # 资源 + 插件 → data/portal.yaml（首页统计与精选）
 │   ├── discover.py             # 候选发现：扫 sources.yaml → inbox/candidates.json
 │   ├── ingest.py               # 入库：inbox/*.yaml 校验后追加进 resources.yaml
-│   ├── check_urls.py           # 链接失效检测报告（只读）
-│   ├── auto_expire.py          # 404/410 自动下架 + 部署 + 提交（默认演练）
+│   ├── check_urls.py           # 链接检测：404/410 + 最终域名变更（只读）
+│   ├── auto_expire.py          # 404/410 自动下架 + 到期隐藏 + 部署（默认演练）
+│   ├── ai_review.py            # AI 复核队列 + 高置信决策写回 + 审计日志
 │   ├── og-template.html        # 分享图模板
 │   └── gen_og_image.sh         # 生成 static/og-image.png
 ├── tools/dsh/
@@ -247,7 +248,8 @@ rsync -az --delete \
 | `slug` | URL 片段，英文小写+中划线，全局唯一（重复会让详情页互相覆盖） |
 | `added_on` | 收录日期 `YYYY-MM-DD`，**可选**；`ingest.py` 自动填当天。带该字段的条目在首页/分类页按日期倒序置顶，并在 `config.toml` 的 `newDays`（默认 30）天内显示 NEW 徽章。老条目不填，保持原顺序 |
 | `status` | 生命周期状态，**可选**：`active`（默认）或 `expired`。标 `expired` 后对外自动隐藏，主库仍保留记录 |
-| `expires_on` | 失效日期 `YYYY-MM-DD`，**可选**。到期后自动对外隐藏并提醒人工复核；适合"限时免费"条目 |
+| `expires_on` | 失效日期 `YYYY-MM-DD`，**可选**。次日 00:00 UTC 起自动对外隐藏，主库保留；适合按天截止的"限时免费"条目 |
+| `expires_at` | 精确到期时间 ISO 8601，如 `"2026-12-04T18:00:00Z"`，**可选**。到点自动对外隐藏，适合有明确时分的限时窗口 |
 | `expired_on` | 自动下架日期 `YYYY-MM-DD`，**可选**。由每日巡检判定 404/410 后写入，人工下架也可手填 |
 | `expired_reason` | 下架原因，**可选**。自动下架时记录是哪个字段的哪个 URL 返回 404/410 |
 | `model_name` | 模型名称（非大模型留空） |
@@ -331,18 +333,25 @@ python3 scripts/check_urls.py            # 新链接有效性
 
 ---
 
-## 下架失效资源（自动 + 人工）
+## 下架失效资源（自动 + AI 复核）
 
-免费层政策随时会变。退出路径都**不直接删主库记录**，且必须区分三种情况：
+免费层政策随时会变。退出路径都**不直接删主库记录**，且必须区分三类：
 
-1. **活动 / 限时到期**：条目写 `expires_on: "YYYY-MM-DD"`。到日期后只对外隐藏，详情页被清理，首页计数、精选、最近更新和搜索索引同步减少；**不改 `status`、不写失效原因**。每日巡检发现首次到期时会触发一次部署。
+1. **活动 / 限时到期**：条目写 `expires_on` 或 `expires_at`。到点只对外隐藏，详情页被清理，首页计数、精选、最近更新和搜索索引同步减少；**不改 `status`、不写失效原因**。每日巡检发现首次到期时会触发一次部署。
 2. **链接失效**：每日 09:30 巡检 `official_url` / `rule_url`，明确返回 **404/410** 的条目自动写入 `status: expired`、`expired_on`、`expired_reason`，随后完整部署并提交（**不 push**）。
-3. **链接还在但免费档取消 / 活动结束**：脚本检测不到，也不会自动下架；只输出人工确认报告，由人核对后改 `status: expired` 或补 `expires_on`。
+3. **域名变更 / 免费档状态存疑**：最终落地域名变化、403/401/429/超时/SSL、页面还在但政策变了，都进 `scripts/ai_review.py` 产出的 AI 复核队列。AI 读官网、定价页、文档、公告与落地页；**高置信**才写回主库并部署，**中低置信**留在队列下轮复查，不回抛人工确认。
+
+AI 复核的高置信动作只有三种：
+
+- `expire`：官网/公告明确关停或免费档取消，或原产品域名永久跳到另一产品且原服务不存在。
+- `update_url`：同公司产品改名、域名迁移到新官方入口。
+- `set_field`：官网明确改了名称、额度口径、有效期或说明文字。
 
 自动处理的安全边界：
 
-- `expires_on` 到期只隐藏，不写 `status: expired`；避免把“活动结束”误写成“官网链接失效”。
-- 403/401/429/超时/SSL 等只报告，不自动处理，避免把 WAF 拦截或网络抖动误判成失效。
+- `expires_on` / `expires_at` 到期只隐藏，不写 `status: expired`；避免把“活动结束”误写成“官网链接失效”。
+- 403/401/429/超时/SSL 不直接下架；先由 AI 复核证据，避免把 WAF 拦截或网络抖动误判成失效。
+- AI 中低置信不写主库，队列本地留在 `reports/ai_review_queue.json`（不入库）；高置信写回同时追加 `data/ai_review_log.jsonl` 留审计。
 - 工作区不干净时停止，不把无关改动一起提交。
 - 部署失败会还原 `data/resources.yaml` 与生成产物，不留半截状态。
 - 备份保留在系统临时目录，日志里会打印路径；主库记录始终保留，恢复只需去掉 `status: expired` 并重建。
@@ -352,9 +361,12 @@ python3 scripts/check_urls.py            # 新链接有效性
 手动演练 / 手动执行：
 
 ```bash
-python3 scripts/auto_expire.py                    # 只读演练，默认不写不部署
-python3 scripts/auto_expire.py --apply            # 写 status: expired；到期项只在本机生成
-python3 scripts/auto_expire.py --apply --deploy   # 写入或到期隐藏 + 部署 + 提交（不 push）
+python3 scripts/auto_expire.py                       # 404/410 与到期项只读演练
+python3 scripts/auto_expire.py --apply --deploy      # 404/410 下架或到期隐藏 + 部署 + 提交
+
+python3 scripts/ai_review.py                         # 生成 AI 复核队列
+python3 scripts/ai_review.py --record-review d.json  # 把 AI 判定/证据/置信度写回队列
+python3 scripts/ai_review.py --apply-decisions d.json --deploy  # 仅高置信写回 + 部署 + 提交
 ```
 
 如果确认是永久下线、连记录也不保留，才从 `data/resources.yaml` 删除整条并重新构建；旧详情页会随生成器清理变成 404。

@@ -27,7 +27,7 @@ from urllib.parse import urlparse
 
 import yaml
 
-from resource_status import STATUS_VALUES, expires_on, inactive_reason, norm_status, today
+from resource_status import STATUS_VALUES, expires_at, expires_on, inactive_reason, norm_status, today
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "resources.yaml")
@@ -114,7 +114,7 @@ def check_item(it: dict, idx: int, rep: Report) -> None:
     if cc and cc not in CC_VALUES:
         rep.err(where, f"need_credit_card `{cc}` 必须是「是」「否」或「以官网为准」")
 
-    # 生命周期字段：status 控制人工下架，expires_on 控制按日期自动隐藏
+    # 生命周期字段：status 控制确认下架，expires_on/expires_at 控制按时自动隐藏
     st = it.get("status")
     if st and str(st).strip().lower() not in STATUS_VALUES:
         rep.err(where, f"status `{st}` 必须是 active 或 expired")
@@ -124,7 +124,14 @@ def check_item(it: dict, idx: int, rep: Report) -> None:
         if exp is None:
             rep.err(where, f"expires_on `{exp_raw}` 必须是 YYYY-MM-DD")
         elif exp < today() and norm_status(it) == "active":
-            rep.warn(where, f"expires_on {exp.isoformat()} 已到期：对外将自动隐藏，请复核后改规则或标 status=expired")
+            rep.warn(where, f"expires_on {exp.isoformat()} 已到期：对外将自动隐藏，AI 复核后改规则或标 status=expired")
+    exp_at_raw = it.get("expires_at")
+    if exp_at_raw is not None and str(exp_at_raw).strip():
+        exp_at = expires_at(it)
+        if exp_at is None:
+            rep.err(where, f"expires_at `{exp_at_raw}` 必须是 ISO 8601 时间（如 2026-12-04T18:00:00Z）")
+        elif exp_at <= datetime.datetime.now(datetime.timezone.utc) and norm_status(it) == "active":
+            rep.warn(where, f"expires_at {exp_at.isoformat()} 已到期：对外将自动隐藏，AI 复核后改规则或标 status=expired")
     ex_on = it.get("expired_on")
     if ex_on is not None and str(ex_on).strip():
         try:
@@ -232,7 +239,7 @@ def main():
     if not args.quiet:
         print("-" * 60)
         if hidden:
-            print(f"[validate] 提示：{len(hidden)} 条已按 status / expires_on 对外隐藏（主库保留，待人工复核）")
+            print(f"[validate] 提示：{len(hidden)} 条已按 status / expires_on / expires_at 对外隐藏（主库保留）")
         if missing_added:
             # 不逐条报 WARN：存量条目本就没有这个字段，逐条刷屏没有信息量。
             # 但新条目必须带 added_on —— 否则 NEW 徽章和「新收录置顶」都不生效。

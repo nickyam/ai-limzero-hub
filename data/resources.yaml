@@ -1,7 +1,7 @@
 # 凌零集 · AI 资源清单 数据（唯一来源）。新增/修改资源只需编辑本文件后重跑生成器。
 # 字段说明见 README。
-# 生命周期：status: expired 或 expires_on 已到期的条目仍留在本文件，但会从对外页面与搜索索引隐藏；
-# 链接巡检判定 404/410 时会自动写入 status/expired_on/expired_reason 并部署；详见 README「下架失效资源」。
+# 生命周期：status: expired、expires_on / expires_at 已到期的条目仍留在本文件，但会从对外页面与搜索索引隐藏；
+# 链接巡检判定 404/410 时自动写入 status/expired_on/expired_reason；域名变更等由 AI 复核后高置信写回；详见 README「下架失效资源」。
 # 注意：以下额度数字均来自联网检索的厂商公开规则，具体以各厂商官网实时规则为准，请在发布前逐条点击 official_url / rule_url 复核。
 
 # ============ 大模型API ============
@@ -3390,6 +3390,7 @@
   free_type: 永久免费
   quota: "官网 Free 档 $0：轻量 Agent 编码额度、模型可选范围受限，无限 inline edits 与无限 Tab completions。官方文档写明 SWE-2 Flash Medium 可在 Free plan 选择，High / Max 需付费；SWE-2 Flash 当前免费至 2026-12-04 18:00 UTC，之后按 token 计费。免费模型不计入配额，达到上限后等待下一次每日或每周重置。SWE-1.6 Slow 在产品模型选择器中可见，但官网未列免费承诺。"
   validity: "Free 档长期有效；SWE-2 Flash 当前免费窗口至 2026-12-04 18:00 UTC，之后以官网价格为准"
+  expires_at: "2026-12-04T18:00:00Z"
   need_realname: 否
   need_credit_card: 以官网为准
   openai_compatible: 否
