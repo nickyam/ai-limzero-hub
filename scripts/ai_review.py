@@ -234,11 +234,13 @@ def patch_text(text: str, decisions: list, today_str: str) -> str:
                 raise RuntimeError(f"不允许写的字段：{field}")
             if value is None or str(value).strip() == "":
                 raise RuntimeError(f"{d.get('slug')} 的 {field} 新值为空")
-            pattern = re.compile(rf"^  {re.escape(field)}\s*:.*$")
+            pattern = re.compile(rf"^(-|  )\s*{re.escape(field)}\s*:.*$")
             replaced = False
             for i, line in enumerate(block):
-                if pattern.match(line):
-                    block[i] = f"  {field}: {json.dumps(str(value), ensure_ascii=False)}\n"
+                m = pattern.match(line)
+                if m:
+                    prefix = m.group(1)
+                    block[i] = f"{prefix} {field}: {json.dumps(str(value), ensure_ascii=False)}\n"
                     replaced = True
                     break
             if not replaced:
