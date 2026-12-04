@@ -1,9 +1,11 @@
 {{/* 安装形态徽章 / 说明。形态由 tools/build_data.py 的 install_kind() 算好，
    模板只管翻译成人话，避免「这条命令能不能直接抄」的判断散落在两处。
 
-   入参：dict (kind=..., hint=布尔)
+   入参：dict (kind=..., hint=布尔, filterable=布尔, link=字符串)
      kind 缺省 / 未知一律按 none 处理（宁可显示「无命令」，也不假装能装）。
-     hint=true 时输出详情页安装行下方的一句说明，否则输出列表卡片用的徽章。 */}}
+     hint=true 时输出详情页安装行下方的一句说明，否则输出徽章：
+     filterable=true → 图谱首页的「点击即筛」按钮；link 非空 → 跳到图谱并按此筛；
+     两者都没有 → 普通说明徽章（分类页 / 标签页 / 旧入口）。 */}}
 {{ $k := .kind | default "none" }}
 {{ $map := dict
   "plain"   (dict "label" "一键装"   "cls" "badge-green"  "tip" "命令就是一个包名，复制粘贴就能装" "hint" "这一行就是全部：复制到终端执行即可，不需要先装别的东西。")
@@ -18,6 +20,11 @@
 {{ if not $m }}{{ $m = index $map "none" }}{{ end }}
 {{ if .hint }}
 <p class="install-hint">{{ $m.hint }}</p>
+{{ else if .filterable }}
+<button type="button" class="badge badge-filter {{ $m.cls }}" data-filter-kind="{{ $k }}"
+  title="{{ $m.tip }}；点击只看这一类" aria-label="只看{{ $m.label }}的插件">{{ $m.label }}</button>
+{{ else if .link }}
+<a class="badge badge-link {{ $m.cls }}" href="{{ .link }}" title="{{ $m.tip }}；点击在图谱中只看这一类">{{ $m.label }}</a>
 {{ else }}
 <span class="badge {{ $m.cls }}" title="{{ $m.tip }}">{{ $m.label }}</span>
 {{ end }}

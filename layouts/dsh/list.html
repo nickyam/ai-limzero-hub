@@ -127,11 +127,14 @@
             <span class="only-plain-num">{{ $stats.plain_count }}</span>
           </label>
         </span>
-      </div>
-      <div class="cards" id="cards">
+      <      </span>
+    </div>
+    {{/* 卡片徽章点出来的额外筛选集中在这里，可单个撤掉，不藏进地址栏 */}}
+    <div class="extra-filters" id="extra-filters" role="group" aria-label="当前徽章筛选" hidden></div>
+    <div class="cards" id="cards">
         {{/* 第 24 张之后先输出成 hidden：首帧只画一页，不再先铺满 133 张再收起来 */}}
         {{ range $i, $e := sort (where site.RegularPages "Type" "plugins") "Weight" "desc" }}
-          {{ partial "dsh/card.html" (dict "page" $e "hide" (ge $i 24)) }}
+          {{ partial "dsh/card.html" (dict "page" $e "hide" (ge $i 24) "filterable" true) }}
         {{ end }}
       </div>
       <p class="no-result" id="no-result" hidden>没找到匹配的插件。试试别名，或者换个说法（例如「全家桶」「桌宠」「记账」）。</p>
@@ -147,6 +150,7 @@
       {{ partial "dsh/ad.html" (dict "slot" site.Params.adsense.fixed.slot_side "class" "ad-side" "label" "侧栏广告") }}
       <section class="side-box">
         <h2>卡片上的标记</h2>
+        <p class="side-note">卡片左上角的徽章可以直接点：按安装形态、官方发布或久未更新就地筛选；再点一次或点上方的条件条撤销。</p>
         <ul class="legend">
           <li><span class="card-gh"><span aria-hidden="true">★</span> 622</span> 仓库星标数（抓取快照）</li>
           <li><span class="mini-tag">3 天前有提交</span> 仓库最近一次提交</li>

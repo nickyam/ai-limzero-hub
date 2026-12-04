@@ -34,10 +34,10 @@
       <header class="detail-head">
         <div class="badge-row">
           <span class="cat-badge">{{ $p.category_label }}</span>
-          {{ partial "dsh/install-badge.html" (dict "kind" $p.install_kind) }}
+          {{ partial "dsh/install-badge.html" (dict "kind" $p.install_kind "link" (printf "/dsh/?k=%s" $p.install_kind)) }}
           <span class="badge badge-ghost">{{ $p.status_label }}</span>
           {{ if $p.repo_confirmed }}<span class="badge badge-green">官方仓库已确认</span>{{ else }}<span class="badge badge-ghost">仓库待确认</span>{{ end }}
-          {{ with $p.gh }}{{ if .stale }}<span class="badge badge-ghost">久未更新</span>{{ end }}{{ end }}
+          {{ with $p.gh }}{{ if .stale }}<a class="badge badge-link badge-ghost" href="/dsh/?s=1" title="在图谱中只看仓库久未更新的插件">久未更新</a>{{ end }}{{ end }}
         </div>
         <h1>{{ $p.name }}</h1>
         {{ with $p.aliases }}<p class="aliases aliases-lg">也叫 {{ delimit . "、" }}</p>{{ end }}

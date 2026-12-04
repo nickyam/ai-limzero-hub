@@ -33,6 +33,7 @@
     var card = targetCard(e.target);
     if (!card || card.hidden) return;
     if (e.target.closest('.cat-badge')) return;   // 分类徽章仍进分类页
+    if (e.target.closest('button')) return;      // 徽章筛选按钮自己处理，别顺手跳详情
     if (e.target.closest('a')) return;            // 标题等真实链接走原生行为
     if (Math.abs(e.clientX - downX) > 6 || Math.abs(e.clientY - downY) > 6) return; // 拖选文字
     openDetail(card, e);
@@ -221,6 +222,15 @@
   var pager = document.getElementById('pager');
   var pagerPages = document.getElementById('pager-pages');
   var active = 'all';
+  /* 2026-12-04：卡片上的小徽章也能筛选。安装形态沿用 ?k=（plain 即原来的「只看一键装」），
+     官方发布 / 久未更新另起 ?o=1 / ?s=1；三者与分类、搜索、宿主版本叠加。 */
+  var KIND_LABELS = {
+    plain: '一键装', named: '精确包名', git: '从 Git 装', release: '下 tgz',
+    local: '本地构建', manual: '多步安装', none: '无命令'
+  };
+  var kind = '';
+  var officialOnly = false;
+  var staleOnly = false;
   var PAGE_SIZE = 24;
   var filtersWrap = document.querySelector('.filters-wrap');
   /* 吸顶偏移读主站页头（.hd 的 id 是 hd），合并前这里读的是 DSH 自己的 .site-header */
@@ -236,12 +246,52 @@
     if (active === 'all') params.delete('c'); else params.set('c', active);
     var q = input.value.trim();
     if (q) params.set('q', q); else params.delete('q');
-    if (onlyPlain && onlyPlain.checked) params.set('k', 'plain'); else params.delete('k');
+    if (kind) params.set('k', kind); else params.delete('k');
+    if (officialOnly) params.set('o', '1'); else params.delete('o');
+    if (staleOnly) params.set('s', '1'); else params.delete('s');
     if (hostInput && parseVer(hostInput.value)) params.set('v', hostInput.value.trim()); else params.delete('v');
     if (page > 1) params.set('p', String(page)); else params.delete('p');
     var qs = params.toString();
     var url = location.pathname + (qs ? '?' + qs : '') + location.hash;
     history.replaceState(null, '', url);
+  }
+
+  /* 徽章筛出来的条件要看得见、撤得掉，不然点完只剩一个「N 个插件」很难反推 */
+  function renderChips() {
+    var box = document.getElementById('extra-filters');
+    if (!box) return;
+    var items = [];
+    if (kind) items.push({ text: '安装：' + (KIND_LABELS[kind] || kind), clear: function () { kind = ''; } });
+    if (officialOnly) items.push({ text: '只看官方发布', clear: function () { officialOnly = false; } });
+    if (staleOnly) items.push({ text: '只看久未更新', clear: function () { staleOnly = false; } });
+    box.textContent = '';
+    box.hidden = items.length === 0;
+    items.forEach(function (item) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'extra-chip';
+      b.title = '撤销这个条件';
+      b.textContent = item.text + ' ×';
+      b.addEventListener('click', function () {
+        item.clear();
+        syncKindUI();
+        apply(true);
+        scrollToCardsTop();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  /* 复选框与徽章是同一个状态的两种入口，必须互相同步（含 aria 状态） */
+  function syncKindUI() {
+    if (onlyPlain) onlyPlain.checked = kind === 'plain';
+    document.querySelectorAll('#cards [data-filter-kind], #cards [data-filter-flag]').forEach(function (b) {
+      var on = (b.getAttribute('data-filter-kind') && b.getAttribute('data-filter-kind') === kind) ||
+               (b.getAttribute('data-filter-flag') === 'official' && officialOnly) ||
+               (b.getAttribute('data-filter-flag') === 'stale' && staleOnly);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    renderChips();
   }
 
   function renderPager(totalPages) {
@@ -285,7 +335,6 @@
   function apply(resetPage) {
     if (resetPage) page = 1;
     var q = input.value.trim().toLowerCase();
-    var wantPlain = !!(onlyPlain && onlyPlain.checked);
     var ver = hostInput ? parseVer(hostInput.value) : null;
     hostUnknown = 0;
     if (hostPick) hostPick.classList.toggle('is-invalid', !!hostInput.value.trim() && !ver);
@@ -294,15 +343,17 @@
     cards.forEach(function (card) {
       var okCat = active === 'all' || card.getAttribute('data-category') === active;
       var okQuery = !q || (card.getAttribute('data-hay') || '').indexOf(q) !== -1;
-      var okKind = !wantPlain || card.getAttribute('data-install') === 'plain';
+      var okKind = !kind || card.getAttribute('data-install') === kind;
+      var okOfficial = !officialOnly || card.getAttribute('data-official') === '1';
+      var okStale = !staleOnly || card.getAttribute('data-stale') === '1';
       var cardHost = card.getAttribute('data-host') || '';
       var okHost = true;
-      if (okCat && okQuery && okKind) {
+      if (okCat && okQuery && okKind && okOfficial && okStale) {
         if (!cardHost) hostUnknown++;
         else if (ver) okHost = satisfies(ver, cardHost);
       }
       card.hidden = true;
-      if (okCat && okQuery && okKind && okHost) visible.push(card);
+      if (okCat && okQuery && okKind && okOfficial && okStale && okHost) visible.push(card);
     });
     var totalPages = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
     if (page > totalPages) page = totalPages;
@@ -366,7 +417,43 @@
   input.addEventListener('input', function () { apply(true); });
 
   if (onlyPlain) {
-    onlyPlain.addEventListener('change', function () { apply(true); });
+    onlyPlain.addEventListener('change', function () {
+      kind = onlyPlain.checked ? 'plain' : '';
+      syncKindUI();
+      apply(true);
+    });
+  }
+
+  /* 卡片徽章：点一下就筛，再点一下撤销；分类徽章在图谱首页改成就地筛，
+     其他页面没有筛选器，仍是原来的分类页链接。 */
+  var cardsBox = document.getElementById('cards');
+  if (cardsBox) {
+    cardsBox.addEventListener('click', function (e) {
+      var badge = e.target.closest('[data-filter-kind], [data-filter-flag]');
+      if (badge) {
+        e.preventDefault();
+        e.stopPropagation();
+        var fk = badge.getAttribute('data-filter-kind');
+        var ff = badge.getAttribute('data-filter-flag');
+        if (fk) kind = (kind === fk ? '' : fk);
+        if (ff === 'official') officialOnly = !officialOnly;
+        if (ff === 'stale') staleOnly = !staleOnly;
+        syncKindUI();
+        apply(true);
+        scrollToCardsTop();
+        return;
+      }
+      var catLink = e.target.closest('.cat-badge');
+      if (!catLink) return;
+      var catCard = catLink.closest('.card');
+      var cat = catCard && catCard.getAttribute('data-category');
+      if (!cat || !filters.some(function (b) { return b.getAttribute('data-filter') === cat; })) return;
+      e.preventDefault();
+      e.stopPropagation();
+      setActive(cat);
+      apply(true);
+      scrollToCardsTop();
+    });
   }
 
   if (hostInput) {
@@ -439,13 +526,17 @@
     }
   });
 
-  // 初始状态：优先按地址栏里的 ?c= / ?q= / ?p= 还原（刷新、分享都能落回同一个视图）
+  // 初始状态：优先按地址栏里的 ?c= / ?q= / ?k= / ?o= / ?s= / ?p= 还原（刷新、分享都能落回同一个视图）
   var params = new URLSearchParams(location.search);
   var initQ = params.get('q') || '';
   var initC = params.get('c') || 'all';
   var initP = parseInt(params.get('p') || '1', 10);
   if (initQ) input.value = initQ;
-  if (onlyPlain && params.get('k') === 'plain') onlyPlain.checked = true;
+  var initK = params.get('k') || '';
+  kind = KIND_LABELS[initK] ? initK : '';
+  officialOnly = params.get('o') === '1';
+  staleOnly = params.get('s') === '1';
+  syncKindUI();
   if (hostInput && params.get('v')) hostInput.value = params.get('v');
   if (initC !== 'all' && filters.some(function (b) { return b.getAttribute('data-filter') === initC; })) {
     setActive(initC);

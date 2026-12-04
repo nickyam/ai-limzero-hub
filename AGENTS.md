@@ -29,6 +29,8 @@
 
 🔴 **根域是 Hugo 的 baseURL**（`config.toml`、`deploy.sh`、CI 三处必须一致）。`/free/`、`/blog/` 都是内容 section，不是独立站；不要再用「子路径站」的旧配置。
 
+`/dsh/` 交互：图谱首页的卡片小徽章（安装形态 / 官方发布 / 久未更新 / 分类）点击即筛，和分类胶囊、搜索、宿主版本叠加；状态写进 `?c=&q=&k=&o=&s=&v=&p=`，条件芯片可单个撤销。其他页面上的同名徽章是跳回 `/dsh/` 并带同一条件的链接。整卡点击委托必须放过 `a` 与 `button`，`hidden` 显隐依赖 main.css 的全局兜底规则。
+
 ## 外壳（所有页面共用）
 
 - `layouts/_default/baseof.html` 是唯一外壳，按 `container` / `home` / `narrow`（札记）三档宽度切换，并加载 `site.js`、`cards.js`、`filters.js`。

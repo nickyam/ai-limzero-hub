@@ -156,6 +156,8 @@ python3 scripts/dev.py        # http://localhost:1313
 
 脚本每轮自动执行：`gen_resources.py` → `hugo --minify` → 版本号 +1（页面轮询后自动刷新）。单次约 **1.5 秒**。
 
+`/dsh/` 图谱首页的卡片小徽章（安装形态 / 官方发布 / 久未更新 / 分类）可直接点击筛选，条件与分类胶囊、搜索、宿主版本叠加并写进 URL；结果条上方出现可撤销的条件芯片。其他页面的同名徽章是带同一条件的 `/dsh/` 链接。前端显隐依赖 `assets/css/main.css` 的 `[hidden]{display:none !important}` 兜底，整卡点击委托也刻意放过 `a` 与 `button`，改样式时不要破坏这两条。
+
 可选参数：
 
 ```bash
