@@ -8,6 +8,7 @@
 
 - name: "智谱AI 开放平台"
   slug: "zhipu-bigmodel"
+  checked_on: "2026-12-04"
   type: "大模型API"
   model_name: "GLM-5.3 / GLM-4.7-Flash / GLM-4-Flash"
   free_type: "永久免费"
@@ -24,6 +25,7 @@
 
 - name: "阿里云百炼 DashScope"
   slug: "aliyun-bailian"
+  checked_on: "2026-12-04"
   type: "大模型API"
   model_name: "qwen-max / qwen-plus / qwen-long 等"
   free_type: "新用户一次性"
@@ -72,6 +74,7 @@
 
 - name: "腾讯云混元 Hunyuan"
   slug: "tencent-hunyuan"
+  checked_on: "2026-12-04"
   type: "大模型API"
   model_name: "hunyuan / Hunyuan-Lite"
   free_type: "新用户一次性"
@@ -88,6 +91,7 @@
 
 - name: "DeepSeek 深度求索"
   slug: "deepseek-platform"
+  checked_on: "2026-12-04"
   type: "大模型API"
   model_name: "DeepSeek-V4 / V4-Flash"
   free_type: "新用户一次性"
@@ -136,6 +140,7 @@
 
 - name: "阶跃星辰 StepFun"
   slug: "stepfun-platform"
+  checked_on: "2026-12-04"
   type: "大模型API"
   model_name: "Step-3.7-Flash / step 系列"
   free_type: "新用户一次性"
@@ -152,6 +157,7 @@
 
 - name: "魔搭 ModelScope"
   slug: "modelscope"
+  checked_on: "2026-12-04"
   type: "大模型API"
   model_name: "Qwen / DeepSeek / GLM / MiniMax 等 26 万+ 开源模型"
   free_type: "每日重置"
@@ -200,6 +206,7 @@
 
 - name: "OpenRouter"
   slug: "openrouter"
+  checked_on: "2026-12-04"
   type: "大模型API"
   model_name: "20+ 厂商免费模型（DeepSeek / Llama / Qwen / Gemini 等 :free）"
   free_type: "永久免费"
@@ -216,6 +223,7 @@
 
 - name: "书生·端砚 Token Plan（上海人工智能实验室）"
   slug: "intern-tokenplan"
+  checked_on: "2026-12-04"
   type: "大模型API"
   model_name: "DeepSeek-V4-Flash / GLM-5.3 / Kimi-K2.6 / MiniMax-M3 / Qwen3.8 / 书生-S2 等"
   free_type: "每月重置"
@@ -234,6 +242,7 @@
 
 - name: "阿里云 免费试用（ECS / 轻量）"
   slug: "aliyun-ecs-free"
+  checked_on: "2026-12-04"
   type: "云服务器·容器"
   model_name: ""
   free_type: "新用户一次性"
@@ -250,6 +259,7 @@
 
 - name: "腾讯云 轻量应用服务器 Lighthouse"
   slug: "tencent-lighthouse-free"
+  checked_on: "2026-12-04"
   type: "云服务器·容器"
   model_name: ""
   free_type: "新用户一次性"
@@ -266,6 +276,7 @@
 
 - name: "腾讯云 Cloud Studio"
   slug: "tencent-cloudstudio"
+  checked_on: "2026-12-04"
   type: "云服务器·容器"
   model_name: ""
   free_type: "永久免费"
@@ -300,6 +311,7 @@
 
 - name: "Vercel"
   slug: "vercel"
+  checked_on: "2026-12-04"
   type: "静态托管"
   model_name: ""
   free_type: "永久免费"
@@ -316,6 +328,7 @@
 
 - name: "GitHub Pages"
   slug: "github-pages"
+  checked_on: "2026-12-04"
   type: "静态托管"
   model_name: ""
   free_type: "永久免费"
@@ -334,6 +347,7 @@
 
 - name: "腾讯云 向量数据库 VectorDB"
   slug: "tencent-vdb"
+  checked_on: "2026-12-04"
   type: "向量数据库"
   model_name: ""
   free_type: "永久免费"
@@ -366,6 +380,7 @@
 
 - name: "Pinecone"
   slug: "pinecone"
+  checked_on: "2026-12-04"
   type: "向量数据库"
   model_name: ""
   free_type: "永久免费"
@@ -400,6 +415,7 @@
 
 - name: "百度智能云 文字识别 OCR"
   slug: "baidu-ocr"
+  checked_on: "2026-12-04"
   type: "AI推理工具"
   model_name: "通用文字识别"
   free_type: "每月重置"
@@ -435,6 +451,7 @@
 
 - name: Altare
   slug: altare
+  checked_on: "2026-12-04"
   type: 云服务器·容器
   model_name: ""
   free_type: 永久免费
@@ -452,6 +469,7 @@
 
 - name: 阿里云 函数计算 FC
   slug: aliyun-fc
+  checked_on: "2026-12-04"
   type: 云服务器·容器
   model_name: ""
   free_type: 每月重置
@@ -469,6 +487,7 @@
 
 - name: 腾讯云 云函数 SCF
   slug: tencent-scf
+  checked_on: "2026-12-04"
   type: 云服务器·容器
   model_name: ""
   free_type: 每月重置
@@ -486,6 +505,7 @@
 
 - name: 腾讯云 EdgeOne Pages
   slug: tencent-edgeone-pages
+  checked_on: "2026-12-04"
   type: 静态托管
   model_name: ""
   free_type: 永久免费
@@ -503,6 +523,7 @@
 
 - name: Netlify
   slug: netlify
+  checked_on: "2026-12-04"
   type: 静态托管
   model_name: ""
   free_type: 永久免费
@@ -520,6 +541,7 @@
 
 - name: Deno Deploy
   slug: deno-deploy
+  checked_on: "2026-12-04"
   type: 静态托管
   model_name: ""
   free_type: 永久免费
@@ -537,6 +559,7 @@
 
 - name: Render
   slug: render
+  checked_on: "2026-12-04"
   type: 静态托管
   model_name: ""
   free_type: 永久免费
@@ -554,6 +577,7 @@
 
 - name: Cloudflare R2
   slug: cloudflare-r2
+  checked_on: "2026-12-04"
   type: 存储·CDN
   model_name: ""
   free_type: 永久免费
@@ -571,6 +595,7 @@
 
 - name: Backblaze B2
   slug: backblaze-b2
+  checked_on: "2026-12-04"
   type: 存储·CDN
   model_name: ""
   free_type: 永久免费
@@ -588,6 +613,7 @@
 
 - name: Supabase
   slug: supabase
+  checked_on: "2026-12-04"
   type: 后端·数据库
   model_name: ""
   free_type: 永久免费
@@ -605,6 +631,7 @@
 
 - name: Neon
   slug: neon
+  checked_on: "2026-12-04"
   type: 后端·数据库
   model_name: ""
   free_type: 永久免费
@@ -622,6 +649,7 @@
 
 - name: Turso
   slug: turso
+  checked_on: "2026-12-04"
   type: 后端·数据库
   model_name: ""
   free_type: 永久免费
@@ -639,6 +667,7 @@
 
 - name: Upstash
   slug: upstash
+  checked_on: "2026-12-04"
   type: 后端·数据库
   model_name: ""
   free_type: 永久免费
@@ -656,6 +685,7 @@
 
 - name: MongoDB Atlas
   slug: mongodb-atlas
+  checked_on: "2026-12-04"
   type: 后端·数据库
   model_name: ""
   free_type: 永久免费
@@ -673,6 +703,7 @@
 
 - name: Cloudflare Vectorize
   slug: cloudflare-vectorize
+  checked_on: "2026-12-04"
   type: 向量数据库
   model_name: ""
   free_type: 每月重置
@@ -690,6 +721,7 @@
 
 - name: Qdrant Cloud
   slug: qdrant-cloud
+  checked_on: "2026-12-04"
   type: 向量数据库
   model_name: ""
   free_type: 永久免费
@@ -707,6 +739,7 @@
 
 - name: 腾讯云 文字识别 OCR
   slug: tencent-ocr
+  checked_on: "2026-12-04"
   type: AI推理工具
   model_name: 通用印刷体 / 卡证 / 票据 / 表格识别
   free_type: 每月重置
@@ -724,6 +757,7 @@
 
 - name: Pollinations.AI
   slug: pollinations-ai
+  checked_on: "2026-12-04"
   type: AI推理工具
   model_name: FLUX / Turbo 等文生图模型
   free_type: 永久免费
@@ -741,6 +775,7 @@
 
 - name: ElevenLabs
   slug: elevenlabs
+  checked_on: "2026-12-04"
   type: AI推理工具
   model_name: Eleven Multilingual v2 / Turbo / Flash
   free_type: 每月重置
@@ -758,6 +793,7 @@
 
 - name: Replicate
   slug: replicate
+  checked_on: "2026-12-04"
   type: AI推理工具
   model_name: FLUX / SDXL / Whisper / Llama 等数千个开源模型
   free_type: 新用户一次性
@@ -775,6 +811,7 @@
 
 - name: Hugging Face Inference
   slug: huggingface-inference
+  checked_on: "2026-12-04"
   type: AI推理工具
   model_name: Llama / Qwen / Mistral / Whisper / Stable Diffusion 等
   free_type: 每月重置
@@ -792,6 +829,7 @@
 
 - name: Groq Cloud
   slug: groq-cloud
+  checked_on: "2026-12-04"
   type: 大模型API
   model_name: GPT-OSS-120B / 20B、Qwen3.8-27B、Whisper、Orpheus TTS
   free_type: 每日重置
@@ -809,6 +847,7 @@
 
 - name: Cerebras Cloud
   slug: cerebras-cloud
+  checked_on: "2026-12-04"
   type: 大模型API
   model_name: gpt-oss-120b / qwen-3.8-27b 等开源模型
   free_type: 新用户一次性
@@ -843,6 +882,7 @@
 
 - name: Cohere
   slug: cohere
+  checked_on: "2026-12-04"
   type: 大模型API
   model_name: Command A / Command R+ / Embed / Rerank
   free_type: 每月重置
@@ -860,6 +900,7 @@
 
 - name: NVIDIA NIM
   slug: nvidia-nim
+  checked_on: "2026-12-04"
   type: 大模型API
   model_name: Llama 3.3 70B、Mistral Large、Qwen3 235B、Nemotron 等
   free_type: 每月重置
@@ -877,6 +918,7 @@
 
 - name: Cloudflare Workers AI
   slug: cloudflare-workers-ai
+  checked_on: "2026-12-04"
   type: 大模型API
   model_name: Llama 3.3 70B、QwQ 32B、Mistral、Whisper、FLUX 生图等
   free_type: 每日重置
@@ -894,6 +936,7 @@
 
 - name: 讯飞星火 Spark Lite
   slug: xfyun-spark-lite
+  checked_on: "2026-12-04"
   type: 大模型API
   model_name: Spark Lite / Spark Pro / Spark Max
   free_type: 永久免费
@@ -911,6 +954,7 @@
 
 - name: 国家超算互联网
   slug: scnet-ai
+  checked_on: "2026-12-04"
   type: 大模型API
   model_name: DeepSeek-V4-Flash 等国产开源模型
   free_type: 限时免费
@@ -928,6 +972,7 @@
 
 - name: 通义灵码（Qoder CN）
   slug: tongyi-lingma
+  checked_on: "2026-12-04"
   type: AI编程助手
   model_name: 通义千问 Qwen 系列
   free_type: 永久免费
@@ -945,6 +990,7 @@
 
 - name: 腾讯云 CodeBuddy
   slug: tencent-codebuddy
+  checked_on: "2026-12-04"
   type: AI编程助手
   model_name: 混元 / DeepSeek / Claude 等多模型可切
   free_type: 每月重置
@@ -962,6 +1008,7 @@
 
 - name: Trae（字节跳动）
   slug: trae-ide
+  checked_on: "2026-12-04"
   type: AI编程助手
   model_name: Doubao、DeepSeek（国内版）；Claude、GPT-4o（国际版）
   free_type: 永久免费
@@ -979,6 +1026,7 @@
 
 - name: 文心快码 Comate（百度）
   slug: baidu-comate
+  checked_on: "2026-12-04"
   type: AI编程助手
   model_name: 文心大模型 ERNIE + Zulu 智能体
   free_type: 永久免费
@@ -1013,6 +1061,7 @@
 
 - name: 华为云 CodeArts Snap
   slug: huawei-codearts-snap
+  checked_on: "2026-12-04"
   type: AI编程助手
   model_name: 盘古 + 华为云 CodeArts 系列模型
   free_type: 永久免费
@@ -1052,6 +1101,7 @@
 
 - name: GitHub Copilot Free
   slug: github-copilot-free
+  checked_on: "2026-12-04"
   type: AI编程助手
   model_name: 自动选择（含 GPT / Claude 系列）
   free_type: 每月重置
@@ -1086,6 +1136,7 @@
 
 - name: OpenCode
   slug: opencode
+  checked_on: "2026-12-04"
   type: AI编程助手
   model_name: OpenCode Zen 免费模型池
   free_type: 永久免费
@@ -1103,6 +1154,7 @@
 
 - name: CloudConvert
   slug: cloudconvert
+  checked_on: "2026-12-04"
   type: 免费API
   model_name: 文件格式转换（200+ 格式）
   free_type: 每日重置
@@ -1154,6 +1206,7 @@
 
 - name: Vector Express
   slug: vector-express
+  checked_on: "2026-12-04"
   type: 免费API
   model_name: 矢量图格式转换
   free_type: 永久免费
@@ -1171,6 +1224,7 @@
 
 - name: Appwrite Cloud
   slug: appwrite-cloud
+  checked_on: "2026-12-04"
   type: 后端·数据库
   model_name: 数据库 / 认证 / 存储 / 函数
   free_type: 永久免费
@@ -1188,6 +1242,7 @@
 
 - name: Convex
   slug: convex
+  checked_on: "2026-12-04"
   type: 后端·数据库
   model_name: 响应式文档数据库 + TypeScript 函数
   free_type: 每月重置
@@ -1205,6 +1260,7 @@
 
 - name: Firebase Spark
   slug: firebase-spark
+  checked_on: "2026-12-04"
   type: 后端·数据库
   model_name: Firestore / Auth / Hosting
   free_type: 每月重置
@@ -1222,6 +1278,7 @@
 
 - name: Railway
   slug: railway
+  checked_on: "2026-12-04"
   type: 云服务器·容器
   model_name: 应用托管 / 托管数据库
   free_type: 新用户一次性
@@ -1239,6 +1296,7 @@
 
 - name: Koyeb
   slug: koyeb
+  checked_on: "2026-12-04"
   type: 云服务器·容器
   model_name: 免费 Nano 实例
   free_type: 永久免费
@@ -1256,6 +1314,7 @@
 
 - name: Zeabur
   slug: zeabur
+  checked_on: "2026-12-04"
   type: 云服务器·容器
   model_name: 应用托管（中国大陆访问友好）
   free_type: 每月重置
@@ -1273,6 +1332,7 @@
 
 - name: Deepgram
   slug: deepgram
+  checked_on: "2026-12-04"
   type: AI推理工具
   model_name: Nova 语音识别 / Aura 语音合成
   free_type: 新用户一次性
@@ -1290,6 +1350,7 @@
 
 - name: AssemblyAI
   slug: assemblyai
+  checked_on: "2026-12-04"
   type: AI推理工具
   model_name: Universal-2 / Universal-3.5 Pro
   free_type: 新用户一次性
@@ -1307,6 +1368,7 @@
 
 - name: Google Cloud Text-to-Speech
   slug: google-cloud-tts
+  checked_on: "2026-12-04"
   type: AI推理工具
   model_name: Standard / WaveNet / Neural2 / Chirp 3 HD
   free_type: 每月重置
@@ -1341,6 +1403,7 @@
 
 - name: IBM Watson Text to Speech
   slug: ibm-watson-tts
+  checked_on: "2026-12-04"
   type: AI推理工具
   model_name: Watson TTS Lite
   free_type: 每月重置
@@ -1358,6 +1421,7 @@
 
 - name: OCR.Space
   slug: ocr-space
+  checked_on: "2026-12-04"
   type: AI推理工具
   model_name: OCR Engine 2 / Engine 3
   free_type: 每月重置
@@ -1392,6 +1456,7 @@
 
 - name: Imagga
   slug: imagga
+  checked_on: "2026-12-04"
   type: AI推理工具
   model_name: Tagging / Categorization / NSFW
   free_type: 每月重置
@@ -1409,6 +1474,7 @@
 
 - name: LibreTranslate
   slug: libretranslate
+  checked_on: "2026-12-04"
   type: AI推理工具
   model_name: Argos Translate 本地模型
   free_type: 永久免费
@@ -1426,6 +1492,7 @@
 
 - name: Detect Language
   slug: detect-language
+  checked_on: "2026-12-04"
   type: AI推理工具
   model_name: 语言检测
   free_type: 每月重置
@@ -1443,6 +1510,7 @@
 
 - name: DeepAI
   slug: deepai
+  checked_on: "2026-12-04"
   type: AI推理工具
   model_name: 文生图 / 图像处理 / 文本生成
   free_type: 新用户一次性
@@ -1477,6 +1545,7 @@
 
 - name: eidosSpeech
   slug: eidosspeech
+  checked_on: "2026-12-04"
   type: AI推理工具
   model_name: 神经语音合成
   free_type: 每月重置
@@ -1494,6 +1563,7 @@
 
 - name: Kavel
   slug: kavel
+  checked_on: "2026-12-04"
   type: AI推理工具
   model_name: AI 图像生成与编辑
   free_type: 永久免费
@@ -1511,6 +1581,7 @@
 
 - name: WolframAlpha API
   slug: wolfram-alpha-api
+  checked_on: "2026-12-04"
   type: AI推理工具
   model_name: Full Results / LLM API / Short Answers
   free_type: 每月重置
@@ -1528,6 +1599,7 @@
 
 - name: Together AI
   slug: together-ai
+  checked_on: "2026-12-04"
   type: 大模型API
   model_name: Llama 3.3 / DeepSeek V3 / Qwen
   free_type: 新用户一次性
@@ -1545,6 +1617,7 @@
 
 - name: Jina AI
   slug: jina-ai
+  checked_on: "2026-12-04"
   type: 大模型API
   model_name: jina-embeddings-v5 / jina-reranker-v3 / Reader
   free_type: 新用户一次性
@@ -1562,6 +1635,7 @@
 
 - name: SambaNova Cloud
   slug: sambanova-cloud
+  checked_on: "2026-12-04"
   type: 大模型API
   model_name: DeepSeek / Llama 系列
   free_type: 新用户一次性
@@ -1579,6 +1653,7 @@
 
 - name: Baseten
   slug: baseten
+  checked_on: "2026-12-04"
   type: 大模型API
   model_name: 开源模型托管 / 自定义部署
   free_type: 新用户一次性
@@ -1668,6 +1743,7 @@
 
 - name: Nous Research Portal
   slug: nous-research-portal
+  checked_on: "2026-12-04"
   type: 大模型API
   model_name: "Hermes 系列；目录内 FREE 模型（LongCat-2.5:Free / Qwen4 Max / Step 3.7 Flash / Hy4 flash / Solar Mini 4）"
   free_type: 永久免费
@@ -1685,6 +1761,7 @@
 
 - name: Inference.net
   slug: inference-net
+  checked_on: "2026-12-04"
   type: 大模型API
   model_name: Llama / Qwen 等开源模型
   free_type: 新用户一次性
@@ -1719,6 +1796,7 @@
 
 - name: Fireworks AI
   slug: fireworks-ai
+  checked_on: "2026-12-04"
   type: 大模型API
   model_name: Llama / DeepSeek / Qwen 等
   free_type: 新用户一次性
@@ -1753,6 +1831,7 @@
 
 - name: Voyage AI
   slug: voyage-ai
+  checked_on: "2026-12-04"
   type: 向量数据库
   model_name: voyage-4 / voyage-4-large / voyage-4-lite
   free_type: 新用户一次性
@@ -1840,6 +1919,7 @@
 
 - name: Continue
   slug: continue
+  checked_on: "2026-12-04"
   type: AI编程助手
   model_name: 可接任意 OpenAI 兼容大模型
   free_type: 永久免费
@@ -1857,6 +1937,7 @@
 
 - name: Cline
   slug: cline
+  checked_on: "2026-12-04"
   type: AI编程助手
   model_name: 可接任意 OpenAI 兼容大模型
   free_type: 永久免费
@@ -1874,6 +1955,7 @@
 
 - name: Aider
   slug: aider
+  checked_on: "2026-12-04"
   type: AI编程助手
   model_name: 可接任意大模型（GPT / Claude / 国内模型等）
   free_type: 永久免费
@@ -1908,6 +1990,7 @@
 
 - name: Hugging Face Spaces
   slug: huggingface-spaces
+  checked_on: "2026-12-04"
   type: 云服务器·容器
   model_name: 应用托管（Gradio / Docker / Static）
   free_type: 永久免费
@@ -1942,6 +2025,7 @@
 
 - name: Northflank Free
   slug: northflank
+  checked_on: "2026-12-04"
   type: 云服务器·容器
   model_name: 应用 / 数据库托管
   free_type: 永久免费
@@ -1959,6 +2043,7 @@
 
 - name: CockroachDB Serverless
   slug: cockroachdb
+  checked_on: "2026-12-04"
   type: 后端·数据库
   model_name: 分布式 SQL（PostgreSQL 兼容）
   free_type: 永久免费
@@ -1976,6 +2061,7 @@
 
 - name: Neo4j AuraDB Free
   slug: neo4j-aura
+  checked_on: "2026-12-04"
   type: 后端·数据库
   model_name: 图数据库（Cypher）
   free_type: 永久免费
@@ -1993,6 +2079,7 @@
 
 - name: Aiven Free
   slug: aiven
+  checked_on: "2026-12-04"
   type: 后端·数据库
   model_name: PostgreSQL / MySQL / Kafka / OpenSearch 等
   free_type: 永久免费
@@ -2010,6 +2097,7 @@
 
 - name: InfluxDB Cloud Serverless
   slug: influxdb
+  checked_on: "2026-12-04"
   type: 后端·数据库
   model_name: 时序数据库
   free_type: 新用户一次性
@@ -2044,6 +2132,7 @@
 
 - name: Redis Cloud Free
   slug: redis-cloud
+  checked_on: "2026-12-04"
   type: 后端·数据库
   model_name: 内存数据库（Redis）
   free_type: 永久免费
@@ -2061,6 +2150,7 @@
 
 - name: TiDB Cloud Starter
   slug: tidb-cloud
+  checked_on: "2026-12-04"
   type: 后端·数据库
   model_name: 分布式 HTAP（MySQL 兼容）
   free_type: 永久免费
@@ -2078,6 +2168,7 @@
 
 - name: QuickChart
   slug: quickchart
+  checked_on: "2026-12-04"
   type: 免费API
   model_name: 图表 / 二维码图片生成
   free_type: 永久免费
@@ -2095,6 +2186,7 @@
 
 - name: Disease.sh
   slug: disease-sh
+  checked_on: "2026-12-04"
   type: 免费API
   model_name: 公共卫生数据（COVID / 流感）
   free_type: 永久免费
@@ -2112,6 +2204,7 @@
 
 - name: exchangerate.host
   slug: exchangerate-host
+  checked_on: "2026-12-04"
   type: 免费API
   model_name: 汇率 / 加密货币汇率
   free_type: 每月重置
@@ -2129,6 +2222,7 @@
 
 - name: BigDataCloud Free
   slug: bigdatacloud
+  checked_on: "2026-12-04"
   type: 免费API
   model_name: IP 地理定位 / 反向地理编码
   free_type: 永久免费
@@ -2146,6 +2240,7 @@
 
 - name: Resend Free
   slug: resend
+  checked_on: "2026-12-04"
   type: 免费API
   model_name: 事务邮件发送
   free_type: 每月重置
@@ -2180,6 +2275,7 @@
 
 - name: Hasura Cloud Free
   slug: hasura-cloud
+  checked_on: "2026-12-04"
   type: 免费API
   model_name: 即时 GraphQL / REST API 引擎
   free_type: 永久免费
@@ -2197,6 +2293,7 @@
 
 - name: Composio
   slug: composio
+  checked_on: "2026-12-04"
   type: 免费API
   model_name: AI Agent 工具连接平台
   free_type: 每月重置
@@ -2214,6 +2311,7 @@
 
 - name: Open-Meteo
   slug: open-meteo
+  checked_on: "2026-12-04"
   type: 免费API
   model_name: 天气预报数据
   free_type: 永久免费
@@ -2231,6 +2329,7 @@
 
 - name: Suno
   slug: suno
+  checked_on: "2026-12-04"
   type: AI推理工具
   model_name: 音乐生成（v4.5-all 等）
   free_type: 每日重置
@@ -2248,6 +2347,7 @@
 
 - name: 可灵 Kling
   slug: kling
+  checked_on: "2026-12-04"
   type: AI推理工具
   model_name: 视频生成（Kling 系列）
   free_type: 每日重置
@@ -2265,6 +2365,7 @@
 
 - name: 通义万相 Wanx
   slug: tongyi-wanx
+  checked_on: "2026-12-04"
   type: AI推理工具
   model_name: 图像 / 视频生成（Wanx 系列）
   free_type: 新用户一次性
@@ -2316,6 +2417,7 @@
 
 - name: Recraft
   slug: recraft
+  checked_on: "2026-12-04"
   type: AI推理工具
   model_name: 图像生成 / 矢量设计
   free_type: 每日重置
@@ -2350,6 +2452,7 @@
 
 - name: Luma Dream Machine
   slug: luma-dream-machine
+  checked_on: "2026-12-04"
   type: AI推理工具
   model_name: 视频 / 图像生成
   free_type: 每月重置
@@ -2367,6 +2470,7 @@
 
 - name: PixVerse
   slug: pixverse
+  checked_on: "2026-12-04"
   type: AI推理工具
   model_name: 视频生成
   free_type: 每日重置
@@ -2401,6 +2505,7 @@
 
 - name: Krea AI
   slug: krea-ai
+  checked_on: "2026-12-04"
   type: AI推理工具
   model_name: 图像生成 / 编辑（Krea 3 / Krea 2）
   free_type: 每日重置
@@ -2418,6 +2523,7 @@
 
 - name: Mureka
   slug: mureka
+  checked_on: "2026-12-04"
   type: AI推理工具
   model_name: 音乐生成（v7.5-all 等）
   free_type: 每日重置
@@ -2435,6 +2541,7 @@
 
 - name: Pika
   slug: pika
+  checked_on: "2026-12-04"
   type: AI推理工具
   model_name: 视频生成
   free_type: 每日重置
@@ -2452,6 +2559,7 @@
 
 - name: Cloudinary Free
   slug: cloudinary
+  checked_on: "2026-12-04"
   type: 存储·CDN
   model_name: 图片/视频云处理
   free_type: 每月重置
@@ -2469,6 +2577,7 @@
 
 - name: ImageKit Free
   slug: imagekit
+  checked_on: "2026-12-04"
   type: 存储·CDN
   model_name: 图片/视频优化与 CDN
   free_type: 永久免费
@@ -2486,6 +2595,7 @@
 
 - name: Pinata Free
   slug: pinata
+  checked_on: "2026-12-04"
   type: 存储·CDN
   model_name: IPFS / 文件 Pinning
   free_type: 永久免费
@@ -2503,6 +2613,7 @@
 
 - name: Gumlet Free
   slug: gumlet
+  checked_on: "2026-12-04"
   type: 存储·CDN
   model_name: 视频托管与流式传输
   free_type: 永久免费
@@ -2520,6 +2631,7 @@
 
 - name: 七牛云 对象存储 Kodo
   slug: qiniu-kodo
+  checked_on: "2026-12-04"
   type: 存储·CDN
   model_name: 对象存储 + CDN
   free_type: 每月重置
@@ -2539,6 +2651,7 @@
 
 - name: Google Colab
   slug: google-colab
+  checked_on: "2026-12-04"
   type: 云服务器·容器
   free_type: 永久免费
   quota: 免费版提供 GPU/TPU（硬件类型随供需动态分配，常见为 T4，高峰可能排队，Google 不公布具体额度）；单次会话最长 12 小时，闲置即断线；CPU 运行时可用；集成 Google Drive（约 15GB 临时存储），无持久化。免费档长期有效，具体以官网实时规则为准。
@@ -2555,6 +2668,7 @@
 
 - name: Kaggle
   slug: kaggle
+  checked_on: "2026-12-04"
   type: 云服务器·容器
   free_type: 永久免费
   quota: 免费 Notebook 每周 GPU 配额约 30 小时（P100 或双 T4），TPU v3-8 每周约 20 小时；CPU 会话 4 核 / 30GB RAM，GPU 会话 4 核 / 29GB RAM；单次会话 CPU/GPU 最长 12 小时、TPU 9 小时，/kaggle/working 约 20GB 自动保存盘。具体以官网实时规则为准。
@@ -2587,6 +2701,7 @@
 
 - name: Abstract API
   slug: abstract-api
+  checked_on: "2026-12-04"
   type: 免费API
   free_type: 永久免费
   quota: 免费档每月 100 次 API 请求（含邮箱验证、IP 地理定位、手机号验证等开发者 API 套件），速率限制 1 次/秒，无需信用卡、限非商业用途。具体以官网实时规则为准。
@@ -2619,6 +2734,7 @@
 
 - name: APITemplate.io
   slug: apitemplate-io
+  checked_on: "2026-12-04"
   type: 免费API
   free_type: 永久免费
   quota: 免费档每月 50 张图片/PDF 生成额度、3 个模板，无需信用卡；支持 HTML/CSS 或通过可视化编辑器制作模板，REST API 与 Zapier/Make/n8n/Airtable 集成。具体以官网实时规则为准。
@@ -2635,6 +2751,7 @@
 
 - name: Amazon CloudFront
   slug: cloudfront
+  checked_on: "2026-12-04"
   type: 存储·CDN
   free_type: 永久免费
   quota: Always Free 永久免费档：每月 1TB 数据传出至互联网、1000 万次 HTTP/HTTPS 请求、200 万次 CloudFront Functions 调用、200 万次 KeyValueStore 读取、10 个 Distribution Tenant、免费 SSL 证书，全功能可用。具体以官网实时规则为准。
@@ -2653,6 +2770,7 @@
 
 - name: Typhoon（SCB 10X）
   slug: typhoon-scb10x
+  checked_on: "2026-12-04"
   type: 大模型API
   model_name: typhoon-v2.5-30b-a3b-instruct（泰语优化）、OCR、实时泰语 ASR
   free_type: 永久免费
@@ -2670,6 +2788,7 @@
 
 - name: Z.ai（智谱全球版 GLM）
   slug: zai-glm-global
+  checked_on: "2026-12-04"
   type: 大模型API
   model_name: glm-4.7-flash、glm-4.5-flash、glm-4.6v-flash（均长期免费）
   free_type: 永久免费
@@ -2687,6 +2806,7 @@
 
 - name: Ollama Cloud
   slug: ollama-cloud
+  checked_on: "2026-12-04"
   type: 大模型API
   model_name: "免费档若干开源模型（Llama / Qwen / Gemma / DeepSeek 等 :cloud 后缀）"
   free_type: 永久免费
@@ -2706,6 +2826,7 @@
 
 - name: 商汤日日新 SenseNova Token Plan
   slug: sensenova-token-plan
+  checked_on: "2026-12-04"
   added_on: "2026-11-06"
   type: 大模型API
   model_name: SenseNova 6.8 Flash Lite / U1 Fast / U1.5 Lite（原生多模态）
@@ -2724,6 +2845,7 @@
 
 - name: 美团 LongCat API 开放平台
   slug: longcat-api
+  checked_on: "2026-12-04"
   added_on: "2026-11-06"
   type: 大模型API
   model_name: LongCat-2.5（1M 上下文 / 最大输出 256K tokens）
@@ -2744,6 +2866,7 @@
 
 - name: 云知声 U Plan
   slug: unisound-uplan
+  checked_on: "2026-12-04"
   added_on: "2026-11-17"
   type: 大模型API
   model_name: U2-Flash（编程 / 办公）、U2-Med（专业医疗），另含 U2-RadiMed / ASR / TTS / OCR 等
@@ -2764,6 +2887,7 @@
 
 - name: Firecrawl
   slug: firecrawl
+  checked_on: "2026-12-04"
   added_on: "2026-12-03"
   type: 免费API
   model_name: 网页抓取 / 站点爬取，输出 LLM 可直接用的 Markdown
@@ -2782,6 +2906,7 @@
 
 - name: Context.dev
   slug: context-dev
+  checked_on: "2026-12-04"
   added_on: "2026-12-03"
   type: 免费API
   model_name: 网页抓取 / 搜索 / 站点地图，返回结构化数据
@@ -2800,6 +2925,7 @@
 
 - name: Brave Search API
   slug: brave-search-api
+  checked_on: "2026-12-04"
   added_on: "2026-12-03"
   type: 免费API
   model_name: 独立索引的网页 / 新闻 / 图片搜索，适合 RAG 与 agent
@@ -2818,6 +2944,7 @@
 
 - name: Algolia
   slug: algolia
+  checked_on: "2026-12-04"
   added_on: "2026-12-03"
   type: 免费API
   model_name: 托管搜索（拼写容错 / 相关性 / 前端组件库）
@@ -2836,6 +2963,7 @@
 
 - name: Geekflare API
   slug: geekflare-api
+  checked_on: "2026-12-04"
   added_on: "2026-12-03"
   type: 免费API
   model_name: 网页抓取 / 搜索 / 截图 / DNS 查询，共 16 个接口
@@ -2854,6 +2982,7 @@
 
 - name: IPstack
   slug: ipstack
+  checked_on: "2026-12-04"
   added_on: "2026-12-03"
   type: 免费API
   model_name: IP 地理位置查询
@@ -2872,6 +3001,7 @@
 
 - name: Browse AI
   slug: browse-ai
+  checked_on: "2026-12-04"
   added_on: "2026-12-03"
   type: 免费API
   model_name: 网页数据抽取与监控（无代码 / REST API）
@@ -2890,6 +3020,7 @@
 
 - name: Pantry
   slug: pantry
+  checked_on: "2026-12-04"
   added_on: "2026-12-03"
   type: 后端·数据库
   model_name: 云端 JSON 存储（CRUD API）
@@ -2908,6 +3039,7 @@
 
 - name: Agent Data Hub
   slug: agent-data-hub
+  checked_on: "2026-12-04"
   added_on: "2026-12-03"
   type: 免费API
   model_name: 官方统计数据 / 汇率 / 央行利率（只读数据连接器）
@@ -2926,6 +3058,7 @@
 
 - name: XposedOrNot
   slug: xposedornot
+  checked_on: "2026-12-04"
   added_on: "2026-12-03"
   type: 免费API
   model_name: 邮箱 / 域名泄露查询
@@ -2944,6 +3077,7 @@
 
 - name: Voxell Forge
   slug: voxell-forge
+  checked_on: "2026-12-04"
   added_on: "2026-12-03"
   type: 大模型API
   model_name: Turbo 文本嵌入（1024 维）、Pro（2560 维）
@@ -2980,6 +3114,7 @@
 
 - name: Roboflow
   slug: roboflow
+  checked_on: "2026-12-04"
   added_on: "2026-12-03"
   type: AI推理工具
   model_name: 视觉模型训练与推理（RF-DETR / YOLO / SAM / Qwen3-VL 等 50+）
@@ -2998,6 +3133,7 @@
 
 - name: Modal
   slug: modal
+  checked_on: "2026-12-04"
   added_on: "2026-12-03"
   type: 云服务器·容器
   model_name: Serverless GPU / CPU 容器，按秒计费
@@ -3016,6 +3152,7 @@
 
 - name: Catalyst by Zoho
   slug: catalyst-zoho
+  checked_on: "2026-12-04"
   added_on: "2026-12-03"
   type: 云服务器·容器
   model_name: Serverless 函数 / 容器 / 数据库 / 前端托管 / QuickML
@@ -3039,6 +3176,7 @@
 
 - name: Langfuse
   slug: langfuse
+  checked_on: "2026-12-04"
   added_on: "2026-12-03"
   type: AI观测·评测
   model_name: LLM 追踪 · 提示词管理 · 评测
@@ -3057,6 +3195,7 @@
 
 - name: LangSmith
   slug: langsmith
+  checked_on: "2026-12-04"
   added_on: "2026-12-03"
   type: AI观测·评测
   model_name: Agent 追踪 · 评测 · LangGraph 部署
@@ -3075,6 +3214,7 @@
 
 - name: Arize AX / Phoenix
   slug: arize
+  checked_on: "2026-12-04"
   added_on: "2026-12-03"
   type: AI观测·评测
   model_name: AX 托管云 + Phoenix 开源自托管
@@ -3093,6 +3233,7 @@
 
 - name: Braintrust
   slug: braintrust
+  checked_on: "2026-12-04"
   added_on: "2026-12-03"
   type: AI观测·评测
   model_name: 评测 · 数据集 · 生产追踪
@@ -3111,6 +3252,7 @@
 
 - name: Opik（Comet）
   slug: opik-comet
+  checked_on: "2026-12-04"
   added_on: "2026-12-03"
   type: AI观测·评测
   model_name: 追踪 · 评测 · 提示词自动优化
@@ -3129,6 +3271,7 @@
 
 - name: LangWatch
   slug: langwatch
+  checked_on: "2026-12-04"
   added_on: "2026-12-03"
   type: AI观测·评测
   model_name: 追踪 · 评测 · Agent 模拟压测
@@ -3147,6 +3290,7 @@
 
 - name: Latitude
   slug: latitude
+  checked_on: "2026-12-04"
   added_on: "2026-12-03"
   type: AI观测·评测
   model_name: 生产追踪 · 故障聚类 · 评测数据集
@@ -3165,6 +3309,7 @@
 
 - name: Maxim AI
   slug: maxim-ai
+  checked_on: "2026-12-04"
   added_on: "2026-12-03"
   type: AI观测·评测
   model_name: 评测 · Agent 模拟 · 生产观测
@@ -3183,6 +3328,7 @@
 
 - name: Future AGI
   slug: future-agi
+  checked_on: "2026-12-04"
   added_on: "2026-12-03"
   type: AI观测·评测
   model_name: 追踪 · 评测 · 网关 · 护栏
@@ -3201,6 +3347,7 @@
 
 - name: telemetry.dev
   slug: telemetry-dev
+  checked_on: "2026-12-04"
   added_on: "2026-12-03"
   type: AI观测·评测
   model_name: OpenTelemetry 追踪 · 成本 · MCP 分析
@@ -3219,6 +3366,7 @@
 
 - name: evalship
   slug: evalship
+  checked_on: "2026-12-04"
   added_on: "2026-12-03"
   type: AI观测·评测
   model_name: PR 级评测门禁 · 生产调用监控
@@ -3237,6 +3385,7 @@
 
 - name: AgentOps
   slug: agentops
+  checked_on: "2026-12-04"
   added_on: "2026-12-03"
   type: AI观测·评测
   model_name: 智能体追踪 · 会话回放 · 成本追踪
@@ -3273,6 +3422,7 @@
 
 - name: Confident AI（DeepEval）
   slug: confident-ai
+  checked_on: "2026-12-04"
   added_on: "2026-12-03"
   type: AI观测·评测
   model_name: LLM 评测 · 回归测试 · 追踪看板
@@ -3291,6 +3441,7 @@
 
 - name: Perch AI
   slug: perch-ai
+  checked_on: "2026-12-04"
   added_on: "2026-12-03"
   type: AI推理工具
   model_name: Agent 客户端（Web / 桌面 / CLI）+ 托管模型用量
@@ -3311,6 +3462,7 @@
 
 - name: Daytona
   slug: daytona-sandbox
+  checked_on: "2026-12-04"
   added_on: "2026-12-04"
   type: 云服务器·容器
   model_name: 1 核 1G 容器沙箱（daytonaio/sandbox）
@@ -3331,6 +3483,7 @@
 
 - name: Fish Audio
   slug: fish-audio
+  checked_on: "2026-12-04"
   added_on: "2026-12-04"
   type: 大模型API
   model_name: 语音合成 TTS / 声音克隆（Fish Speech 系列）
@@ -3349,6 +3502,7 @@
 
 - name: NLP Cloud
   slug: nlp-cloud
+  checked_on: "2026-12-04"
   added_on: "2026-12-04"
   type: 大模型API
   model_name: NLP 任务 API（NER / 情感 / 分类 / 翻译 / 摘要，spaCy 与 transformers 开源模型）
@@ -3387,6 +3541,7 @@
 
 - name: Devin
   slug: devin
+  checked_on: "2026-12-04"
   added_on: "2026-12-04"
   type: AI编程助手
   model_name: SWE-2 Flash Medium（Free 档可选）；SWE-1.6 Slow（产品内可见）
