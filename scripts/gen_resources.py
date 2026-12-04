@@ -44,6 +44,8 @@ FIELD_MAP = {
     "remark": "remark",
     "slug": "slug",
     "added_on": "added_on",
+    # 巡检写入的最后核验日期；详情页「最后核验」读它，漏映射会让该行永远显示「—」
+    "checked_on": "checked_on",
     # 避开 Hugo 原生 tags 分类法，与 type→resource_type 同样的处理
     "tags": "resource_tags",
 }
@@ -94,7 +96,7 @@ def build_front_matter(item: dict, lastmod: str | None = None) -> str:
         val = yaml_val(item.get(src))
         if val is None:
             continue
-        if dst == "added_on":
+        if dst in ("added_on", "checked_on"):
             # 强制字符串：不加引号时 Hugo front matter 会把它解析成 time.Time
             val = f'"{val}"'
         lines.append(f"{dst}: {val}")
