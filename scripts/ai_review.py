@@ -239,8 +239,8 @@ def patch_text(text: str, decisions: list, today_str: str) -> str:
             for i, line in enumerate(block):
                 m = pattern.match(line)
                 if m:
-                    prefix = m.group(1)
-                    block[i] = f"{prefix} {field}: {json.dumps(str(value), ensure_ascii=False)}\n"
+                    prefix = "- " if m.group(1) == "-" else "  "
+                    block[i] = f"{prefix}{field}: {json.dumps(str(value), ensure_ascii=False)}\n"
                     replaced = True
                     break
             if not replaced:
