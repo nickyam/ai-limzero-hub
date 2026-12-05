@@ -3988,3 +3988,58 @@
   - OpenAI兼容
   - 永久免费
   - 多模型聚合
+- name: K-EXAONE 2.5（LG EXAONE API）
+  slug: k-exaone
+  added_on: '2026-12-06'
+  type: 大模型API
+  model_name: K-EXAONE 2.5（k-exaone_v2.5，750B 总参 / 31B 激活，纯文本）
+  free_type: 永久免费
+  quota: LG AI Research 的 EXAONE API Platform 官方文档标注 K-EXAONE 2.5「目前免费提供」，无需绑卡；速率示例为每秒
+    1 次、每分钟 60 次、每天 86400 次，同意「为 AI 模型训练与服务改进分析使用记录」可获得更高每日额度，不同意也可正常调用。API Key 有效期
+    30 天、过期需重领；90 天不登录账号转休眠。免费政策非永久承诺，收费会在官网公示。
+  validity: 官方写「目前免费」，非永久承诺；Key 30 天有效、90 天休眠规则以官网为准
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 是
+  access_note: 需要特殊网络（境外服务 api.exaone.ai，大陆访问未核实）；注册需邮箱并填常住国家，条款要求年满 19 岁
+  official_url: https://docs.exaone.ai/
+  rule_url: https://docs.exaone.ai/ko/docs/rate-limits
+  remark: LG AI研究院的韩语旗舰 Agent 模型，750B 总参、激活 31B，512K 上下文 / 512K 最大输出，纯文本（不看图），支持工具调用、结构化输出、代码生成与流式；官方定位韩语最强、英语其次，中文不在强项名单。官方服务条款写明授予的是「非商业用途」权限，不得用于营利或接入第三方产品转售，违反责任自负；输入与输出默认授权
+    LG 用于训练，可在设置中拒绝（拒绝后不再用于训练，此前已训练部分无法剔除）。收录只按官方文档与条款，不采信文章「7500 亿白嫖」的营销表述；免费与限额变动以官网为准。
+  source_id: vendor-global-llm
+  tags:
+  - 海外服务
+  - 需科学上网
+  - OpenAI兼容
+  - 永久免费
+  - 长上下文
+- name: FreePi
+  slug: freepi
+  added_on: '2026-12-06'
+  type: AI编程助手
+  model_name: 'GLM 5.3 Flash / DeepSeek V4.1 Flash / Particle-1（三款限时免费，页面标注 Free Unlimited:
+    limited time）'
+  free_type: 限时免费
+  quota: '官网模型页把 GLM 5.3 Flash、DeepSeek V4.1 Flash、Particle-1 三款标为「Free Unlimited:
+    limited time」（限时免费、不限量）；CLI 与 Mac 客户端免费、由广告支持，GitHub 登录无需绑卡。Credits 页提供一次性签到奖励：首次登录
+    +5000、次日 CLI 发请求 +2000、第 7-9 天 +1000，邀请好友每人每天 +5000（最多 10 人、每天上限 50000）；Credits
+    在每日免费额度用完后才消耗。文章所说「登录领 4000 Credits」与官网当前口径不符，以官网为准。'
+  validity: 三款模型为官网标注的「限时免费」，无明确截止日期；Credits 规则官网注明随时可变
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（境外服务 freepi.ai，大陆访问未核实）；CLI 用 npx -y free-pi-cli@latest，桌面端仅支持
+    Apple silicon Mac / macOS 13+
+  official_url: https://freepi.ai/
+  rule_url: https://freepi.ai/credits
+  remark: FreePi 是免费 AI 编程 Agent，提供终端 CLI、Mac 桌面端、云端 Bots，靠广告而非订阅付费；GitHub 登录、无需绑卡。三款限时免费模型均可在
+    CLI 内 /model 切换：GLM 5.3 Flash 约 1.05M 上下文、支持图文视频输入，DeepSeek V4.1 Flash 约 1.05M
+    上下文、支持图文输入，Particle-1 参数未列。Credits 不可购买或按文章说法一次性领取 4000，官网是分阶段签到与邀请奖励，且视频等高级功能另计
+    premium credits。收录按官网口径，模型免费窗口与 Credits 数字变动快，使用前请以官网实时页面为准。
+  source_id: vendor-coding-agent
+  tags:
+  - 海外服务
+  - 需科学上网
+  - 限时免费
+  - 代码助手
+  - Free档

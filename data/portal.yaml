@@ -1,12 +1,12 @@
 free:
-  count: 192
+  count: 194
   cats: 10
   direct: 88
   hint: 以下条目均无需实名认证、无需绑定信用卡，中国大陆可直接访问。
   pills:
   - name: 大模型API
     slug: 大模型api
-    count: 43
+    count: 44
   - name: AI推理工具
     slug: ai推理工具
     count: 37
@@ -16,11 +16,11 @@ free:
   - name: 云服务器·容器
     slug: 云服务器容器
     count: 18
-  - name: 后端·数据库
-    slug: 后端数据库
-    count: 16
   - name: AI编程助手
     slug: ai编程助手
+    count: 17
+  - name: 后端·数据库
+    slug: 后端数据库
     count: 16
   - name: AI观测·评测
     slug: ai观测评测
@@ -57,6 +57,16 @@ free:
     label: 大模型API
     desc: 免费档无需绑卡或充值，官网首页明确「免费模型无需 top-up 或信用卡」；一批带 :free 后缀的模型标价 $0 输入 / …
     date: '2026-12-06'
+  - name: K-EXAONE 2.5（LG EXAONE API）
+    url: free/resources/k-exaone/
+    label: 大模型API
+    desc: LG AI Research 的 EXAONE API Platform 官方文档标注 K-EXAONE 2.5「目前免费提供」…
+    date: '2026-12-06'
+  - name: FreePi
+    url: free/resources/freepi/
+    label: AI编程助手
+    desc: 官网模型页把 GLM 5.3 Flash、DeepSeek V4.1 Flash、Particle-1 三款标为「Free Un…
+    date: '2026-12-06'
   - name: Daytona
     url: free/resources/daytona-sandbox/
     label: 云服务器·容器
@@ -72,16 +82,6 @@ free:
     label: 大模型API
     desc: Free 档 $0、无需信用卡：所有预训练模型可免费测试，速率约 3 请求/分钟、并发 2（官方教程口径…
     date: '2026-12-04'
-  - name: Tavily
-    url: free/resources/tavily/
-    label: 免费API
-    desc: Researcher 免费档 $0/月、无需信用卡：每月 1,000 API credits，含邮件支持…
-    date: '2026-12-04'
-  - name: Firecrawl
-    url: free/resources/firecrawl/
-    label: 免费API
-    desc: Free 档每月 1,000 积分，1 积分约等于 1 页基础抓取（Search 每 10 条结果 2 积分…
-    date: '2026-12-03'
 dsh:
   count: 154
   cats: 13
