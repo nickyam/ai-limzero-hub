@@ -434,6 +434,7 @@
 
 - name: Oracle Cloud Always Free
   slug: oracle-always-free
+  checked_on: "2026-12-05"
   type: 云服务器·容器
   model_name: ""
   free_type: 永久免费
