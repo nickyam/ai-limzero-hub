@@ -1,12 +1,12 @@
 free:
-  count: 191
+  count: 192
   cats: 10
-  direct: 87
+  direct: 88
   hint: 以下条目均无需实名认证、无需绑定信用卡，中国大陆可直接访问。
   pills:
   - name: 大模型API
     slug: 大模型api
-    count: 42
+    count: 43
   - name: AI推理工具
     slug: ai推理工具
     count: 37
@@ -52,6 +52,11 @@ free:
     type: 免费API
     desc: 免费 API Key 默认每小时 200 次、每月 20,000 次请求，可商用免署名；在应用内标注来源可申请提额（以官网为…
   recent:
+  - name: CrowLLM
+    url: free/resources/crowllm/
+    label: 大模型API
+    desc: 免费档无需绑卡或充值，官网首页明确「免费模型无需 top-up 或信用卡」；一批带 :free 后缀的模型标价 $0 输入 / …
+    date: '2026-12-06'
   - name: Daytona
     url: free/resources/daytona-sandbox/
     label: 云服务器·容器
@@ -76,11 +81,6 @@ free:
     url: free/resources/firecrawl/
     label: 免费API
     desc: Free 档每月 1,000 积分，1 积分约等于 1 页基础抓取（Search 每 10 条结果 2 积分…
-    date: '2026-12-03'
-  - name: Context.dev
-    url: free/resources/context-dev/
-    label: 免费API
-    desc: Free 档每月 1,000 积分（标准抓取 1 积分/次，带 JSON 抽取 5 积分/页），2 个并发、10 次/分钟…
     date: '2026-12-03'
 dsh:
   count: 154
@@ -174,4 +174,4 @@ dsh:
     desc: 给 DSH 的分层、可组合记忆系统：偏好与工作事实常驻，项目文档与长期证据按需检索，每轮能看到用了哪些记忆…
     date: '2026-11-30'
   synced: '2026-12-02'
-generated: '2026-12-05'
+generated: '2026-12-06'

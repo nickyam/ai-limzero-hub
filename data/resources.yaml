@@ -3568,3 +3568,23 @@
   remark: Devin 是 Cognition 的编程 Agent，提供 Desktop / CLI / Cloud；免费档主要落在本地 Desktop 与 CLI，官方模型页写明 SWE-2 Flash 不在 Devin Cloud。官方博客说 Teams / Pro / Max 的免费 SWE 能力会长期保留、Teams 每用户 2 个 Free mode 并发会话，这不等于个人 Free 档有云端 Agent。模型与价格变动很快，收录时按官网定价页与模型文档实时核对。
   source_id: vendor-coding-agent
   tags: [海外服务, 限时免费, 代码补全, Free档]
+
+# ============ 新增（脚本追加，来源见 source_id）============
+
+- name: CrowLLM
+  slug: crowllm
+  added_on: "2026-12-06"
+  type: 大模型API
+  model_name: "多厂商免费模型（Nvidia Nemotron / Particle 等 :free 型号）；GLM-5.3-Flash 为付费"
+  free_type: 永久免费
+  quota: "免费档无需绑卡或充值，官网首页明确「免费模型无需 top-up 或信用卡」；一批带 :free 后缀的模型标价 $0 输入 / $0 输出（如 nemotron-3.5-super-vl:free、particle-1:free）。注意 GLM-5.3-Flash 虽也有一个 :free 后缀型号，但官网该模型页标价 $0.15/M 输入、$0.5/M 输出，并非免费；不带后缀的 glm-5.3-flash 为 $0.12/M 输入、$0.44/M 输出。免费模型清单与价格以官网实时为准。"
+  validity: 长期（免费模型清单与价格随官网变动）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 是
+  access_note: 国内可直连（2026-12-05 实测首页与模型页返回 200）；但在线聊天页与状态页当时返回 502，稳定性待观察
+  official_url: "https://crowllm.com/"
+  rule_url: "https://crowllm.com/models"
+  remark: "统一 OpenAI 兼容端点聚合多厂商模型，单一 API Key 路由并自带故障转移，模型 ID 按厂商 / 型号给出。需澄清：网传「免费用 GLM-5.3-Flash」与官网不符——CrowLLM 模型页把 glm-5.3-flash:free 标为 $0.15/M 输入、$0.5/M 输出，智谱官方定价页 GLM-5.3-Flash 同样为付费模型（输入 0.8 元/M、输出 2.8 元/M，「限时免费」仅指缓存存储）。真正标 $0 的是 Nemotron、Particle 等其他 :free 型号。官网提供无需 Key 的在线聊天入口，但本次核实时该页与状态页返回 502。收录只按官网口径，不采信文章标题。模型与价格变动快，调用前请以官网模型页为准。"
+  source_id: vendor-global-llm
+  tags: [国内可访问, OpenAI兼容, 永久免费, 多模型聚合]
