@@ -70,7 +70,7 @@
   openai_compatible: 是
   access_note: 国内可直连
   official_url: https://www.volcengine.com/product/ark
-  rule_url: https://www.volcengine.com/docs/ark
+  rule_url: https://docs.volcengine.com/docs/ark?lang=zh
   remark: 需火山引擎账号实名；免费档多限 lite 系列；每日 200 万为按天重置，新人 50 万为一次性。
   tags:
   - 国内可访问
@@ -123,7 +123,7 @@
   need_realname: 是
   openai_compatible: 是
   access_note: 国内可直连
-  official_url: https://platform.moonshot.cn/
+  official_url: https://platform.kimi.com/
   rule_url: https://www.kimi.com/zh-cn/help/kimi-api/api-free-trial
   remark: 代金券用完自动转充值余额扣费，余额为 0 时返回 403；代金券不可用于部分新模型（如 Kimi K3）。
   tags:
@@ -222,7 +222,7 @@
   openai_compatible: 是
   access_note: 需要特殊网络（Google 服务，大陆不可直连，需自备网络环境）
   official_url: https://aistudio.google.com/
-  rule_url: https://ai.google.dev/gemini-api/docs/rate-limits
+  rule_url: https://aistudio.google.com/docs/rate-limits
   remark: 2026-11 复核：官方定价页确认「Start building free of charge」「Google AI Studio usage
     is free of charge in all available regions」，条目有效；但旧版写死的 2.5 Flash 30 RPM / 1440
     RPD 等数字已过时，本站不再写死限速。免费层内容会用于改进 Google 产品，涉密/商用数据请用付费档。OpenAI 兼容需使用专用端点（generativelanguage.googleapis.com/v1beta/openai）。需自备海外网络环境。
@@ -346,7 +346,7 @@
   need_realname: 否
   openai_compatible: 否
   access_note: 需要特殊网络（Cloudflare 在大陆访问不稳定）
-  official_url: https://pages.cloudflare.com/
+  official_url: https://www.cloudflare.com/products/pages/
   rule_url: https://developers.cloudflare.com/pages/
   remark: 大陆访问常不稳定，国内开发者建议自备网络环境；免费版无 SLA。
   tags:
@@ -418,7 +418,7 @@
   openai_compatible: 否
   access_note: 需要特殊网络（境外服务）
   official_url: https://cloud.zilliz.com/
-  rule_url: https://zilliz.com/doc
+  rule_url: https://docs.zilliz.com/docs/quick-start
   remark: Free 版有资源上限；大陆访问需特殊网络。
   tags:
   - 永久免费
@@ -452,7 +452,7 @@
   openai_compatible: 否
   access_note: 国内可直连
   official_url: https://www.volcengine.com/product/tts
-  rule_url: https://www.volcengine.com/docs/tts
+  rule_url: https://docs.volcengine.com/docs/tts?lang=zh
   remark: 试用额度用尽后按量计费；注意调用频率限制；具体实名要求以官网为准。
   tags:
   - 国内可访问
@@ -1024,28 +1024,6 @@
   - OpenAI兼容
   - 需绑卡
   - 一次性额度
-- name: Mistral La Plateforme
-  slug: mistral-platform
-  type: 大模型API
-  model_name: Mistral Large 3 / Small 3.1 / Ministral、Codestral
-  free_type: 永久免费
-  quota: 2026-11 起免费套餐不再提供 API 访问，须升级付费套餐（Pro 等）才能生成 API 密钥并调用；原 Experiment 免费档的限速额度已取消。
-  validity: 2026-11 起免费档停发 API，需付费套餐
-  need_credit_card: 否
-  need_realname: 否
-  openai_compatible: 是
-  access_note: 需要特殊网络（法国服务，大陆不可直连）
-  official_url: https://console.mistral.ai/
-  rule_url: https://docs.mistral.ai/getting-started/models/
-  remark: ⚠️ 2026-11 起重大变更：免费套餐（Free plan）已不再发放 API 密钥，控制台「New key」按钮置灰，必须升级付费套餐才能激活
-    API 密钥并调用 API（官方提示：Your organization is on the Free plan. Upgrade to activate
-    your API keys and access the full API）。Codestral 对代码补全友好；模型权重在 Hugging Face 可下载，可本地部署。
-  source_id: vendor-global-llm
-  tags:
-  - 海外服务
-  - 需科学上网
-  - OpenAI兼容
-  - 永久免费
 - name: Cohere
   slug: cohere
   checked_on: '2026-12-04'
@@ -1311,8 +1289,8 @@
   need_realname: 否
   openai_compatible: 否
   access_note: 需要特殊网络（免费模型走海外网关）
-  official_url: https://kilocode.ai/
-  rule_url: https://kilocode.ai/docs
+  official_url: https://kilo.ai/
+  rule_url: https://kilo.ai/docs
   remark: VS Code / JetBrains / CLI / 云端都能用；免费模型列表实时变动，今天能用的明天可能下架，适合尝鲜不适合当生产依赖。
   source_id: cn-juejin
   tags:
@@ -1371,7 +1349,7 @@
   openai_compatible: 否
   access_note: 国内可直连（网页端长期可访问）
   official_url: https://www.ilovepdf.com/
-  rule_url: https://developer.ilovepdf.com/
+  rule_url: https://www.iloveapi.com/
   remark: 每月 250 个文档对个人项目够用；PDF 转 Markdown 对喂 LLM 很实用，这是它相较同类的新增能力。
   source_id: public-apis
   tags:
@@ -1607,8 +1585,8 @@
   need_realname: 是
   openai_compatible: 否
   access_note: 需要特殊网络（Azure 国际版需海外网络；Azure 中国区为独立运营、定价不同）
-  official_url: https://azure.microsoft.com/en-us/products/ai-services/ai-speech
-  rule_url: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/speech-services/
+  official_url: https://azure.microsoft.com/en-us/products/ai-foundry/tools/speech
+  rule_url: https://azure.microsoft.com/en-us/pricing/details/speech/
   remark: 50 万字符/月是「持续免费」而非总量赠额，做长期小流量播报很合适；F0 层不支持批量转写。
   source_id: public-apis
   tags:
@@ -1957,7 +1935,7 @@
   need_realname: 否
   openai_compatible: 是
   access_note: 需要特殊网络（海外服务）
-  official_url: https://morphllm.com/
+  official_url: https://www.morphllm.com/
   rule_url: https://docs.morphllm.com/
   remark: 专做「代码 diff 应用」这类高频小任务，速度是卖点；每月重置比一次性赠金更适合长期跑 Agent 工具链。
   source_id: free-for-dev
@@ -2020,7 +1998,7 @@
   need_realname: 否
   openai_compatible: 是
   access_note: 需要特殊网络（海外服务）
-  official_url: https://www.reka.ai/
+  official_url: https://reka.ai/
   rule_url: https://docs.reka.ai/
   remark: 视频/图像理解是差异点；每月 $10 循环在免费档里少见，但要留意逐年下调额度的先例。
   source_id: free-for-dev
@@ -2057,7 +2035,7 @@
   need_realname: 否
   openai_compatible: 是
   access_note: 需要特殊网络（海外服务）
-  official_url: https://studio.ai21.com/
+  official_url: https://www.ai21.com/pricing/
   rule_url: https://docs.ai21.com/
   remark: Jamba 是 SSM-Transformer 混合架构，长上下文表现不错；免费额度只够评估，不适合长期用。
   source_id: free-for-dev
@@ -2097,7 +2075,7 @@
   openai_compatible: 否
   access_note: 需要特殊网络（海外服务，国内访问需稳定国际网络）
   official_url: https://cursor.com/
-  rule_url: https://cursor.com/pricing
+  rule_url: https://docs.grok.com/build/agents-window/help/account-and-billing/pricing
   remark: 免费档 50 次 Premium 请求用完后降级为慢速；重度使用建议轮换其他工具。品牌与计费可能随收购调整，具体以官网实时为准。
   source_id: free-for-dev
   tags:
@@ -2115,8 +2093,8 @@
   need_realname: 否
   openai_compatible: 否
   access_note: 需要特殊网络（海外服务）
-  official_url: https://windsurf.com/
-  rule_url: https://windsurf.com/pricing
+  official_url: https://devin.ai/desktop
+  rule_url: https://devin.ai/pricing
   remark: 原 Codeium 衍生；Tab 补全永久不限量是其最大卖点，多文件 Cascade 智能体限每月 25 次。已被 OpenAI 收购，留意官网变动。
   source_id: free-for-dev
   tags:
@@ -2135,33 +2113,14 @@
   need_realname: 是
   openai_compatible: 否
   access_note: 国内可直连（字节出品，国内服务器低延迟）
-  official_url: https://www.marscode.cn/
-  rule_url: https://www.marscode.cn/
+  official_url: https://www.trae.cn/plugin
+  rule_url: https://www.trae.cn/plugin
   remark: 国产免费首选，中文理解与国内框架支持好；高级能力与企业版收费，个人版长期免费。复杂冷门语言与 Copilot 仍有差距。
   source_id: cn-juejin
   tags:
   - 国产免费
   - 国内可访问
   - 云端IDE
-- name: Gemini Code Assist
-  slug: gemini-code-assist
-  type: AI编程助手
-  model_name: Gemini 系列（Google）
-  free_type: 每日重置
-  quota: 免费档每日约 6,000 次请求（月度近 18 万次），支持 VS Code / JetBrains 插件，需 Google 账号（以官网为准）
-  validity: 每日重置
-  need_credit_card: 否
-  need_realname: 否
-  openai_compatible: 否
-  access_note: 需要特殊网络（Google 服务）
-  official_url: https://codeassist.google/
-  rule_url: https://cloud.google.com/code-assist
-  remark: 海外免费额度天花板级别，算法/底层代码生成强；国内访问稳定性依赖网络。个人版免费，团队版按席位收费。
-  source_id: free-for-dev
-  tags:
-  - Google
-  - 每日重置
-  - 海外服务
 - name: Continue
   slug: continue
   checked_on: '2026-12-04'
@@ -2222,26 +2181,6 @@
   - 开源
   - 终端Agent
   - Git
-- name: Roo Code
-  slug: roo-code
-  type: AI编程助手
-  model_name: 可接任意 OpenAI 兼容大模型
-  free_type: 永久免费
-  quota: 开源免费（Apache-2.0）VS Code Agent，支持多 Mode（Code / Architect / Ask），可自定义模型与 Prompt，需自备
-    API Key
-  validity: 长期有效
-  need_credit_card: 否
-  need_realname: 否
-  openai_compatible: 否
-  access_note: 国内可直连（工具本地运行，需自备 API Key，可接国内大模型）
-  official_url: https://roocode.com/
-  rule_url: https://docs.roocode.com/
-  remark: Cline 社区分支，Mode 分工更细、可玩性高；免费指工具本身，模型额度自理。
-  source_id: cn-juejin
-  tags:
-  - 开源
-  - Agent
-  - 本地运行
 - name: Hugging Face Spaces
   slug: huggingface-spaces
   checked_on: '2026-12-04'
@@ -2274,8 +2213,8 @@
   need_realname: 否
   openai_compatible: 否
   access_note: 国内可直连（Cloudflare 节点国内可访问）
-  official_url: https://workers.cloudflare.com/
-  rule_url: https://workers.cloudflare.com/pricing
+  official_url: https://www.cloudflare.com/products/workers/
+  rule_url: https://developers.cloudflare.com/workers/platform/pricing/
   remark: 边缘函数，延迟低、国内可直连；免费 10 万请求/天覆盖绝大多数轻量接口。注意与「Cloudflare Workers AI」（推理）是不同产品。
   source_id: free-for-dev
   tags:
@@ -2394,8 +2333,8 @@
   need_realname: 否
   openai_compatible: 否
   access_note: 需要特殊网络（海外服务）
-  official_url: https://tinybird.co/
-  rule_url: https://tinybird.co/pricing
+  official_url: https://www.tinybird.co/
+  rule_url: https://www.tinybird.co/pricing
   remark: 把 SQL 直接发布成 API，适合实时分析/埋点；免费档 QPS 与日请求受限，生产需升级。国内访问需网络。
   source_id: free-for-dev
   tags:
@@ -2692,8 +2631,8 @@
   need_realname: 否
   openai_compatible: 否
   access_note: 需要特殊网络（海外服务）
-  official_url: https://udio.com/
-  rule_url: https://udio.com/about
+  official_url: https://www.udio.com/
+  rule_url: https://www.udio.com/pricing
   remark: Suno 的主要竞品，人声与编曲质量高；免费档限制较多，商用需付费。国内访问需稳定网络。
   source_id: free-for-dev
   tags:
@@ -2809,8 +2748,8 @@
   need_realname: 否
   openai_compatible: 否
   access_note: 需要特殊网络（海外服务）
-  official_url: https://runwayml.com/
-  rule_url: https://runwayml.com/pricing
+  official_url: https://runway.com/
+  rule_url: https://runway.com/pricing
   remark: 影视级视频生成标杆，免费档为一次性额度而非月重置，用完即止；后续需订阅。国内访问需网络。
   source_id: free-for-dev
   tags:
@@ -3030,7 +2969,7 @@
   need_realname: 否
   openai_compatible: 否
   access_note: 国内可直连
-  official_url: https://www.apify.com/
+  official_url: https://apify.com/
   rule_url: https://apify.com/pricing
   remark: 网页抓取/自动化平台，适合 RAG 数据采集管线；重 Playwright 任务或长 URL 列表消耗额度较快。提供 MCP Server（mcp.apify.com）供
     AI 智能体调用。
@@ -3069,7 +3008,7 @@
   need_realname: 否
   openai_compatible: 否
   access_note: 国内可直连
-  official_url: https://www.apiverve.com
+  official_url: https://apiverve.com/
   rule_url: https://apiverve.com/pricing
   remark: 一个密钥调用 300+ 生产级 API（IP、邮箱、图像、翻译、截图、PDF 等）；免费档限非商业、需署名，并提供有限 MCP 接入。生产/商业用途需升级。
   source_id: public-apis
@@ -3868,7 +3807,7 @@
   openai_compatible: 否
   access_note: 国内可直连
   official_url: https://wandb.ai/site/weave/
-  rule_url: https://wandb.ai/site/pricing
+  rule_url: https://www.coreweave.com/forge-pricing
   remark: 免费额度按「摄取字节」算而不是按条数，1 GB 在真实流量下很快见底，超量 $0.10/MB 折合 $100/GB——这才是把人推去 Pro 的真正原因。已经在
     W&B 里记实验的团队接入几乎零成本，评估结果就落在原来那堆 run 旁边；不用的团队，单为追踪引入一整套平台偏重。2026 年被 CoreWeave 收购，定价与品牌正向
     CoreWeave Forge 迁移，下单前看清合同主体。
@@ -4013,8 +3952,8 @@
   need_credit_card: 否
   openai_compatible: 否
   access_note: 需要特殊网络（境外服务，大陆访问未核实）
-  official_url: https://tavily.com/
-  rule_url: https://tavily.com/pricing
+  official_url: https://www.tavily.com/
+  rule_url: https://www.tavily.com/pricing
   remark: 给 AI Agent 做实时联网检索用，返回结构化、分块的内容，主打低延迟（官方称 /search p50 约 180ms）。免费档 1,000
     credits/月够个人试验；搜索结果配额按 credit 计，不同 endpoint 消耗不同。官网已宣布加入 Nebius，服务条款与定价以后续官网为准。
   source_id: free-for-dev

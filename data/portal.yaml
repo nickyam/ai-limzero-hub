@@ -1,12 +1,12 @@
 free:
-  count: 194
+  count: 191
   cats: 10
-  direct: 88
+  direct: 87
   hint: 以下条目均无需实名认证、无需绑定信用卡，中国大陆可直接访问。
   pills:
   - name: 大模型API
     slug: 大模型api
-    count: 43
+    count: 42
   - name: AI推理工具
     slug: ai推理工具
     count: 37
@@ -16,11 +16,11 @@ free:
   - name: 云服务器·容器
     slug: 云服务器容器
     count: 18
-  - name: AI编程助手
-    slug: ai编程助手
-    count: 18
   - name: 后端·数据库
     slug: 后端数据库
+    count: 16
+  - name: AI编程助手
+    slug: ai编程助手
     count: 16
   - name: AI观测·评测
     slug: ai观测评测
