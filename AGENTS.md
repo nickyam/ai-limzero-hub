@@ -57,7 +57,7 @@
 - `data/resources.yaml` 是唯一人工内容源；`python3 scripts/gen_resources.py` 生成
   `data/resources_active.yaml`（对外可见子集）、`content/free/resources/<slug>.md` 与
   `content/free/categories/<type>/_index.md`（后两类不入库）。
-- 链接 404/410 才写 `status: expired` / `expired_on` / `expired_reason`；`expires_on` / `expires_at` 到期的活动只隐藏、不改 `status`。
+- 链接 404/410 要连续命中两次且间隔 ≥6 小时（或累计 3 次且跨 ≥3 天）才写 `status: expired` / `expired_on` / `expired_reason`；单次命中只把证据写入 `reports/dead_link_hits.json`（本地留档、不入库）并告警，链接恢复即清零。`expires_on` / `expires_at` 到期的活动只隐藏、不改 `status`。
 - 域名变更 / 403 / 超时 / 免费档状态存疑进 `ai_review.py` 队列；AI 读证据后高置信才写回，中低置信留队列下轮复查。
   两者都只留在主库、不进 active 子集；Hugo 模板、门户数据、链接巡检一律读 active 口径。详见 README「下架失效资源」。
 - 资源详情页 front matter 由脚本写入 `type: resources`，命中 `layouts/resources/single.html`。

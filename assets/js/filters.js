@@ -29,8 +29,10 @@
     var bySlug = {};
     data.forEach(function (d) {
       d._direct = (d.access_note || "").indexOf("国内可直连") >= 0;
-      d._hay = [d.name, d.model_name, (d.tags || []).join(" "), d.type]
-        .join(" ").toLowerCase();
+      /* 额度 / 备注 / 有效期都是详情页读者可见字段，也是高频搜索口径：
+         「免费额度」「100 美元」「1 年有效」都靠这里命中。 */
+      d._hay = [d.name, d.model_name, (d.tags || []).join(" "), d.type,
+        d.quota, d.remark, d.validity].join(" ").toLowerCase();
       bySlug[d.slug] = d;
     });
 

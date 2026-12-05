@@ -1,5 +1,5 @@
 free:
-  count: 195
+  count: 194
   cats: 10
   direct: 88
   hint: 以下条目均无需实名认证、无需绑定信用卡，中国大陆可直接访问。
@@ -13,11 +13,11 @@ free:
   - name: 免费API
     slug: 免费api
     count: 27
-  - name: AI编程助手
-    slug: ai编程助手
-    count: 19
   - name: 云服务器·容器
     slug: 云服务器容器
+    count: 18
+  - name: AI编程助手
+    slug: ai编程助手
     count: 18
   - name: 后端·数据库
     slug: 后端数据库
@@ -72,15 +72,15 @@ free:
     label: 免费API
     desc: Researcher 免费档 $0/月、无需信用卡：每月 1,000 API credits，含邮件支持…
     date: '2026-12-04'
-  - name: Devin
-    url: free/resources/devin/
-    label: AI编程助手
-    desc: 官网 Free 档 $0：轻量 Agent 编码额度、模型可选范围受限，无限 inline edits 与无限 Tab comp…
-    date: '2026-12-04'
   - name: Firecrawl
     url: free/resources/firecrawl/
     label: 免费API
     desc: Free 档每月 1,000 积分，1 积分约等于 1 页基础抓取（Search 每 10 条结果 2 积分…
+    date: '2026-12-03'
+  - name: Context.dev
+    url: free/resources/context-dev/
+    label: 免费API
+    desc: Free 档每月 1,000 积分（标准抓取 1 积分/次，带 JSON 抽取 5 积分/页），2 个并发、10 次/分钟…
     date: '2026-12-03'
 dsh:
   count: 154
@@ -174,4 +174,4 @@ dsh:
     desc: 给 DSH 的分层、可组合记忆系统：偏好与工作事实常驻，项目文档与长期证据按需检索，每轮能看到用了哪些记忆…
     date: '2026-11-30'
   synced: '2026-12-02'
-generated: '2026-12-04'
+generated: '2026-12-05'

@@ -4,12 +4,14 @@
 三条边界不能混：
   1. 活动/限时到期（expires_on / expires_at）只对外隐藏，不改 status、不写主库原因；
      本次若尚未隐藏，则触发一次构建部署。
-  2. 官网/规则链接 404/410 才写 status: expired + expired_on + expired_reason 并部署。
+  2. 官网/规则链接 404/410 要连续命中两次、且两次间隔 ≥6 小时才写
+     status: expired + expired_on + expired_reason 并部署；单次命中只记证据、不下架。
+     证据留在 reports/dead_link_hits.json（本地留档，不入库），链接恢复即清零。
   3. 链接 200 但免费档取消、活动结束、403/429/超时、域名变更等，产出 AI 复核队列；
      由 scripts/ai_review.py 读证据，高置信才写数据，中低置信留队列下轮复查。
 
 默认 dry-run：不写文件、不部署、不提交。加 --apply 才执行；提交只 commit，不 push。
-部署失败会还原 data/resources.yaml 与生成产物，不留半截状态。
+部署失败会还原 data/resources.yaml、生成产物与失效证据，不留半截状态。
 
 用法：
   python3 scripts/auto_expire.py                          # 只读演练
@@ -18,6 +20,7 @@
 """
 import argparse
 import datetime
+import json
 import os
 import re
 import shutil
@@ -36,8 +39,14 @@ from check_urls import check_detail  # noqa: E402  复用同一套 404/410 判�
 from resource_status import expiry_info, inactive_reason, norm_status  # noqa: E402
 
 DEFAULT_DATA = os.path.join(ROOT, "data", "resources.yaml")
+DEAD_STATE = os.path.join(ROOT, "reports", "dead_link_hits.json")
 PROXY_VARS = ("HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy", "ALL_PROXY", "all_proxy")
 LIFECYCLE_KEYS = ("status", "expired_on", "expired_reason")
+# 单次 404 可能是灰度 / CDN 回源失败 / WAF 抽风，至少隔 6 小时再命中一次才下架。
+DEAD_GRACE_HOURS = 6
+DEAD_GRACE_HITS = 2
+DEAD_CUMULATIVE_HITS = 3
+DEAD_CUMULATIVE_DAYS = 3
 
 
 def strip_proxies():
@@ -105,6 +114,99 @@ def item_blocks(text: str):
         if slug:
             out.append((slug, start, end))
     return out, lines
+
+
+def _iso(dt: datetime.datetime) -> str:
+    return dt.astimezone(datetime.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def _parse_iso(raw: str):
+    try:
+        s = str(raw or "").strip()
+        s = s[:-1] + "+00:00" if s.endswith("Z") else s
+        dt = datetime.datetime.fromisoformat(s)
+        return dt if dt.tzinfo else dt.replace(tzinfo=datetime.timezone.utc)
+    except (ValueError, TypeError):
+        return None
+
+
+def dead_hit_key(slug: str, key: str, url: str) -> str:
+    return f"{slug}|{key}|{url}"
+
+
+def load_dead_state(path: str = DEAD_STATE):
+    """404 证据：本地留档，不入库。格式坏掉就当空，绝不因此误下架。"""
+    if not os.path.isfile(path):
+        return {"version": 1, "hits": {}}
+    try:
+        with open(path, encoding="utf-8") as f:
+            obj = json.load(f)
+        hits = obj.get("hits", {}) if isinstance(obj, dict) else {}
+        if isinstance(hits, dict):
+            return {"version": 1, "hits": hits}
+    except (OSError, ValueError):
+        pass
+    return {"version": 1, "hits": {}}
+
+
+def update_dead_state(state: dict, dead_results: list, now_dt: datetime.datetime):
+    """把本轮 404/410 命中和历史证据合并。
+
+    返回 (new_state, confirmed_by_slug, pending)：
+      confirmed：连续命中 ≥2 次且首末间隔 ≥6 小时（或累计 3 次且跨 ≥3 天）才允许下架；
+      pending：只命中 1 次 / 间隔不够，只告警留证，不写主库。
+      本轮不再 404 的链接直接清证据（恢复即重置）。
+    """
+    old_hits = state.get("hits", {}) if isinstance(state, dict) else {}
+    hits = {}
+    confirmed = {}
+    pending = []
+    now = _iso(now_dt)
+
+    for r in dead_results:
+        it, key, url = r[0], r[1], r[2]
+        code = r[3] if len(r) > 3 else None
+        slug = (it.get("slug") or "").strip() if isinstance(it, dict) else ""
+        if not slug:
+            continue
+        k = dead_hit_key(slug, key, url)
+        rec = old_hits.get(k)
+        if not isinstance(rec, dict):
+            rec = {"hits": 1, "first_seen": now, "last_seen": now, "codes": []}
+        else:
+            rec = dict(rec)
+            last = _parse_iso(rec.get("last_seen"))
+            # 同一天反复手动跑不能刷次数：只有距上次计数 ≥6 小时才 +1。
+            if last and (now_dt - last).total_seconds() >= DEAD_GRACE_HOURS * 3600:
+                rec["hits"] = int(rec.get("hits") or 0) + 1
+                rec["last_seen"] = now
+            rec.setdefault("first_seen", now)
+        codes = rec.get("codes")
+        codes = list(codes) if isinstance(codes, list) else []
+        if code is not None and (not codes or codes[-1] != code):
+            codes.append(code)
+        rec["codes"] = codes[-8:]
+        hits[k] = rec
+
+        count = int(rec.get("hits") or 0)
+        first = _parse_iso(rec.get("first_seen"))
+        span_hours = (now_dt - first).total_seconds() / 3600 if first else 0
+        span_days = span_hours / 24
+        ok_repeat = count >= DEAD_GRACE_HITS and span_hours >= DEAD_GRACE_HOURS
+        ok_cumulative = count >= DEAD_CUMULATIVE_HITS and span_days >= DEAD_CUMULATIVE_DAYS
+        entry = (slug, key, url, code, count, round(span_hours, 1))
+        if ok_repeat or ok_cumulative:
+            confirmed.setdefault(slug, []).append((key, url, code))
+        else:
+            pending.append(entry)
+
+    new_state = {"version": 1, "hits": hits}
+    return new_state, confirmed, pending
+
+
+def save_dead_state(path: str, state: dict):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    atomic_write(path, json.dumps(state, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
 
 
 def patch_text(text: str, dead_by_slug: dict, today_str: str) -> str:
@@ -243,6 +345,11 @@ def main():
     dead = [r for r in results if r[4] == "dead"]
     manual = [r for r in results if r[4] in ("manual", "host_change")]
 
+    now_dt = datetime.datetime.now(datetime.timezone.utc)
+    old_state = load_dead_state(DEAD_STATE)
+    dead_state, confirmed_by_slug, pending_dead = update_dead_state(old_state, dead, now_dt)
+    state_changed = json.dumps(dead_state, sort_keys=True) != json.dumps(old_state, sort_keys=True)
+
     today = datetime.date.today()
     # checked_on：链接全部正常的条目，缺失或超过 30 天未核验时刷新一次。
     verdicts_by_slug = {}
@@ -267,13 +374,10 @@ def main():
         if stale:
             stale_checked.append(slug)
 
-    dead_by_slug = {}
+    dead_by_slug = confirmed_by_slug
     for it, key, url, code, *_ in dead:
-        slug = (it.get("slug") or "").strip()
-        if not slug:
+        if not (it.get("slug") or "").strip():
             print(f"[auto-expire] 跳过无 slug 条目：{it.get('name', '')} ({key}={url})", file=sys.stderr)
-            continue
-        dead_by_slug.setdefault(slug, []).append((key, url, code))
 
     # 活动/限时到期按 expires_on / expires_at 处理：只隐藏、不改 status、不写 expired_reason。
     gen_slugs = generated_active_slugs(args.data)
@@ -295,16 +399,24 @@ def main():
 
     print("=" * 72)
     print(
-        f"[auto-expire] 巡检 {len(results)} 个链接 | 明确失效 {len(dead)} | "
+        f"[auto-expire] 巡检 {len(results)} 个链接 | 404/410 命中 {len(dead)}（达门槛 {len(dead_by_slug)}） | "
         f"AI复核 {len(manual)} | 到期 {len(date_expired)} | 待刷新核验 {len(stale_checked)} | 跳过已隐藏 {skipped} 条"
     )
     if dead_by_slug:
-        print("\n[链接失效 404/410 → status: expired]")
+        print("\n[链接失效 404/410 → 连续命中达门槛，status: expired]")
         for slug, reasons in dead_by_slug.items():
             name = next((it.get("name", "") for it in active if it.get("slug") == slug), slug)
             print(f"  - {name}（{slug}）")
             for key, url, code in reasons:
                 print(f"      {key}: {url} → {code}")
+    if pending_dead:
+        print("\n[404/410 待复核宽限：单次命中只留证，不下架]")
+        for slug, key, url, code, count, span_hours in pending_dead:
+            name = next((it.get("name", "") for it in active if it.get("slug") == slug), slug)
+            print(
+                f"  - {name}（{slug}）{key}: {url} → {code}；"
+                f"累计 {count} 次 / 跨 {span_hours}h（需 ≥2 次且间隔 ≥6h，或 ≥3 次且跨 ≥3 天）"
+            )
     if date_expired:
         print("\n[活动/限时到期 → 只对外隐藏，不改 status]")
         for x in date_expired:
@@ -321,13 +433,17 @@ def main():
 
     action_count = len(dead_by_slug) + len(newly_date_expired) + len(stale_checked)
     if not action_count:
-        print("[auto-expire] 无新增链接失效、到期隐藏或核验刷新，不写入、不部署。")
+        if args.apply and state_changed:
+            save_dead_state(DEAD_STATE, dead_state)
+            print("[auto-expire] 已记录 404/410 命中证据（未达门槛，不改数据、不部署）。")
+        else:
+            print("[auto-expire] 无新增链接失效、到期隐藏或核验刷新，不写入、不部署。")
         print("=" * 72)
         return
 
     mode = "APPLY" if args.apply else "DRY-RUN"
     print(
-        f"\n[auto-expire] 模式：{mode}；链接失效 {len(dead_by_slug)} 条，"
+        f"\n[auto-expire] 模式：{mode}；达门槛失效 {len(dead_by_slug)} 条，"
         f"新增到期隐藏 {len(newly_date_expired)} 条，刷新核验 {len(stale_checked)} 条。"
     )
 
@@ -345,6 +461,14 @@ def main():
         original = f.read()
     bak = backup_file(args.data)
     print(f"[auto-expire] 已备份原文件：{bak}")
+
+    state_existed = os.path.isfile(DEAD_STATE)
+    state_original = None
+    if state_existed:
+        with open(DEAD_STATE, encoding="utf-8") as f:
+            state_original = f.read()
+    if state_changed:
+        save_dead_state(DEAD_STATE, dead_state)
 
     try:
         patched = original
@@ -383,6 +507,11 @@ def main():
             print("[auto-expire] 未传 --deploy：未部署，到期隐藏尚未上线。")
     except Exception as e:
         atomic_write(args.data, original)
+        if state_changed:
+            if state_original is not None:
+                atomic_write(DEAD_STATE, state_original)
+            elif os.path.isfile(DEAD_STATE):
+                os.remove(DEAD_STATE)
         if args.deploy:
             # 部署可能在生成阶段已改过这些产物；用干净版本还原。
             for rel in ("data/resources_active.yaml", "data/portal.yaml"):

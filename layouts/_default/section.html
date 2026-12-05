@@ -56,7 +56,7 @@
     </select>
   </div>
   <div class="toolbar-search">
-    <input id="search-input" type="search" placeholder="搜索名称 / 模型 / 标签…" autocomplete="off" aria-label="搜索资源">
+    <input id="search-input" type="search" placeholder="搜索名称 / 模型 / 标签 / 额度 / 备注…" autocomplete="off" aria-label="搜索资源：名称、模型、标签、额度与备注">
   </div>
 </section>
 
@@ -72,7 +72,9 @@
   <button type="button" id="reset-filters" class="btn ghost">清空全部筛选</button>
 </div>
 
-{{- /* 筛选与搜索走这份 JSON：卡片上不再各背一份搜索文本，省约 60KB DOM。
+{{- /* 筛选与搜索走这份 JSON：卡片上不再各背一份搜索文本。
+       quota / remark / validity 都是详情页读者可见字段，必须进搜索源，否则「免费额度」
+       「100 美元」这类高频查法会失效；只省掉 added_on（搜索不靠日期）。
        只在全量页输出，其他页面的卡片点击直接进详情页（assets/js/cards.js）。 */ -}}
 {{ $data := slice }}
 {{ range $all }}
@@ -86,6 +88,9 @@
     "need_credit_card" .need_credit_card
     "openai_compatible" .openai_compatible
     "access_note" .access_note
+    "quota" .quota
+    "remark" .remark
+    "validity" .validity
     "tags" .tags ) }}
 {{ end }}
 <script id="resource-data" type="application/json">{{ $data | jsonify | safeJS }}</script>
