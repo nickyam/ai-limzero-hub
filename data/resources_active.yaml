@@ -60,6 +60,7 @@
   - 永久免费
 - name: 火山方舟 Ark（豆包）
   slug: volcengine-ark
+  checked_on: '2026-12-06'
   type: 大模型API
   model_name: 豆包 / GLM 等
   free_type: 每日重置
@@ -114,6 +115,7 @@
   - OpenAI兼容
 - name: Kimi 开放平台（Moonshot）
   slug: moonshot-kimi
+  checked_on: '2026-12-06'
   type: 大模型API
   model_name: Kimi K2.6 / moonshot-v1
   free_type: 新用户一次性
@@ -337,6 +339,7 @@
   - 永久免费
 - name: Cloudflare Pages
   slug: cloudflare-pages
+  checked_on: '2026-12-06'
   type: 静态托管
   model_name: ''
   free_type: 永久免费
@@ -408,6 +411,7 @@
   - 永久免费
 - name: Zilliz Cloud
   slug: zilliz-cloud
+  checked_on: '2026-12-06'
   type: 向量数据库
   model_name: ''
   free_type: 永久免费
@@ -442,6 +446,7 @@
   - 永久免费
 - name: 火山引擎 语音合成 TTS
   slug: volcengine-tts
+  checked_on: '2026-12-06'
   type: AI推理工具
   model_name: 火山 TTS / 豆包语音合成 2.0
   free_type: 新用户一次性
@@ -1280,6 +1285,7 @@
   - 学生免费
 - name: Kilo Code
   slug: kilo-code
+  checked_on: '2026-12-06'
   type: AI编程助手
   model_name: 免费路由池（Nemotron / MiniMax / 混元等）
   free_type: 永久免费
@@ -1339,6 +1345,7 @@
   - 有API
 - name: iLovePDF API
   slug: ilovepdf-api
+  checked_on: '2026-12-06'
   type: 免费API
   model_name: PDF 处理（合并/拆分/OCR/转换）
   free_type: 每月重置
@@ -1926,6 +1933,7 @@
   - OpenAI兼容
 - name: Morph LLM
   slug: morph-llm
+  checked_on: '2026-12-06'
   type: 大模型API
   model_name: 快速代码编辑模型
   free_type: 每月重置
@@ -2026,6 +2034,7 @@
   - 低延迟
 - name: AI21 Studio
   slug: ai21-studio
+  checked_on: '2026-12-06'
   type: 大模型API
   model_name: Jamba 系列
   free_type: 新用户一次性
@@ -2103,6 +2112,7 @@
   - 海外服务
 - name: 豆包 MarsCode
   slug: marscode
+  checked_on: '2026-12-06'
   type: AI编程助手
   model_name: 豆包代码大模型
   free_type: 永久免费
@@ -2204,6 +2214,7 @@
   - 海外服务
 - name: Cloudflare Workers
   slug: cloudflare-workers
+  checked_on: '2026-12-06'
   type: 云服务器·容器
   model_name: 边缘无服务器计算
   free_type: 永久免费
@@ -2324,6 +2335,7 @@
   - 海外服务
 - name: Tinybird
   slug: tinybird
+  checked_on: '2026-12-06'
   type: 后端·数据库
   model_name: 实时分析（ClickHouse 底座）
   free_type: 永久免费
@@ -2483,6 +2495,7 @@
   - 海外服务
 - name: IPinfo Free
   slug: ipinfo
+  checked_on: '2026-12-06'
   type: 免费API
   model_name: IP 地理与情报
   free_type: 每月重置
@@ -2622,6 +2635,7 @@
   - 国内可访问
 - name: Udio
   slug: udio
+  checked_on: '2026-12-06'
   type: AI推理工具
   model_name: 音乐生成
   free_type: 每日重置
@@ -2739,6 +2753,7 @@
   - 海外服务
 - name: Runway
   slug: runway
+  checked_on: '2026-12-06'
   type: AI推理工具
   model_name: 视频 / 图像生成（Gen-4 等）
   free_type: 新用户一次性
@@ -2960,6 +2975,7 @@
   - 永久免费
 - name: Apify
   slug: apify
+  checked_on: '2026-12-06'
   type: 免费API
   free_type: 每月重置
   quota: 免费版每月赠送 $5 平台额度（无需信用卡，约数千次调用，视具体 Actor 计费；Web Fetch 类约 3333 次），含数千个现成 Actor、云存储、调度与
@@ -2999,6 +3015,7 @@
   - 永久免费
 - name: APIVerve
   slug: apiverve
+  checked_on: '2026-12-06'
   type: 免费API
   free_type: 永久免费
   quota: 免费档每月 200 积分（覆盖 300+ API（官网现称 367+），多数调用 1 积分/次、个别如 IP 查询为 10 积分），速率限制 5
@@ -3941,6 +3958,7 @@
   - NLP
 - name: Tavily
   slug: tavily
+  checked_on: '2026-12-06'
   added_on: '2026-12-04'
   type: 免费API
   model_name: AI Agent 联网搜索 API（实时网页检索 + 结构化结果）
@@ -3964,6 +3982,7 @@
   - AI搜索
 - name: CrowLLM
   slug: crowllm
+  checked_on: '2026-12-06'
   added_on: '2026-12-06'
   type: 大模型API
   model_name: 多厂商免费模型（Nvidia Nemotron / Particle 等 :free 型号）；GLM-5.3-Flash 为付费
@@ -3990,6 +4009,7 @@
   - 多模型聚合
 - name: K-EXAONE 2.5（LG EXAONE API）
   slug: k-exaone
+  checked_on: '2026-12-06'
   added_on: '2026-12-06'
   type: 大模型API
   model_name: K-EXAONE 2.5（k-exaone_v2.5，750B 总参 / 31B 激活，纯文本）
