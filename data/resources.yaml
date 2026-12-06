@@ -1551,7 +1551,7 @@
   openai_compatible: 否
   access_note: 需要特殊网络（海外服务）
   official_url: "https://cloudmersive.com/"
-  rule_url: "https://api.cloudmersive.com/docs/"
+  rule_url: "https://api.cloudmersive.com/"
   remark: 一个 key 覆盖几百个杂项接口（病毒扫描、格式转换、人脸识别），当工具箱用；每个接口单价不同，免费额度消耗速度不一。
   source_id: public-apis
   tags: [图像识别, 文档转换, API超市]
@@ -1786,7 +1786,7 @@
   openai_compatible: 是
   access_note: 需要特殊网络（海外服务）
   official_url: "https://inference.net/"
-  rule_url: "https://docs.inference.net/"
+  rule_url: "https://inference.net/docs/getting-started/"
   remark: 相对小众，稳定性与长期经营存疑，仅作备选；注册前先确认额度是否仍发放。
   source_id: free-for-dev
   tags: [开源模型, 注册赠金]
@@ -2289,7 +2289,7 @@
   type: 免费API
   model_name: IP 地理与情报
   free_type: 每月重置
-  quota: "Legacy 免费档每月 50,000 次（注册 token，无需信用卡），返回国家/地区/城市/ASN/时区（以官网为准）"
+  quota: "IPinfo Lite $0/月，永久免费、无需信用卡；网页查询 50 次，API 请求不限但仅返回国家级字段（以官网为准）"
   validity: 每月重置
   need_credit_card: "否"
   need_realname: 否
@@ -2297,7 +2297,7 @@
   access_note: 需要特殊网络（海外服务）
   official_url: "https://ipinfo.io/"
   rule_url: "https://ipinfo.io/pricing"
-  remark: IP 数据事实标准之一，免费 5 万次/月额度大；VPN/代理检测等高级字段需付费。国内访问需网络。
+  remark: "IP 数据事实标准之一；免费 Lite 档仅国家级字段，网页查询 50 次、API 请求不限（以官网为准）；VPN/代理检测等高级字段需付费。"
   source_id: public-apis
   tags: [IP地理, VPN检测, 海外服务]
 
@@ -2428,6 +2428,9 @@
   tags: [AI音乐, 每日重置, 海外服务]
 
 - name: Ideogram
+  status: expired
+  expired_on: "2026-12-06"
+  expired_reason: "AI 复核高置信：官方订阅页 403 无法读取，但官方文档《Plans and Credits》明确：新账号只有浏览权限、无 creator badge 的新账号免费 credits 为 0，仅 2026-11-26 03:30 UTC 前已符合条件的老账号保留每周 30 credits，Basic 套餐已停售；本站“免费档每日 10 slow credits”对新用户已不成立，按免费档取消下架。"
   slug: ideogram
   type: AI推理工具
   model_name: 图像生成（含文字渲染）
