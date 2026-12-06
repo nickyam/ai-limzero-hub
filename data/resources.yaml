@@ -192,6 +192,7 @@
 
 - name: "Google AI Studio（Gemini）"
   slug: "google-gemini"
+  checked_on: "2026-12-06"
   type: "大模型API"
   model_name: "Gemini 3.8 Flash / 3.5 Flash-Lite / 3.1 Flash-Lite 等（免费层模型清单随版本调整）"
   free_type: "每日重置"
@@ -1397,6 +1398,7 @@
 
 - name: Azure AI Speech
   slug: azure-ai-speech
+  checked_on: "2026-12-06"
   type: AI推理工具
   model_name: Neural TTS / 实时语音识别
   free_type: 每月重置
@@ -1791,6 +1793,7 @@
 
 - name: Reka AI
   slug: reka-ai
+  checked_on: "2026-12-06"
   type: 大模型API
   model_name: Reka Core / Flash / Edge
   free_type: 每月重置
@@ -1864,6 +1867,7 @@
 
 - name: Cursor
   slug: cursor
+  checked_on: "2026-12-06"
   type: AI编程助手
   model_name: 自动选择（GPT / Claude 系列等）
   free_type: 每月重置
@@ -1881,6 +1885,7 @@
 
 - name: Windsurf
   slug: windsurf
+  checked_on: "2026-12-06"
   type: AI编程助手
   model_name: 自动选择（含 Cascade 多文件智能体）
   free_type: 每月重置
@@ -3431,6 +3436,7 @@
 
 - name: Weights & Biases Weave
   slug: weave
+  checked_on: "2026-12-06"
   added_on: "2026-12-03"
   type: AI观测·评测
   model_name: 追踪 · 评估 · 评分器（挂在 W&B 平台内）
@@ -3633,6 +3639,7 @@
 
 - name: FreePi
   slug: freepi
+  checked_on: "2026-12-06"
   added_on: "2026-12-06"
   type: AI编程助手
   model_name: "GLM 5.3 Flash / DeepSeek V4.1 Flash / Particle-1（三款限时免费，页面标注 Free Unlimited: limited time）"
