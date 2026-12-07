@@ -1738,6 +1738,7 @@
   - 图像处理
 - name: Cloudmersive
   slug: cloudmersive
+  checked_on: '2026-12-07'
   type: AI推理工具
   model_name: 图像识别 / OCR / 文本分析
   free_type: 每月重置
