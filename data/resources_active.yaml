@@ -1503,26 +1503,6 @@
   - 容器托管
   - 需绑卡
   - 缩容到零
-- name: Zeabur
-  slug: zeabur
-  checked_on: '2026-12-04'
-  type: 云服务器·容器
-  model_name: 应用托管（中国大陆访问友好）
-  free_type: 每月重置
-  quota: 免费开发者计划每月赠 $5 使用额度，超额停服不扣费，无需信用卡（以官网为准）
-  validity: 每月重置
-  need_credit_card: 否
-  need_realname: 否
-  openai_compatible: 否
-  access_note: 国内可直连（节点含香港/新加坡，大陆访问较快）
-  official_url: https://zeabur.com/
-  rule_url: https://zeabur.com/docs
-  remark: 同类里少见的「国内访问速度可用」选项，$5/月额度够跑一两个小服务；免费档不会休眠，比 Render 体验好。
-  source_id: free-for-dev
-  tags:
-  - 容器托管
-  - 每月重置
-  - 国内速度快
 - name: Deepgram
   slug: deepgram
   checked_on: '2026-12-04'
@@ -2082,7 +2062,8 @@
   type: AI编程助手
   model_name: 自动选择（GPT / Claude 系列等）
   free_type: 每月重置
-  quota: Hobby 免费档每月 2,000 次 Tab 补全 + 50 次慢速 Premium 请求，无需信用卡（以官网为准）
+  quota: Free $0：Agent 与 Chat 为有限次数（官方不再公布具体数字），不含 Claude / GPT / Gemini 等第三方模型；付费档已并入
+    The X Subscription（以官网为准）
   validity: 每月重置
   need_credit_card: 否
   need_realname: 否
@@ -2102,7 +2083,7 @@
   type: AI编程助手
   model_name: 自动选择（含 Cascade 多文件智能体）
   free_type: 每月重置
-  quota: 免费档每月 25 次 prompt credits + 无限 Tab 补全，无需信用卡（以官网为准）
+  quota: Free $0：轻量 agent 编码额度（官方未公布具体数字）、模型可选范围有限、无限行内编辑与无限 Tab 补全；原 Windsurf 套餐与价格沿用（以官网为准）
   validity: 每月重置
   need_credit_card: 否
   need_realname: 否
