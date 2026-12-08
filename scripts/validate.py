@@ -39,7 +39,7 @@ REQUIRED = [
     "official_url", "rule_url", "remark", "tags",
 ]
 
-FREE_TYPES = {"新用户一次性", "每日重置", "每月重置", "永久免费", "学生专属", "限时免费"}
+FREE_TYPES = {"新用户一次性", "每周重置", "每日重置", "每月重置", "永久免费", "学生专属", "限时免费"}
 YN = {"是", "否"}
 CC_VALUES = {"是", "否", "以官网为准"}
 # status / expires_on 的枚举与判定在 resource_status.py，避免校验器和生成器各写一套。

@@ -4039,3 +4039,27 @@
   - 限时免费
   - 代码助手
   - Free档
+- name: Runcrate
+  slug: runcrate
+  added_on: '2026-12-08'
+  type: 大模型API
+  model_name: DeepSeek V4.1 Flash / GLM-5.3 / GLM-5.3-Flash / Qwen3.8-Flash / gpt-oss
+    120B（另有 DeepSeek-V4.1-Flash-1017 别名，与 V4.1-Flash 共享额度）
+  free_type: 每周重置
+  quota: 官方未公布免费档的固定 token 总量：控制台按周显示本周已用百分比，同一工作区共用额度，输入（含缓存）与输出都计入；官方免费页写明北京时间每周一
+    08:00 重置，免费容量忙时可能直接拒绝请求，具体以控制台实时用量为准
+  validity: 按周滚动，每周一 08:00（北京时间）重置；公测期规则可能调整，以官网为准
+  need_realname: 否
+  need_credit_card: 以官网为准
+  openai_compatible: 是
+  access_note: 国内可直连（本机直连 api.runcrate.ai 与 www.runcrate.ai 均返回 200）
+  official_url: https://www.runcrate.ai/
+  rule_url: https://www.runcrate.ai/pricing
+  remark: '免费档的开通条件取决于注册方式：GitHub 账号满 30 天可免绑卡；用 Google 注册要在 API Keys 页绑卡（不支持预付卡）；用邮箱或
+    Discord 注册需在登录方式里关联 GitHub，且两个账号邮箱一致。密钥只显示一次。想只用免费档，务必在 RunPass 关掉「Use credit
+    for extra usage」，否则超出会动余额自动付费。模型目录 https://api.runcrate.ai/v1/models 公开可查，标 free_tier:
+    true 的即为免费档可用模型；GLM-5.3、Qwen3.8-Flash、DeepSeek V4.1 Flash 均支持 1M 上下文。'
+  tags:
+  - 海外服务
+  - OpenAI兼容
+  - 每周免费

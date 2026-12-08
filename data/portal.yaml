@@ -1,12 +1,12 @@
 free:
-  count: 192
+  count: 193
   cats: 10
-  direct: 87
+  direct: 88
   hint: 以下条目均无需实名认证、无需绑定信用卡，中国大陆可直接访问。
   pills:
   - name: 大模型API
     slug: 大模型api
-    count: 44
+    count: 45
   - name: AI推理工具
     slug: ai推理工具
     count: 36
@@ -52,6 +52,11 @@ free:
     type: 免费API
     desc: 免费 API Key 默认每小时 200 次、每月 20,000 次请求，可商用免署名；在应用内标注来源可申请提额（以官网为…
   recent:
+  - name: Runcrate
+    url: free/resources/runcrate/
+    label: 大模型API
+    desc: 官方未公布免费档的固定 token 总量：控制台按周显示本周已用百分比，同一工作区共用额度，输入（含缓存）与输出都计入…
+    date: '2026-12-08'
   - name: CrowLLM
     url: free/resources/crowllm/
     label: 大模型API
@@ -76,11 +81,6 @@ free:
     url: free/resources/fish-audio/
     label: 大模型API
     desc: 免费版 $0/月、无需信用卡：每月 8,000 积分，约可生成 7 分钟语音（官方 FAQ：每分钟生成消耗约 600–625 积…
-    date: '2026-12-04'
-  - name: NLP Cloud
-    url: free/resources/nlp-cloud/
-    label: 大模型API
-    desc: Free 档 $0、无需信用卡：所有预训练模型可免费测试，速率约 3 请求/分钟、并发 2（官方教程口径…
     date: '2026-12-04'
 dsh:
   count: 154
