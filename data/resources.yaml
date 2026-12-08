@@ -638,11 +638,11 @@
 
 - name: Neon
   slug: neon
-  checked_on: "2026-12-04"
+  checked_on: "2026-12-08"
   type: 后端·数据库
   model_name: ""
   free_type: 永久免费
-  quota: 免费版 100 个项目 × 每项目 0.5 GB 存储、每项目每月 100 CU-hours 算力，支持分支（branching），具体额度以官网为准
+  quota: 免费档按项目计：最多 100 个项目，每个项目每月 100 CU-hours 算力 + 1 GB 存储（全账户合计 20 GB）、10 条分支、5 GB 出网；算力 0.25–2 CU（约 8 GB 内存）自动伸缩，具体以官网为准
   validity: 长期（Free）
   need_credit_card: "否"
   need_realname: 否
@@ -650,7 +650,7 @@
   access_note: 需要特殊网络（境外服务，大陆访问不稳定）
   official_url: "https://neon.com/"
   rule_url: "https://neon.com/pricing"
-  remark: Serverless Postgres，算力 5 分钟空闲即缩到 0，不收费也无「暂停」限制（比 Supabase 宽松）。冷启动约 500 ms。数据库分支功能对多环境开发极友好。与 Vercel/Next.js 集成最顺。
+  remark: Serverless Postgres。算力闲置 5 分钟缩到 0，这段时间不计 CU-hours；但免费档关不掉自动休眠，真要常驻约需 182.5 CU-hours/月，直接超额度。分支半秒级 fork 完整数据副本，往分支写不影响主库；分支连接串与密码各是各的，默认 1 天后自动删除。Instant restore 窗口 6 小时或 1 GB 数据变更，快照留 1 个。后端另含 5 GB 对象存储、Functions 与 Better Auth（每项目 6 万 MAU）。国内直连要跨洋，热连约 3 秒、冷启约 5 秒。与 Vercel/Next.js 集成最顺。
   source_id: vendor-infra
   tags: [海外服务, 需科学上网, 永久免费, Postgres, 支持分支]
 
