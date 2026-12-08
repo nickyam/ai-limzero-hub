@@ -2865,12 +2865,12 @@
 
 - name: 商汤日日新 SenseNova Token Plan
   slug: sensenova-token-plan
-  checked_on: "2026-12-04"
+  checked_on: "2026-12-08"
   added_on: "2026-11-06"
   type: 大模型API
-  model_name: SenseNova 6.8 Flash Lite / U1 Fast / U1.5 Lite（原生多模态）
+  model_name: SenseNova 6.8 Flash / 6.8 Flash Lite / U1.6 Lite / U1 Fast（原生多模态）；另据第三方实测称同一 Key 可调 DeepSeek V4.1 Flash / V4 Flash、GLM-5.2、Kimi K3，官网未列，待核实
   free_type: 限时免费
-  quota: "Free 公测档 ¥0/月，每模型每 5 小时 1,500 次调用（特殊模型除外），最多 20 个 API Key；官方标注「限时放量、付费档位即将上线」，具体数值以官网为准"
+  quota: "Free 公测档 ¥0/月，每模型每 5 小时 1,500 次调用（特殊模型除外），额度按「5 小时 + 每周」滚动窗口自动恢复（不是每天清零重发），最多 20 个 API Key；官方标注「限时放量、付费档位即将上线」，具体数值以官网为准"
   validity: 公测期免费，官方已明示 Lite / Pro 付费档即将上线，政策随时可能调整，以官网为准
   need_realname: 否
   need_credit_card: 否
@@ -2878,7 +2878,7 @@
   access_note: 国内可直连
   official_url: "https://platform.sensenova.cn/"
   rule_url: "https://www.sensenova.cn/token-plan"
-  remark: "官方 token-plan 页明写「公测期完全免费开放，付费档位即将上线」，属限时免费而非永久档，别当长期白嫖。注册并完成账号验证后在控制台创建 sk- 开头密钥；兼容 OpenAI 图像接口规范（base https://token.sensenova.cn/v1 ，/v1/images/generations 与 /v1/images/edits），U1.5 Lite 为生图模型、不能直接当 Chat Model 配到 Cursor/Cline，对话可用 sensenova-6.8-flash-lite。公测期 watermark=false 可免费出无水印原图，后续转付费按需调整。"
+  remark: "官方 token-plan 页明写「公测期完全免费开放，付费档位即将上线」，属限时免费而非永久档，别当长期白嫖。注册并完成账号验证后在控制台创建 sk- 开头密钥（原文只显示一次，当场存好）。兼容 OpenAI 接口规范（base https://token.sensenova.cn/v1 ，含 chat/completions 与 /v1/images/generations、/v1/images/edits），另提供 Anthropic Messages 兼容接口，可直接接 OpenClaw 一类框架；官方页标注支持 Hermes Agent 与 OpenClaw。U1.6 Lite 为生图模型、不能直接当 Chat Model 配到 Cursor/Cline，对话可用 sensenova-6.8-flash-lite。公测期 watermark=false 可免费出无水印原图，后续转付费按需调整。"
   source_id: vendor-cn-llm
   tags: [国内可访问, OpenAI兼容, 限时免费, 多模态]
 
