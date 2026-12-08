@@ -4063,3 +4063,40 @@
   - 海外服务
   - OpenAI兼容
   - 每周免费
+- name: CodeRouter
+  slug: coderouter
+  checked_on: '2026-12-08'
+  added_on: '2026-12-08'
+  type: 大模型API
+  model_name: TokenWatt 五款 Qwen 模型：tokenwatt-qwen3.8-27b / -pi / -opencode / -hermes、tokenwatt-qwen3.6-35b-a3b
+  free_type: 限时免费
+  quota: 官方模型页与 llms.txt 写明这五款「Free until Jan 5」：点名调用时 $0，所有套餐含免费试用都适用、不扣试用额度或余额；按账号每天
+    100 次、并发 1（2026-12-06 之前为每天 300 次 / 2 并发，按 UTC 日计），超额或并发超限都返回 429。必须显式点名模型，智能路由不会把请求分给它们，具体以官网为准
+  validity: 免费至 2027-01-06 00:00 UTC（北京时间 08:00）；之后按 TokenWatt 标价计费，规则变动以官网为准
+  expires_at: '2027-01-06T00:00:00Z'
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 是
+  access_note: 需要特殊网络（站点托管在 Vercel，2026-12-08 本机在大陆无代理实测：首页、/pricing、/api/v1 响应体 20
+    秒内未传完，/llms.txt 文本可下但需 4~13 秒）
+  official_url: https://www.coderouter.io/
+  rule_url: https://www.coderouter.io/models
+  remark: 'CodeRouter 是给编程工具用的模型路由：OpenAI 兼容端点为 https://www.coderouter.io/api/v1，同一域名也可作
+    Claude Code 的 ANTHROPIC_BASE_URL（Key 以 cr_ 开头）。五款免费模型里 pi / OpenCode / Hermes
+    三款是 harness-hub 的 Apache-2.0 LoRA 微调版，均 FP8、262,144 tokens 上下文、最大输出 65,536 tokens、支持工具调用、纯文本；对应工具优先用各自的专用版。两个坑：一是
+    Direct（预付费）模式下超额请求不会被拦，超过当日 100 次后按标价继续扣余额，响应头 X-CodeRouter-Promo: tokenwatt-daily-free-used
+    表示免费次数已用完；智能路由模式则直接返回 429。二是 auto / 智能路由永远不会选这五款，必须点名。免费期后标价：Qwen3.8 系 $0.06 /
+    $2.00 每 1M 输入 / 输出（缓存读 $0.03），Qwen3.6 为 $0.10 / $0.90（缓存 $0.03）。隐私口径：TokenWatt
+    称发往其 API 的提示词与生成内容不存储、不记录、不用于训练，但 CodeRouter 定价页 FAQ 写明为改进路由会保留最近一条消息（≤6000 字符）、工具输出首尾（每条
+    ≤3000 字符）与响应摘要，最长 180 天，用于评估与训练其路由模型。另外三点：官方原定 2026-12-06 截止，2026-12-01 宣布延长 30
+    天至 2027-01-06；五款共用一张 GPU，服务繁忙时也会返回 429，与超额 429 不同，稍后重试即可；思考默认关闭（reasoning_effort
+    none，Claude Code 默认的 adaptive thinking 也算关），需要时须在请求里显式开启。'
+  source_id: vendor-global-llm
+  tags:
+  - 海外服务
+  - 需科学上网
+  - OpenAI兼容
+  - 限时免费
+  - 每日免费
+  - 代码助手
+  - 多模型聚合
