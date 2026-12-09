@@ -4041,6 +4041,7 @@
   - Free档
 - name: Runcrate
   slug: runcrate
+  checked_on: '2026-12-09'
   added_on: '2026-12-08'
   type: 大模型API
   model_name: DeepSeek V4.1 Flash / GLM-5.3 / GLM-5.3-Flash / Qwen3.8-Flash / gpt-oss
