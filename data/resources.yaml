@@ -3666,6 +3666,9 @@
 # ============ 新增（脚本追加，来源见 source_id）============
 
 - name: Runcrate
+  status: expired
+  expired_on: "2026-12-10"
+  expired_reason: "AI 复核高置信：Runcrate 免费档已取消：定价页现仅列按量计费与预付余额（Add $10 to $10,000 at a time by card；No monthly fee），无免费档说明；/free 页返回 404「This page does not exist.」；公开模型 API 的 113 个模型均无 free_tier 字段，台账所称「标 free_tier:true 的免费档模型」已不存在，资源不再提供原生免费额度。"
   slug: runcrate
   checked_on: "2026-12-09"
   added_on: "2026-12-08"
