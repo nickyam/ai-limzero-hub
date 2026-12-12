@@ -444,7 +444,7 @@
   type: 云服务器·容器
   model_name: ""
   free_type: 永久免费
-  quota: ARM Ampere A1 共 4 OCPU + 24 GB 内存（可拆成最多 4 台）、另 2 台 AMD x86 微实例（各 1/8 OCPU + 1 GB）、200 GB 块存储、10 TB/月出网流量，具体以官网为准
+  quota: "ARM Ampere A1 每月 1500 OCPU-hours + 9000 GB-hours（官方注明对 Always Free 租户等同 2 OCPU + 12 GB 内存、合计最多 2 台实例）；另 2 台 AMD x86 微实例（各 1/8 OCPU + 1 GB）、200 GB 块存储、10 TB/月出网流量，具体以官网为准"
   validity: 永久（Always Free，非试用）
   need_credit_card: "是"
   need_realname: 是
@@ -452,7 +452,7 @@
   access_note: 国内可直连（控制台可访问，实例在境外，延迟较高）
   official_url: "https://www.oracle.com/cloud/free/"
   rule_url: "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm"
-  remark: "免费额度天花板：4 核 24G 在付费市场要 80–100 美元/月。三大坑：①热门区域长期 Out of capacity，抢机器要靠刷；②CPU 长期低于 10% 利用率可能被停机；③风控会无预警封号且难以申诉，别把唯一副本放这里。注册需实体 Visa/Mastercard 验证（预授权约 $1 后退回），注册时关代理、用手机热点，保证 IP / 发卡国 / 账单地址三者一致。"
+  remark: "免费额度天花板：官方现给 2 OCPU + 12 GB（1500 OCPU-hours + 9000 GB-hours/月）。三大坑：①热门区域长期 Out of capacity，抢机器要靠刷；②官方文档写明 7 天内 CPU/网络/内存 95 分位均低于 20% 的实例可能被回收；③风控会无预警封号且难以申诉，别把唯一副本放这里。注册需实体 Visa/Mastercard 验证（预授权约 $1 后退回），注册时关代理、用手机热点，保证 IP / 发卡国 / 账单地址三者一致。"
   source_id: vendor-infra
   tags: [永久免费, 海外服务, 需实名, 大内存, 高风险回收]
 
@@ -534,7 +534,7 @@
   type: 静态托管
   model_name: ""
   free_type: 永久免费
-  quota: 免费版 100 GB / 月带宽、300 分钟构建、12.5 万次函数调用/月，无商业用途限制，具体额度以官网为准
+  quota: "官网现行 Free 档为 $0 forever、每月 300 credits 统一额度池（覆盖生产部署、compute、带宽、Web requests）；官网未在定价页公布旧版 100 GB/月带宽与 300 分钟构建数字，具体额度以官网控制台为准"
   validity: 长期（Free）
   need_credit_card: "否"
   need_realname: 否
@@ -542,7 +542,7 @@
   access_note: 需要特殊网络（境外服务，大陆访问不稳定）
   official_url: "https://www.netlify.com/"
   rule_url: "https://www.netlify.com/pricing/"
-  remark: 与 Vercel 最大差别：免费版明确允许商业用途（挂广告、做 Affiliate 都行），Vercel Hobby 禁止商用。构建分钟数 300 容易在频繁推送时用完。
+  remark: "与 Vercel 最大差别：免费版明确允许商业用途，Vercel Hobby 禁止商用。当前官网改为每月 300 credits 统一额度池（含部署、compute、带宽、请求），旧「300 分钟构建用完」的说法已不适用。"
   source_id: vendor-infra
   tags: [海外服务, 需科学上网, 永久免费, 可商用]
 
@@ -578,7 +578,7 @@
   access_note: 需要特殊网络（境外服务，大陆访问不稳定）
   official_url: "https://render.com/"
   rule_url: "https://render.com/docs/free"
-  remark: 免费 Web Service 会休眠，冷启动 30 秒以上，只适合演示不适合线上服务。静态站点部分体验不错、带宽不限。数据库免费档 90 天后过期，别放生产数据。
+  remark: "免费 Web Service 会休眠，冷启动 30 秒以上，只适合演示不适合线上服务。静态站点部分体验不错、带宽不限。数据库免费档创建后 30 天过期（另有 14 天升级宽限期），别放生产数据。"
   source_id: vendor-infra
   tags: [海外服务, 需科学上网, 永久免费, 会休眠]
 
@@ -678,7 +678,7 @@
   type: 后端·数据库
   model_name: ""
   free_type: 永久免费
-  quota: Redis 免费版每月 50 万次命令、256 MB 存储；另有 QStash（消息队列）免费额度，具体以官网为准
+  quota: "Redis 免费版每月 50 万次命令、250 MB 存储；另有 QStash（消息队列）免费额度，具体以官网为准"
   validity: 长期（Free）
   need_credit_card: "否"
   need_realname: 否
