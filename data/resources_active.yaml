@@ -1942,29 +1942,34 @@
   - OpenAI兼容
 - name: Nous Research Portal
   slug: nous-research-portal
-  checked_on: '2026-12-04'
+  checked_on: '2026-12-14'
   type: 大模型API
-  model_name: Hermes 系列；目录内 FREE 模型（LongCat-2.5:Free / Qwen4 Max / Step 3.7 Flash
-    / Hy4 flash / Solar Mini 4）
-  free_type: 永久免费
-  quota: 免费层 50 RPM / 500,000 TPM，无需信用卡；官方模型目录当前另标 5 个 FREE 模型（LongCat-2.5:Free、Qwen4
-    Max、Step 3.7 Flash、Hy4 flash、Solar Mini 4），免费范围与限速以官网实时页面为准
-  validity: 长期有效
-  need_credit_card: 否
+  model_name: 免费模型当前只剩 upstage/solar-mini-4-5:free（Upstage Solar Mini 4.5，512K 上下文，支持工具调用与结构化输出）；目录另有
+    400 多个按 token 计费的模型，含 Hermes 系列与第三方厂商
+  free_type: 限时免费
+  quota: 免费的是模型，不是 token 包：只有模型 ID 带 :free 的才计免费，当前全站仅 upstage/solar-mini-4-5:free
+    一个，输入输出 $0；免费层限速 50 RPM / 50 万 TPM（官方 OpenAPI 原文 50 RPM, 500,000 TPM）。免费名单按周增删：11
+    月底还标着 LongCat-2.5:Free、Step 3.7 Flash、Hy4 flash 等多个，12-05 上架的 stealth/tinsel-alpha
+    到 12-14 也已从公开目录消失。
+  validity: 免费层本身长期有效，但免费模型名单说撤就撤，以模型页当时标 FREE 的条目为准
+  need_credit_card: 以官网为准
   need_realname: 否
   openai_compatible: 是
-  access_note: 需要特殊网络（海外服务）
-  official_url: https://portal.nousresearch.com/
-  rule_url: https://portal.nousresearch.com/api-docs
-  remark: 真正「永久免费档」而非试用赠金，50 RPM 在免费档里算宽裕；官方 API 文档列出 Hermes-4.3-36B / Hermes-4-70B
-    / Hermes-4-405B，base URL 为 https://inference-api.nousresearch.com/v1 ，OpenAI SDK
-    可直接接入。官方模型目录还标有 5 个 FREE 模型，但目录里同时混有按 token 计费的付费模型，认准 FREE 标签；免费范围以官网实时页面为准。模型偏研究向，中文能力一般。
+  access_note: 需要特殊网络（海外服务；本机门户约 1 秒、推理 API 约 1.2 秒可通，但本机本身可能走代理分流，不能据此判断大陆网络可达性）
+  official_url: https://portal.nousresearch.com/models
+  rule_url: https://portal.nousresearch.com/api/openapi
+  remark: 免费模型的 ID 必须带 :free 后缀——upstage/solar-mini-4-5 是不带后缀的付费版（输入 $0.01/1M、输出 $0.04/1M），调错就按量计费。生成
+    API Key 有门槛：官方文档写要先 Add API credits or activate a subscription 才能建 key，公众号作者实测这一步要绑银行卡；但同一份文档的限速表里又明确列了
+    Free 档（50 RPM），纯免费账号能否不充值直接建 key 未确认，注册前先看控制台。默认会拿你的数据训练：隐私政策写明 prompts 与输出会用于训练、微调、评估并向第三方披露，要退出得进
+    Account Settings 打开 Privacy Mode，这条比额度更值得注意。另一条不注册的路是 x402：不带 Authorization 头请求返回
+    402，用 Solana USDC 按次付费，免费模型的应付金额是 0。端点 https://inference-api.nousresearch.com/v1，OpenAI
+    SDK 可直接接入；模型偏研究向，中文能力一般。
   source_id: free-for-dev
   tags:
-  - 永久免费
-  - 开源模型
-  - 免信用卡
+  - 海外服务
+  - 限时免费
   - 多模型目录
+  - OpenAI兼容
 - name: Inference.net
   slug: inference-net
   checked_on: '2026-12-04'
