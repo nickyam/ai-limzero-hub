@@ -1,5 +1,5 @@
 free:
-  count: 198
+  count: 199
   cats: 11
   direct: 91
   hint: 以下条目均无需实名认证、无需绑定信用卡，中国大陆可直接访问。
@@ -18,7 +18,7 @@ free:
     count: 20
   - name: AI编程助手
     slug: ai编程助手
-    count: 17
+    count: 18
   - name: 后端·数据库
     slug: 后端数据库
     count: 16
@@ -80,11 +80,11 @@ free:
     label: 云服务器·容器
     desc: Free 档真正免费的只有一样：1 台 16 GB CPU Studio 可以 24/7 常驻，不消耗额度…
     date: '2026-12-14'
-  - name: CodeRouter
-    url: free/resources/coderouter/
-    label: 大模型API
-    desc: 官方模型页与 llms.txt 写明这五款「Free until Jan 5」：点名调用时 $0，所有套餐含免费试用都适用…
-    date: '2026-12-08'
+  - name: CCode
+    url: free/resources/ccode/
+    label: AI编程助手
+    desc: Free 档 $0/月、不绑卡，每月 $10 额度，按各模型厂商官方 API 价扣；额度分三层放：每 5 小时 $2…
+    date: '2026-12-14'
 dsh:
   count: 154
   cats: 13

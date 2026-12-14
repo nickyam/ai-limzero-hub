@@ -3802,3 +3802,22 @@
   rule_url: "https://lightning.ai/docs/platform/overview/faq"
   remark: "2026-12-14 用浏览器打开定价页核实：Free 档只列「1 free Studio with 4 hour restarts」，Credit 对比表里 Free credits 一栏为空（Pro 40/月、Teams 50/月），首屏也只剩 Start with a free CPU Studio, then pay as you go —— 网上传的「送 50 / 80 小时 GPU」目前没有页面支撑，别按那个预期注册。GPU 单价：T4 $0.55/小时、L4 $0.79、A100 40GB $2.19、L40S $3.54、H100 80GB $5.45、H200 141GB $4.50，H200 显存大一倍反而比 H100 便宜，跑大模型前值得重算；A100 / H100 / H200 单次会话限 4 小时，T4 / L4 / L40S 不限。注册状态不稳定：2026-12-02 有实测在登录页被拦（We aren't accepting new sign-ups right now），12-14 登录页已恢复成正常的邮箱 magic link 界面，但没提交邮箱、无法确认是否真的放号。Studio 里的服务用 Port Viewer 按端口生成链接，或 SSH 转发到本地，不给固定公网 IP。"
   tags: [海外服务, 永久免费, GPU, 需手机验证]
+
+# ============ 新增（脚本追加，来源见 source_id）============
+
+- name: CCode
+  slug: ccode
+  added_on: "2026-12-14"
+  type: AI编程助手
+  model_name: 免费档 7 个开源模型：DeepSeek V4.1 Flash / GLM 5.3 / GLM 5.3 Flash / GLM 5.4 / Kimi K3.1 Pro / Qwen 3.8 Max / Qwen 4 Max（官方标注暂不可用）；付费档另有 Claude、GPT 等共 28 个
+  free_type: 每月重置
+  quota: "Free 档 $0/月、不绑卡，每月 $10 额度，按各模型厂商官方 API 价扣；额度分三层放：每 5 小时 $2、每周 $5、每月 $10；同时最多 4 个请求并行；对话里读过的内容按缓存价计，最多比输入价低 95%。官方口径一步 Agent 动作约从缓存读 5 万 token + 1000 新 token + 220 输出，$10 在 DeepSeek V4.1 Flash 上约 2.31 万步，GLM 5.4 约 650 步。"
+  validity: 官方未公布免费档结束时间，额度按月刷新；规则与模型表以官网为准
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务；本机可直连 ccode.si，大陆网络未核实）
+  official_url: "https://ccode.si/"
+  rule_url: "https://ccode.si/docs/plans/free-plan"
+  remark: "门槛在 GitHub：必须连接 GitHub 才能开通免费档，一个 GitHub 账号只解锁一个 CCode 账号，绑上之后不能换。真正决定够不够用的是模型而不是额度——七个模型一步的价差能到 35 倍（DeepSeek V4.1 Flash 一步约 $0.00043，GLM 5.4 约 $0.0154），长循环、批量改文件只适合用 DeepSeek；Qwen 4 Max 目前标 Temporarily unavailable，用前看面板。四路并发扣同一份额度，并行不等于免费。免费档不含 Claude / GPT，要它们得 Starter（$1/月含 $5 额度、解锁 28 个模型）或 Pro（$10/月含 $70 额度）。装法 npm i -g @ccode-si/cli（Node.js 18+），权限分 ask / auto / plan 三档，陌生仓库建议留 ask；也支持自带 key 接 Anthropic、OpenAI、Gemini、DeepSeek、Z.ai、Moonshot、Qwen、OpenRouter 以及本地 Ollama / LM Studio / vLLM。"
+  tags: [海外服务, 每月重置, 编程Agent, 开源模型]

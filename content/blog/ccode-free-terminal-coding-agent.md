@@ -3,6 +3,8 @@ title: CCode：每月 $10 的终端编程 Agent，先算清「一步」多少钱
 date: '2026-12-14'
 lastmod: '2026-12-14'
 summary: 免费档每月 $10、七个开源模型、不绑卡，额度按 5 小时 / 周 / 月三档发放。七个模型一步的价差能到 35 倍：$10 在 DeepSeek V4.1 Flash 上约 2.3 万步，在 GLM 5.4 上只剩 650 步。选模型比攒额度更影响体验。
+related_cat: AI编程助手
+related_slug: ccode
 tags:
 - 免费额度
 - 编程Agent
