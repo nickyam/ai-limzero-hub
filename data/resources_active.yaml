@@ -4103,3 +4103,24 @@
   - 永久免费
   - Postgres
   - 含认证
+- name: Abasthan
+  slug: abasthan
+  added_on: '2026-12-14'
+  type: 云服务器·容器
+  model_name: ''
+  free_type: 永久免费
+  quota: 免费档 $0/月，每个账号首个应用免费：512 MB 内存 / 0.1 vCPU（定价页口径，控制台实际显示可能不同），含免费 *.abasthan.app
+    子域名与自动 SSL，可绑自定义域名；免费名额只有 1 个应用，第二个起按秒计费走预付；新账号另赠 $3 试用金，具体以官网为准
+  validity: 长期（Free 档）；平台仍处 Beta，免费规则与配置可能变化，以官网实时页面为准
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连（本机可打开 abasthan.com，但屡有超时、响应常在 10 秒以上；docs 子域曾返回 503）
+  official_url: https://abasthan.com/
+  rule_url: https://abasthan.com/pricing
+  remark: 免费档的隐藏代价是休眠：官方 FAQ 写明连续 90 分钟无流量应用会休眠，下次访问自动唤醒，但第一个访客会看到加载页，付费档才常驻。免费名额只有一个应用，想同时留静态站和
+    Python 应用做不到，得销毁一个再建，而销毁是立刻下线。部署全程绑定 GitHub 仓库（也支持 GitLab / Bitbucket），需要构建的前端要自己填构建命令与输出目录。加
+    SSH 公钥后可从本机终端进入应用目录，控制台另有网页终端。平台首页标注 Beta，注册前先确认当天是否可用。
+  tags:
+  - 海外服务
+  - 永久免费
