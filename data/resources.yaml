@@ -3707,3 +3707,22 @@
   remark: "CodeRouter 是给编程工具用的模型路由：OpenAI 兼容端点为 https://www.coderouter.io/api/v1，同一域名也可作 Claude Code 的 ANTHROPIC_BASE_URL（Key 以 cr_ 开头）。五款免费模型里 pi / OpenCode / Hermes 三款是 harness-hub 的 Apache-2.0 LoRA 微调版，均 FP8、262,144 tokens 上下文、最大输出 65,536 tokens、支持工具调用、纯文本；对应工具优先用各自的专用版。两个坑：一是 Direct（预付费）模式下超额请求不会被拦，超过当日 100 次后按标价继续扣余额，响应头 X-CodeRouter-Promo: tokenwatt-daily-free-used 表示免费次数已用完；智能路由模式则直接返回 429。二是 auto / 智能路由永远不会选这五款，必须点名。免费期后标价：Qwen3.8 系 $0.06 / $2.00 每 1M 输入 / 输出（缓存读 $0.03），Qwen3.6 为 $0.10 / $0.90（缓存 $0.03）。隐私口径：TokenWatt 称发往其 API 的提示词与生成内容不存储、不记录、不用于训练，但 CodeRouter 定价页 FAQ 写明为改进路由会保留最近一条消息（≤6000 字符）、工具输出首尾（每条 ≤3000 字符）与响应摘要，最长 180 天，用于评估与训练其路由模型。另外三点：官方原定 2026-12-06 截止，2026-12-01 宣布延长 30 天至 2027-01-06；五款共用一张 GPU，服务繁忙时也会返回 429，与超额 429 不同，稍后重试即可；思考默认关闭（reasoning_effort none，Claude Code 默认的 adaptive thinking 也算关），需要时须在请求里显式开启。"
   source_id: vendor-global-llm
   tags: [海外服务, 需科学上网, OpenAI兼容, 限时免费, 每日免费, 代码助手, 多模型聚合]
+
+# ============ 新增（脚本追加，来源见 source_id）============
+
+- name: AWS Amplify
+  slug: aws-amplify
+  added_on: "2026-12-14"
+  type: 云服务器·容器
+  model_name: ""
+  free_type: 永久免费
+  quota: Basic 套餐 $0/月，额度按账号而非按项目：25 个应用（每个 2 环境）、2 个后端（共 10 分支）、每后端 100 BCU 小时计算 + 1 GB PostgreSQL 存储、100 GB 出网流量 + 100 万次请求，含 AWS WAF 与 Shield Standard；具体额度以官网为准
+  validity: 长期（Basic 档）；官方写明 Basic 档用量到顶只暂停资源、永远不产生费用
+  need_realname: 是
+  need_credit_card: 以官网为准
+  openai_compatible: 否
+  access_note: "国内可直连（aws.amazon.com 本机可直连；托管域名为 *.amplify.app，未逐一实测）"
+  official_url: "https://aws.amazon.com/amplify/"
+  rule_url: "https://aws.amazon.com/amplify/pricing/"
+  remark: "门槛不在套餐而在账号：Basic 本身 $0、不需要卡，但注册 AWS 账号要过邮箱、手机号与身份验证（2026 年版支持 Google/GitHub/Apple/Amazon 快捷注册，手机与身份验证仍跑不掉），实际等于要先有一张卡和真实身份。超额机制是重点：Overages 默认关闭，任一项额度用到 100% 该资源就暂停到下个月，Basic 不会出账单；想超额付费得自己手动打开开关。套餐外服务（S3、Bedrock 等）各走各的价目表，不受「到顶暂停」保护。托管只给 *.amplify.app 的 HTTPS 域名，不提供公网 IP、不能 IP:端口直连，要 VPC 内网互联需升 Pro。免费后端含 PostgreSQL、登录与 Data API 三件套。"
+  tags: [海外服务, 永久免费, Postgres, 含认证]

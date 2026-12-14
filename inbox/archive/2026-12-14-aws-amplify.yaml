@@ -1,0 +1,15 @@
+- name: AWS Amplify
+  slug: aws-amplify
+  type: 云服务器·容器
+  model_name: ""
+  free_type: 永久免费
+  quota: "Basic 套餐 $0/月，额度按账号而非按项目：25 个应用（每个 2 环境）、2 个后端（共 10 分支）、每后端 100 BCU 小时计算 + 1 GB PostgreSQL 存储、100 GB 出网流量 + 100 万次请求，含 AWS WAF 与 Shield Standard；具体额度以官网为准"
+  validity: "长期（Basic 档）；官方写明 Basic 档用量到顶只暂停资源、永远不产生费用"
+  need_credit_card: "以官网为准"
+  need_realname: 是
+  openai_compatible: 否
+  access_note: 国内可直连（aws.amazon.com 本机可直连；托管域名为 *.amplify.app，未逐一实测）
+  official_url: "https://aws.amazon.com/amplify/"
+  rule_url: "https://aws.amazon.com/amplify/pricing/"
+  remark: "门槛不在套餐而在账号：Basic 本身 $0、不需要卡，但注册 AWS 账号要过邮箱、手机号与身份验证（2026 年版支持 Google/GitHub/Apple/Amazon 快捷注册，手机与身份验证仍跑不掉），实际等于要先有一张卡和真实身份。超额机制是重点：Overages 默认关闭，任一项额度用到 100% 该资源就暂停到下个月，Basic 不会出账单；想超额付费得自己手动打开开关。套餐外服务（S3、Bedrock 等）各走各的价目表，不受「到顶暂停」保护。托管只给 *.amplify.app 的 HTTPS 域名，不提供公网 IP、不能 IP:端口直连，要 VPC 内网互联需升 Pro。免费后端含 PostgreSQL、登录与 Data API 三件套。"
+  tags: [海外服务, 永久免费, Postgres, 含认证]
