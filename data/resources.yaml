@@ -2055,19 +2055,19 @@
 
 - name: Northflank Free
   slug: northflank
-  checked_on: "2026-12-04"
+  checked_on: "2026-12-14"
   type: 云服务器·容器
   model_name: 应用 / 数据库托管
   free_type: 永久免费
-  quota: Free Sandbox：2 个服务、2 个任务、1 个数据库，资源上限约 $20/月；创建资源需绑定信用卡（以官网为准）
+  quota: "Free Sandbox：2 个服务、2 个任务、1 个数据库，Northflank Cloud 上每月最多 $20 资源；另可挂 1 个 BYOC 集群（最多 12 vCPU / 48 GB）跑在自己的云账号里。"
   validity: 长期有效
-  need_credit_card: "以官网为准"
+  need_credit_card: "是"
   need_realname: 否
   openai_compatible: 否
   access_note: 需要特殊网络（海外服务）
   official_url: "https://northflank.com/"
   rule_url: "https://northflank.com/pricing"
-  remark: 一站式托管（容器/数据库/Job），免费 Sandbox 额度尚可；但建资源需绑卡，介意者慎选。国内访问需网络。
+  remark: "免费档在同类里少见的优势是「常驻不休眠」：官方定价页写明 Always on, no sleeping，而 Render 15 分钟、Railway 闲置都会睡。代价是硬门槛——Sandbox 那栏紧跟 Free 就写着 A valid payment method is required to help prevent abuse，注册必须留有效支付方式（会做小额验证），没有绕过办法。按量单价：CPU $0.01667/vCPU 小时、内存 $0.00833/GB 小时、持久盘 $0.11657/GiB 月、出网 $0.06/GB；$20 大约够一台 0.5 vCPU / 1 GB 服务（$12/月）加一个小数据库。自带 Postgres / MySQL / MongoDB / Redis，支持 BYOC，也有 GPU（L4 起 $0.80/小时）。访问走 code.run 子域名，数据库默认只有内网，要公网得去 Network 设置手动切 Public。"
   source_id: free-for-dev
   tags: [容器托管, 数据库托管, 海外服务]
 
@@ -3625,20 +3625,20 @@
 
 - name: K-EXAONE 2.5（LG EXAONE API）
   slug: k-exaone
-  checked_on: "2026-12-06"
+  checked_on: "2026-12-14"
   added_on: "2026-12-06"
   type: 大模型API
   model_name: K-EXAONE 2.5（k-exaone_v2.5，750B 总参 / 31B 激活，纯文本）
-  free_type: 永久免费
+  free_type: 限时免费
   quota: LG AI Research 的 EXAONE API Platform 官方文档标注 K-EXAONE 2.5「目前免费提供」，无需绑卡；速率示例为每秒 1 次、每分钟 60 次、每天 86400 次，同意「为 AI 模型训练与服务改进分析使用记录」可获得更高每日额度，不同意也可正常调用。API Key 有效期 30 天、过期需重领；90 天不登录账号转休眠。免费政策非永久承诺，收费会在官网公示。
   validity: 官方写「目前免费」，非永久承诺；Key 30 天有效、90 天休眠规则以官网为准
   need_realname: 否
   need_credit_card: 否
   openai_compatible: 是
-  access_note: 需要特殊网络（境外服务 api.exaone.ai，大陆访问未核实）；注册需邮箱并填常住国家，条款要求年满 19 岁
+  access_note: 需要特殊网络（境外服务 api.exaone.ai；注册页 id.exaone.ai 只对韩国 / 美国 / EU / 英国 IP 开放，本机实测直接跳 general-geo-blocked，大陆与香港都进不去；拿到 key 后调用端可直连）
   official_url: "https://docs.exaone.ai/"
   rule_url: "https://docs.exaone.ai/ko/docs/rate-limits"
-  remark: LG AI研究院的韩语旗舰 Agent 模型，750B 总参、激活 31B，512K 上下文 / 512K 最大输出，纯文本（不看图），支持工具调用、结构化输出、代码生成与流式；官方定位韩语最强、英语其次，中文不在强项名单。官方服务条款写明授予的是「非商业用途」权限，不得用于营利或接入第三方产品转售，违反责任自负；输入与输出默认授权 LG 用于训练，可在设置中拒绝（拒绝后不再用于训练，此前已训练部分无法剔除）。收录只按官方文档与条款，不采信文章「7500 亿白嫖」的营销表述；免费与限额变动以官网为准。
+  remark: LG AI研究院的韩语旗舰 Agent 模型，750B 总参、激活 31B，512K 上下文 / 512K 最大输出，纯文本（不看图），支持工具调用、结构化输出、代码生成与流式；官方定位韩语最强、英语其次，中文不在强项名单。官方服务条款写明授予的是「非商业用途」权限，不得用于营利或接入第三方产品转售，违反责任自负；输入与输出默认授权 LG 用于训练，可在设置中拒绝（拒绝后不再用于训练，此前已训练部分无法剔除）。收录只按官方文档与条款，不采信文章「7500 亿白嫖」的营销表述；免费与限额变动以官网为准。注册这道门比额度硬：id.exaone.ai 的国家选项只有韩国、美国、EU、英国四个，没有中国，IP 不在这四地会直接跳 general-geo-blocked 页面（本机实测如此，香港、上海同样被挡）；一个账号只能建 1 个 API Key 且只显示一次，丢了只能重建。拿到 key 之后调用端不需要代理。
   source_id: vendor-global-llm
   tags: [海外服务, 需科学上网, OpenAI兼容, 永久免费, 长上下文]
 
@@ -3783,3 +3783,22 @@
   rule_url: "https://pages.edgeone.ai/zh/pricing"
   remark: "省的是申请 key 这一步，不是不要 key：仍要在 Makers 控制台建一个 Makers API Key，只是不用去各家厂商申请付费密钥。统一端点 https://ai-gateway.edgeone.link/v1，模型名必须带 @makers/ 前缀且与官方列表完全一致——公众号文章写的 @makers/deepseek-v4-flash 在官方文档里没有，官方列的是 @makers/deepseek-flash 与 @makers/deepseek-v4-pro，接入前先去控制台抄模型名。官方对内置模型的定位是「早期技术验证」，明写不保证输出质量、不建议用于生产；高频异常调用或疑似商业滥用会触发限流甚至封禁，账号欠费立即停服。除内置模型外还能绑定自有厂商密钥做转发（OpenAI / Anthropic / Google / DeepSeek / MiniMax / 混元 / 智谱 / Kimi），转发不额外收费，费用照旧付给厂商。两个特殊模型：zhuque-text 是腾讯的 AIGC 文本检测接口，走 /v1/providers/zhuque-text/classify，返回的是 AI 生成概率而不是自然语言；jev 是 TypeSafe 的结构化判定模型，只走 /v1/systemone、不支持流式、也不走 chat/completions。需要腾讯云账号，实名要求与 EdgeOne 其他产品一致。"
   tags: [国内可访问, 需实名, 每月重置, OpenAI兼容, 国内大厂]
+
+# ============ 新增（脚本追加，来源见 source_id）============
+
+- name: Lightning AI
+  slug: lightning-ai
+  added_on: "2026-12-14"
+  type: 云服务器·容器
+  model_name: GPU Studio（T4 / L4 / L40S / A100 / H100 / H200）与 CPU Studio
+  free_type: 每月重置
+  quota: Free 档每月 15 credits（1 credit 抵 $1），官方 FAQ 写约合 80 GPU 小时/月，只够跑可中断（interruptible）机器；另含 1 台 16 GB CPU Studio 可 24/7 常驻、不消耗 credits，但每 4 小时必须重启一次；同时最多 2 个 GPU，持久存储 50 GB。
+  validity: credits 按月发放，当月没用完作废；免费档规则随官网调整，开通前先看定价页
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 需要特殊网络（海外服务；注册要手机验证，官网写明只收非虚拟号，个人邮箱审核可能等 2–3 个工作日）
+  official_url: "https://lightning.ai/pricing"
+  rule_url: "https://lightning.ai/docs/platform/overview/faq"
+  remark: "两种免费要分开算：CPU Studio 是真免费，能 24/7 挂着，代价是每 4 小时强制重启一次（Pro 及以上才免重启）；GPU 走每月 credits，用完按量付费。GPU 单价：T4 $0.55/小时、L4 $0.79、A100 40GB $2.19、L40S $3.54、H100 80GB $5.45、H200 141GB $4.50 —— H200 显存 141 GB 反而比 80 GB 的 H100 便宜，跑大模型前值得重算。A100 / H100 / H200 单次会话限 4 小时，T4 / L4 / L40S 不限。注册状态不稳定：2026-12-02 有实测走到登录页被拦，提示 We aren't accepting new sign-ups right now，12-04 又有第三方记录注册开放，本次只拿到前端壳页、无法复核，注册前先自己试。另外 2026-10 官方曾因安全事件全平台停服，恢复后额度规则改过几轮，网上流传的「30 credits / 50 小时」是旧口径。Studio 里的服务用 Port Viewer 按端口生成链接，或 SSH 转发到本地，不给固定公网 IP。"
+  tags: [海外服务, 每月重置, GPU, 需手机验证]
