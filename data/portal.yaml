@@ -1,12 +1,12 @@
 free:
-  count: 196
+  count: 197
   cats: 11
-  direct: 90
+  direct: 91
   hint: 以下条目均无需实名认证、无需绑定信用卡，中国大陆可直接访问。
   pills:
   - name: 大模型API
     slug: 大模型api
-    count: 45
+    count: 46
   - name: AI推理工具
     slug: ai推理工具
     count: 36
@@ -70,6 +70,11 @@ free:
     label: AI 工作空间
     desc: Free 档 $0/用户/月：1 个用户、1 GB 索引存储，含聊天、深度研究、Flows 自动化…
     date: '2026-12-14'
+  - name: 腾讯云 EdgeOne Makers Models
+    url: free/resources/edgeone-makers-models/
+    label: 大模型API
+    desc: 内置模型的免费额度是每月 50 万 token（官方文档写 500,000 tokens/月），同一工作区所有内置模型共用…
+    date: '2026-12-14'
   - name: CodeRouter
     url: free/resources/coderouter/
     label: 大模型API
@@ -79,11 +84,6 @@ free:
     url: free/resources/crowllm/
     label: 大模型API
     desc: 免费档无需绑卡或充值，官网首页明确「免费模型无需 top-up 或信用卡」；一批带 :free 后缀的模型标价 $0 输入 / …
-    date: '2026-12-06'
-  - name: K-EXAONE 2.5（LG EXAONE API）
-    url: free/resources/k-exaone/
-    label: 大模型API
-    desc: LG AI Research 的 EXAONE API Platform 官方文档标注 K-EXAONE 2.5「目前免费提供」…
     date: '2026-12-06'
 dsh:
   count: 154

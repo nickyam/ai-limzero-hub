@@ -1,0 +1,15 @@
+- name: 腾讯云 EdgeOne Makers Models
+  slug: edgeone-makers-models
+  type: 大模型API
+  model_name: "内置模型 10 个：@makers/hy4 / hy4-flash / hy3 / deepseek-flash / deepseek-v4-pro / minimax-m3 / minimax-m2.7 / kimi-k2.6 / zhuque-text / jev"
+  free_type: 每月重置
+  quota: "内置模型的免费额度是每月 50 万 token（官方文档写 500,000 tokens/月），同一工作区所有内置模型共用，按开通 Makers 的时间每月滚动重置，不是自然月清零；超出后该功能在本周期内暂停，要升级 Pro（14 万 MU/月）或绑定自己的厂商密钥；官方未在定价页公布这一数字，只在模型文档与控制台显示，具体以控制台为准"
+  validity: "免费版本体长期有效，token 额度按月滚动重置；平台处于公测推进期，规则与模型列表可能变化"
+  need_credit_card: "否"
+  need_realname: 是
+  openai_compatible: 是
+  access_note: "国内可直连（腾讯自家边缘节点，本机请求网关 0.48 秒返回鉴权错误，文档站 1.7 秒）"
+  official_url: "https://pages.edgeone.ai/zh/document/models"
+  rule_url: "https://pages.edgeone.ai/zh/pricing"
+  remark: "省的是申请 key 这一步，不是不要 key：仍要在 Makers 控制台建一个 Makers API Key，只是不用去各家厂商申请付费密钥。统一端点 https://ai-gateway.edgeone.link/v1，模型名必须带 @makers/ 前缀且与官方列表完全一致——公众号文章写的 @makers/deepseek-v4-flash 在官方文档里没有，官方列的是 @makers/deepseek-flash 与 @makers/deepseek-v4-pro，接入前先去控制台抄模型名。官方对内置模型的定位是「早期技术验证」，明写不保证输出质量、不建议用于生产；高频异常调用或疑似商业滥用会触发限流甚至封禁，账号欠费立即停服。除内置模型外还能绑定自有厂商密钥做转发（OpenAI / Anthropic / Google / DeepSeek / MiniMax / 混元 / 智谱 / Kimi），转发不额外收费，费用照旧付给厂商。两个特殊模型：zhuque-text 是腾讯的 AIGC 文本检测接口，走 /v1/providers/zhuque-text/classify，返回的是 AI 生成概率而不是自然语言；jev 是 TypeSafe 的结构化判定模型，只走 /v1/systemone、不支持流式、也不走 chat/completions。需要腾讯云账号，实名要求与 EdgeOne 其他产品一致。"
+  tags: [国内可访问, 需实名, 每月重置, OpenAI兼容, 国内大厂]
