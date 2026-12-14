@@ -4124,3 +4124,26 @@
   tags:
   - 海外服务
   - 永久免费
+- name: AWS Quick
+  slug: aws-quick
+  added_on: '2026-12-14'
+  type: AI 工作空间
+  model_name: ''
+  free_type: 永久免费
+  quota: Free 档 $0/用户/月：1 个用户、1 GB 索引存储，含聊天、深度研究、Flows 自动化、文档表格生成与「从对话建应用」；agent 小时数定价表未列，官方
+    FAQ 与媒体口径约 1 小时/月，新账号另有 30 天 Plus 试用（试用期显示「剩 10 小时」是试用额度，不是免费档），具体以官网为准
+  validity: 长期（Free 档），官方未承诺结束时间；Plus $20/用户/月、Max $100/用户/月（年付价）
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连（aws.amazon.com/quick 本机可直连；产品本身为海外服务，实际使用延迟未测）
+  official_url: https://aws.amazon.com/quick/
+  rule_url: https://aws.amazon.com/quick/pricing/
+  remark: 注册走「邮箱或社交账号」即可，不要 AWS 账号、不要卡、不验手机；只有企业三档（Essentials / Professional / Enterprise，外加
+    $250/账号/月基础设施费）才用 AWS 账号注册，且 30 天试用结束后开始计费。最容易误读的是额度：定价表只在企业档列出 1 / 8 / 18 agent
+    hours，Free 那一格是空的；「免费每月 10 小时」的说法来自新号 30 天 Plus 试用。agent hours 按秒计量，只在实际干活时消耗，Fast
+    / Balanced / Smart 三档消耗速率不同；免费档超出要靠升级套餐或主动开启 overage。底层模型官方不公开，界面只写 Opus 不写版本，社区传
+    Opus 5.5，未证实。
+  tags:
+  - 海外服务
+  - 永久免费

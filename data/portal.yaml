@@ -1,7 +1,7 @@
 free:
-  count: 195
-  cats: 10
-  direct: 89
+  count: 196
+  cats: 11
+  direct: 90
   hint: 以下条目均无需实名认证、无需绑定信用卡，中国大陆可直接访问。
   pills:
   - name: 大模型API
@@ -34,6 +34,9 @@ free:
   - name: 向量数据库
     slug: 向量数据库
     count: 6
+  - name: AI 工作空间
+    slug: ai-工作空间
+    count: 1
   rows:
   - name: 硅基流动 SiliconFlow
     slug: siliconflow
@@ -62,6 +65,11 @@ free:
     label: 云服务器·容器
     desc: 免费档 $0/月，每个账号首个应用免费：512 MB 内存 / 0.1 vCPU（定价页口径，控制台实际显示可能不同）…
     date: '2026-12-14'
+  - name: AWS Quick
+    url: free/resources/aws-quick/
+    label: AI 工作空间
+    desc: Free 档 $0/用户/月：1 个用户、1 GB 索引存储，含聊天、深度研究、Flows 自动化…
+    date: '2026-12-14'
   - name: CodeRouter
     url: free/resources/coderouter/
     label: 大模型API
@@ -76,11 +84,6 @@ free:
     url: free/resources/k-exaone/
     label: 大模型API
     desc: LG AI Research 的 EXAONE API Platform 官方文档标注 K-EXAONE 2.5「目前免费提供」…
-    date: '2026-12-06'
-  - name: FreePi
-    url: free/resources/freepi/
-    label: AI编程助手
-    desc: 官网模型页把 GLM 5.3 Flash、DeepSeek V4.1 Flash、Particle-1 三款标为「Free Un…
     date: '2026-12-06'
 dsh:
   count: 154
