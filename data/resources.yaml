@@ -1290,21 +1290,21 @@
 
 - name: Railway
   slug: railway
-  checked_on: "2026-12-04"
+  checked_on: "2026-12-14"
   type: 云服务器·容器
   model_name: 应用托管 / 托管数据库
-  free_type: 新用户一次性
-  quota: 新账号一次性 $5 额度（30 天），之后 Free 档每月赠 $1 不结转额度，限 1 项目 3 服务，每服务 0.5 GB 内存（以官网为准）
-  validity: 首月 $5，之后每月 $1
-  need_credit_card: "以官网为准"
+  free_type: 每月重置
+  quota: "Free 档 $0/月、不绑卡，每月含 $5 使用额度；1 个项目最多 3 个服务，每服务上限 1 vCPU / 0.5 GB 内存 / 0.5 GB 卷存储，可一键起 Postgres / Redis / MySQL / MongoDB；容器服务在没有出站流量 5–10 分钟后自动休眠、下一次请求唤醒，静态站不跑容器所以不休眠；Free 计划本身不过期。新账号另给一次性 $5、30 天试用（限额更高）。"
+  validity: "Free 计划不过期，$5 额度按月发放；Free / Trial 结束后数据保留 30 天再删除"
+  need_credit_card: "否"
   need_realname: 否
   openai_compatible: 否
   access_note: 需要特殊网络（海外服务）
   official_url: "https://railway.com/"
-  rule_url: "https://docs.railway.com/reference/pricing"
-  remark: 严格说已不是「永久免费」，$1/月只够跑一个极小服务；部署体验是同类最好，适合做 Demo，长期跑要转 $5/月 Hobby。
+  rule_url: "https://docs.railway.com/reference/pricing/plans"
+  remark: "网上流传的「Free 档每月 $1」是旧口径，官方定价页与帮助文档现在都写 $5 of usage credits every month——公众号文章把「跑一个 0.5 GB 小服务每月约花 $1」当成了额度本身。按量单价：CPU $20/vCPU 月、内存 $10/GB 月、卷 $0.15/GB 月、出网 $0.05/GB，$5 够一台 0.5 GB 服务跑一个月还有余。休眠规则：5–10 分钟无出站流量就睡，靠出站判断，所以 WebSocket 常连或轮询任务会把自己撑醒；Hobby 起才是常驻。不给公网 IP，HTTP 走 *.up.railway.app 或自有域名，数据库这类非 HTTP 服务要另开 TCP 代理（*.proxy.rlwy.net）。关于老 trial 账号：官方 FAQ 写试用结束后可以从 Plans 页降级到 Free，但 12-02 有人实测老 trial 账号被挡在付费墙外、只能选付费计划，两种说法并存，用旧号的话先看控制台。"
   source_id: free-for-dev
-  tags: [应用托管, 按量计费, 额度很小]
+  tags: [应用托管, 按量计费, 每月重置]
 
 - name: Koyeb
   slug: koyeb
