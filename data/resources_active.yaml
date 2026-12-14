@@ -4195,26 +4195,27 @@
   added_on: '2026-12-14'
   type: 云服务器·容器
   model_name: GPU Studio（T4 / L4 / L40S / A100 / H100 / H200）与 CPU Studio
-  free_type: 每月重置
-  quota: Free 档每月 15 credits（1 credit 抵 $1），官方 FAQ 写约合 80 GPU 小时/月，只够跑可中断（interruptible）机器；另含
-    1 台 16 GB CPU Studio 可 24/7 常驻、不消耗 credits，但每 4 小时必须重启一次；同时最多 2 个 GPU，持久存储 50
-    GB。
-  validity: credits 按月发放，当月没用完作废；免费档规则随官网调整，开通前先看定价页
+  free_type: 永久免费
+  quota: Free 档真正免费的只有一样：1 台 16 GB CPU Studio 可以 24/7 常驻，不消耗额度，但每 4 小时必须重启一次；同时最多
+    2 个 GPU，GPU 与超出部分全部按量付费（T4 $0.55/小时起）；持久存储 50 GB，Model API 限 15 次/分、12 万 token/分。定价页的
+    Free credits 一栏现在是空的，官网已不再给新账号送 GPU 小时。
+  validity: 免费 CPU Studio 长期有效；GPU 按量计费，无月度赠送额度
   need_realname: 否
   need_credit_card: 否
   openai_compatible: 否
   access_note: 需要特殊网络（海外服务；注册要手机验证，官网写明只收非虚拟号，个人邮箱审核可能等 2–3 个工作日）
   official_url: https://lightning.ai/pricing
   rule_url: https://lightning.ai/docs/platform/overview/faq
-  remark: 两种免费要分开算：CPU Studio 是真免费，能 24/7 挂着，代价是每 4 小时强制重启一次（Pro 及以上才免重启）；GPU 走每月
-    credits，用完按量付费。GPU 单价：T4 $0.55/小时、L4 $0.79、A100 40GB $2.19、L40S $3.54、H100 80GB
-    $5.45、H200 141GB $4.50 —— H200 显存 141 GB 反而比 80 GB 的 H100 便宜，跑大模型前值得重算。A100 /
-    H100 / H200 单次会话限 4 小时，T4 / L4 / L40S 不限。注册状态不稳定：2026-12-02 有实测走到登录页被拦，提示 We aren't
-    accepting new sign-ups right now，12-04 又有第三方记录注册开放，本次只拿到前端壳页、无法复核，注册前先自己试。另外 2026-10
-    官方曾因安全事件全平台停服，恢复后额度规则改过几轮，网上流传的「30 credits / 50 小时」是旧口径。Studio 里的服务用 Port Viewer
-    按端口生成链接，或 SSH 转发到本地，不给固定公网 IP。
+  remark: 2026-12-14 用浏览器打开定价页核实：Free 档只列「1 free Studio with 4 hour restarts」，Credit
+    对比表里 Free credits 一栏为空（Pro 40/月、Teams 50/月），首屏也只剩 Start with a free CPU Studio,
+    then pay as you go —— 网上传的「送 50 / 80 小时 GPU」目前没有页面支撑，别按那个预期注册。GPU 单价：T4 $0.55/小时、L4
+    $0.79、A100 40GB $2.19、L40S $3.54、H100 80GB $5.45、H200 141GB $4.50，H200 显存大一倍反而比
+    H100 便宜，跑大模型前值得重算；A100 / H100 / H200 单次会话限 4 小时，T4 / L4 / L40S 不限。注册状态不稳定：2026-12-02
+    有实测在登录页被拦（We aren't accepting new sign-ups right now），12-14 登录页已恢复成正常的邮箱 magic
+    link 界面，但没提交邮箱、无法确认是否真的放号。Studio 里的服务用 Port Viewer 按端口生成链接，或 SSH 转发到本地，不给固定公网
+    IP。
   tags:
   - 海外服务
-  - 每月重置
+  - 永久免费
   - GPU
   - 需手机验证

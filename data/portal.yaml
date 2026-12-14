@@ -78,7 +78,7 @@ free:
   - name: Lightning AI
     url: free/resources/lightning-ai/
     label: 云服务器·容器
-    desc: Free 档每月 15 credits（1 credit 抵 $1），官方 FAQ 写约合 80 GPU 小时/月…
+    desc: Free 档真正免费的只有一样：1 台 16 GB CPU Studio 可以 24/7 常驻，不消耗额度…
     date: '2026-12-14'
   - name: CodeRouter
     url: free/resources/coderouter/
