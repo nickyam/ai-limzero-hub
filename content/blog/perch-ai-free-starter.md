@@ -19,6 +19,8 @@ Starter 标着 $0，FAQ 直接写「No card needed」，没有候补名单，Goo
 
 这里最容易被误读的是 PT 的单位。它是按美元计价的额度，不是 token 数——花多用少看 Usage 页，别拿 token 去除。当前免费名单是 Laguna S 2.1、DeepSeek V4.1 Flash（1M 上下文，适合代码和长文）、GLM 5.3 Flash（原生工具调用，适合多步 Agent）；Qwen 3.8 Max 的限免已经在 11 月 20 日结束。额度按月刷新，不结转。
 
+![Perch 定价页的 Starter 档，$0、不用卡、每月含 $20 用量，2026-12-14 截图](/images/blog/perch-starter.jpeg)
+
 三端共用一个账号：网页、桌面、CLI。终端党装完 `perchai-cli`，`perch login` 就能用，`/usage` 看额度、`/model` 换模型。
 
 ## 它不给 API

@@ -13,6 +13,8 @@ tags:
 
 Daytona 的定价页挂着「$200 in free compute」，注册完钱包里却是 $100。差的那一半没消失，是藏在绑卡后面。把这条线捋清楚，比记那个 200 更重要。
 
+![Daytona 定价页右侧仍写着 $200 in free compute，2026-12-14 截图](/images/blog/daytona-pricing.jpeg)
+
 ## 白给的那一半
 
 不填卡，注册完邮箱验证就到账，钱包页明写着 No cards on file yet。$100 一年有效，按秒计费：1 核 1G 的机器一小时 $0.0666，换算下来约能连续跑六十二天；4 核 8G 能跑十二天半；一张 H100 四十个小时。
