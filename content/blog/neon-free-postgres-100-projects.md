@@ -29,6 +29,8 @@ Neon 的免费档不是一个账号一份额度，是每个项目各有一份。
 | Instant restore | 6 小时，或 1 GB 数据变更 |
 | 快照 | 1 个 |
 
+![Neon 定价页的 Free 档，2026-12-15 截图](/images/blog/neon-free-plan.jpeg)
+
 0.25 CU 跑满一百小时，约等于 400 小时活跃计算，因为闲着会缩到零，实际很难用光。后端还附赠 5 GB 对象存储、Functions 和 Better Auth 认证，每项目 6 万 MAU。
 
 ## 实测：热连 3 秒，冷启 5 秒
