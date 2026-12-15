@@ -1,12 +1,12 @@
 free:
-  count: 199
+  count: 200
   cats: 11
   direct: 91
   hint: 以下条目均无需实名认证、无需绑定信用卡，中国大陆可直接访问。
   pills:
   - name: 大模型API
     slug: 大模型api
-    count: 46
+    count: 47
   - name: AI推理工具
     slug: ai推理工具
     count: 36
@@ -55,6 +55,11 @@ free:
     type: 免费API
     desc: 免费 API Key 默认每小时 200 次、每月 20,000 次请求，可商用免署名；在应用内标注来源可申请提额（以官网为…
   recent:
+  - name: Hoonify
+    url: free/resources/hoonify/
+    label: 大模型API
+    desc: 新云账号送 $10，按目录价逐 token 扣（每百万 token 输入/输出/缓存：GLM-5.3 $1.40 / $4.40…
+    date: '2026-12-15'
   - name: AWS Amplify
     url: free/resources/aws-amplify/
     label: 云服务器·容器
@@ -79,11 +84,6 @@ free:
     url: free/resources/lightning-ai/
     label: 云服务器·容器
     desc: Free 档真正免费的只有一样：1 台 16 GB CPU Studio 可以 24/7 常驻，不消耗额度…
-    date: '2026-12-14'
-  - name: CCode
-    url: free/resources/ccode/
-    label: AI编程助手
-    desc: Free 档 $0/月、不绑卡，每月 $10 额度，按各模型厂商官方 API 价扣；额度分三层放：每 5 小时 $2…
     date: '2026-12-14'
 dsh:
   count: 154

@@ -4259,3 +4259,34 @@
   - 每月重置
   - 编程Agent
   - 开源模型
+- name: Hoonify
+  slug: hoonify
+  checked_on: '2026-12-15'
+  added_on: '2026-12-15'
+  type: 大模型API
+  model_name: 目录只有四款开源模型：GLM-5.3（zai-org/GLM-5.3，744B MoE / 40B 激活 / 1M 上下文）、Inkling-Small（256K）、Gemma-4-31B-it（256K）、Qwen3.6-27B（262K）
+  free_type: 新用户一次性
+  quota: 新云账号送 $10，按目录价逐 token 扣（每百万 token 输入/输出/缓存：GLM-5.3 $1.40 / $4.40 / $0.18；Inkling-Small
+    $0.50 / $1.20 / $0.10；Gemma-4-31B-it $0.12 / $0.38 / $0.09；Qwen3.6-27B $0.32 /
+    $3.20 / $0.15）。预付费制，官方 FAQ 原文 you can never owe more than you've loaded，额度用完即停、不会透支。按
+    2 万输入（八成命中缓存）+ 1 千输出的一轮算，$10 在 GLM-5.3 上约 776 轮，缓存全不命中剩 309 轮。
+  validity: 官方未写额度有效期，也没写活动截止日（2026-12-15 查定价页 FAQ 与首页均无过期说明）；用完需自行充值
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 是
+  access_note: 需要特殊网络（海外服务）；官网 hoonify.ai 已 301 跳 hoonify.com，docs.hoonify.ai 打不开（文档在
+    hoonify.com/docs），API 端点是 api.hoonify.ai/v1，本机不带 Key 请求返回 Missing Authorization
+    HTTP header，说明端点可达
+  official_url: https://www.hoonify.com/
+  rule_url: https://www.hoonify.com/pricing
+  remark: 接之前先调一次 GET /v1/models：文档示例里的模型名（deepseek-ai/DeepSeek-V4-Pro）在目录里已不存在，四款在售模型里没有一款
+    DeepSeek，照抄示例会直接报模型不存在。拿 Key 的前置动作是先订阅一个模型，Key 在订阅页创建、只显示一次、服务端只存 SHA-256。Key
+    前缀三处写法不一致：快速开始 hoon_、认证页 hooni_、更新日志 hoon_sk_live_，整串复制别做前缀校验。能力描述有两处矛盾：兼容性文档写明当前
+    API 拒绝 image_url 内容块，目录页却给 Qwen3.6-27B 标了原生视觉编码器、Inkling-Small 标了图像与音频输入；上下文长度定价页四款都写
+    1M，目录页写 Gemma 256K、Qwen 262K。接 Claude Code 用 Anthropic 兼容端点 https://api.hoonify.ai/，要写
+    ANTHROPIC_AUTH_TOKEN（Bearer），别写成 ANTHROPIC_API_KEY。云上默认零数据留存、数据不用于训练。
+  tags:
+  - 海外服务
+  - 新用户一次性
+  - 多模型目录
+  - OpenAI兼容
