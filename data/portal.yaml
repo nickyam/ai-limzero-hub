@@ -1,18 +1,18 @@
 free:
-  count: 201
+  count: 207
   cats: 11
-  direct: 92
+  direct: 98
   hint: 以下条目均无需实名认证、无需绑定信用卡，中国大陆可直接访问。
   pills:
   - name: 大模型API
     slug: 大模型api
-    count: 48
+    count: 50
   - name: AI推理工具
     slug: ai推理工具
-    count: 36
+    count: 38
   - name: 免费API
     slug: 免费api
-    count: 27
+    count: 28
   - name: 云服务器·容器
     slug: 云服务器容器
     count: 20
@@ -24,7 +24,7 @@ free:
     count: 16
   - name: AI观测·评测
     slug: ai观测评测
-    count: 14
+    count: 15
   - name: 存储·CDN
     slug: 存储cdn
     count: 8
@@ -65,26 +65,26 @@ free:
     label: 大模型API
     desc: 定价表里 agnes-3.0-flash 的输入缓存命中、输入 Token、输出 Token 三项「天使用户体验价」均为 ¥0（…
     date: '2026-12-15'
-  - name: AWS Amplify
-    url: free/resources/aws-amplify/
-    label: 云服务器·容器
-    desc: Basic 套餐 $0/月，额度按账号而非按项目：25 个应用（每个 2 环境）、2 个后端（共 10 分支）…
-    date: '2026-12-14'
-  - name: Abasthan
-    url: free/resources/abasthan/
-    label: 云服务器·容器
-    desc: 免费档 $0/月，每个账号首个应用免费：512 MB 内存 / 0.1 vCPU（定价页口径，控制台实际显示可能不同）…
-    date: '2026-12-14'
-  - name: AWS Quick
-    url: free/resources/aws-quick/
-    label: AI 工作空间
-    desc: Free 档 $0/用户/月：1 个用户、1 GB 索引存储，含聊天、深度研究、Flows 自动化…
-    date: '2026-12-14'
-  - name: 腾讯云 EdgeOne Makers Models
-    url: free/resources/edgeone-makers-models/
+  - name: Requesty
+    url: free/resources/requesty/
     label: 大模型API
-    desc: 内置模型的免费额度是每月 50 万 token（官方文档写 500,000 tokens/月），同一工作区所有内置模型共用…
-    date: '2026-12-14'
+    desc: Free $0 档无需绑卡：可用全部免费模型（官方文档当前列 13 个，含 Nemotron 3 Ultra/Super/Nan…
+    date: '2026-12-15'
+  - name: TrustedRouter
+    url: free/resources/trustedrouter/
+    label: 大模型API
+    desc: 新用户送最高 100 万免费 token，无需绑卡；用完后按各厂商价 + 5.5% 服务费计费（文本与 embedding…
+    date: '2026-12-15'
+  - name: Respan
+    url: free/resources/respan/
+    label: AI观测·评测
+    desc: Free $0 档无需信用卡：AI 网关 0% 服务费（1,000+ 模型统一端点），含 100k logs…
+    date: '2026-12-15'
+  - name: ClipCloud
+    url: free/resources/clipcloud/
+    label: AI推理工具
+    desc: 免费档 $0：每天 25 张图片，35 种风格全部可用、每日重置；网页生成器、WordPress 插件、REST API…
+    date: '2026-12-15'
 dsh:
   count: 154
   cats: 13

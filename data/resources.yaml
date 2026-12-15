@@ -3863,3 +3863,113 @@
   rule_url: "https://agnes-ai.cn/zh-Hans/docs/pricing"
   remark: "免费身份有前提：天使用户体验价只对默认用户（default）生效，一旦订阅 Agent Plan 就按刊例价折算 Credits，不再享受限时免费——想要免费就别订阅。文档里的「无限期免费」出自 FAQ 泛化表述，定价页写的是阶段性优惠，两者冲突时以账单为准。接口是 OpenAI 兼容（Base URL https://api.agnes-ai.cn/v1，模型名 agnes-3.0-flash），另提供 OpenAI Responses（/v1/responses，input 进 output 出）和 Anthropic 兼容的 Messages（/v1/messages，用 x-api-key 加 anthropic-version，不是 Bearer）。开思考模式用 chat_template_kwargs.enable_thinking，Anthropic 侧用 thinking.budget_tokens。视频理解走 video_url 内容块，MP4 转 Base64 塞 Data URI。接进 WorkBuddy 的自定义模型后走自己的 Key，不扣平台积分；接口地址要带 /v1，模型名一个字符都不能错。"
   tags: [国内可访问, 限时免费, OpenAI兼容, 多模态]
+
+# ============ 新增（脚本追加，来源见 source_id）============
+
+- name: Requesty
+  slug: requesty
+  added_on: "2026-12-15"
+  type: 大模型API
+  model_name: 免费模型 13 个（Nemotron 3 / Gemma 4 / Laguna / Ling 等，官方清单随版本变动）；全库 600+ 模型
+  free_type: 每日重置
+  quota: Free $0 档无需绑卡：可用全部免费模型（官方文档当前列 13 个，含 Nemotron 3 Ultra/Super/Nano、Gemma 4 31B、Poolside Laguna、Ling 3 等）；新组织每天 200 次、每分钟 20 次，付费组织每天 1000 次、每分钟 60 次，所有免费模型共用限额、按日重置。免费模型「目前免费」，官方注明未来可能调价并提前在 changelog 公告。
+  validity: 免费模型目前免费，官方保留调价可能并提前公告；每日限额按日刷新
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 是
+  access_note: 国内可直连（2026-12-15 实测官网与文档站可打开）
+  official_url: "https://requesty.ai/"
+  rule_url: "https://docs.requesty.ai/features/free-models"
+  remark: "统一大模型网关，OpenAI 与 Anthropic 协议均兼容（OpenAI SDK 把 base_url 设为官网给的 router.requesty.ai/v1 端点即可）；600+ 模型按量计费在厂商价基础上加 5% 服务费，自带 key 同样收 5%。免费档只覆盖免费模型，付费模型不适用；支持路由、故障转移、缓存、日志与 EU 数据驻地。免费清单和限额变动以官方文档为准。"
+  source_id: public-apis
+  tags: [国内可访问, OpenAI兼容, 每日重置, 模型路由]
+
+- name: TrustedRouter
+  slug: trustedrouter
+  added_on: "2026-12-15"
+  type: 大模型API
+  model_name: 900+ 模型聚合（Claude / GPT / Gemini / Grok / DeepSeek / GLM / Kimi / MiniMax 等，官网首页口径）
+  free_type: 新用户一次性
+  quota: "新用户送最高 100 万免费 token，无需绑卡；用完后按各厂商价 + 5.5% 服务费计费（文本与 embedding，最低每百万 token 1 美分），视频任务按报价 + 20%，无订阅、无月费。免费额度发放条件与有效期以官网为准。"
+  validity: 新用户一次性赠送，额度用尽即止；付费按量计费、无月费
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 是
+  access_note: 国内可直连（2026-12-15 实测官网可打开）
+  official_url: "https://trustedrouter.com/"
+  rule_url: "https://trustedrouter.com/free-llm-api"
+  remark: OpenAI 兼容聚合路由，官方文档给的 API host 是 api.trustedrouter.com（/v1）；支持 Google / GitHub 等登录，也提供 trustedrouter/auto、cheap、free 等模型别名。同一 key 支持 chat、embeddings、transcription、Batch，rerank 仅在部分 API host 提供；官网另强调 E2EE / 零留存 / 可验证路由等隐私特性，付费可按量或自带 key。免费额度与计费细节以官网为准。
+  source_id: public-apis
+  tags: [国内可访问, OpenAI兼容, 新用户一次性, 模型路由]
+
+- name: Respan
+  slug: respan
+  added_on: "2026-12-15"
+  type: AI观测·评测
+  model_name: "LLM 观测 · 评测 · 提示词管理 · AI 网关（1,000+ 模型）"
+  free_type: 永久免费
+  quota: "Free $0 档无需信用卡：AI 网关 0% 服务费（1,000+ 模型统一端点），含 100k logs、1k scores、5 datasets、2 evaluators、10 prompts；Team 档 $199/月（年付）或 $249/月（月付）才解锁自带 key、无限数据集/评测器/提示词。"
+  validity: 长期（Free $0 档），官方未标注结束时间；以官网为准
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 是
+  access_note: 国内可直连（2026-12-15 实测官网可打开）
+  official_url: "https://respan.ai/"
+  rule_url: "https://respan.ai/pricing"
+  remark: "LLM 可观测性、评测与提示词平台，同时提供 AI 网关；官方文档的 /v1/chat/completions 按 OpenAI Chat Completions 格式返回。官网写明免费档无需信用卡；网关模型按量另计模型费用（0% 服务费）。免费档的日志/评测器/提示词数量与超出规则以官网定价页为准。"
+  source_id: free-for-dev
+  tags: [国内可访问, OpenAI兼容, 永久免费, AI观测]
+
+- name: ClipCloud
+  slug: clipcloud
+  added_on: "2026-12-15"
+  type: AI推理工具
+  model_name: AI 文生图（35 种风格，任意语言提示词）
+  free_type: 每日重置
+  quota: 免费档 $0：每天 25 张图片，35 种风格全部可用、每日重置；网页生成器、WordPress 插件、REST API、Telegram Bot、n8n 与 MCP 均支持。无订阅，超出后按张从预付余额扣费，$0.0005/张起（1 credit = $0.0025），未用余额付款后 72 小时内可退。
+  validity: 免费额度每日重置；官方未承诺结束时间
+  need_realname: 否
+  need_credit_card: 以官网为准
+  openai_compatible: 否
+  access_note: 国内可直连（2026-12-15 实测官网可打开）
+  official_url: "https://clipcloud.cliplabs.top/"
+  rule_url: "https://clipcloud.cliplabs.top/pricing"
+  remark: "ClipLabs 出品的 AI 出图服务，支持 WordPress 插件自动配图、REST API、Telegram bot、n8n 和 AI 助手（MCP）；单张成本按风格与尺寸不同，API 可传 check_cost 先查费用。官网称 10,000+ 用户、近 30 天可用率 99.62%。免费与计费规则以官网为准。"
+  source_id: public-apis
+  tags: [国内可访问, 每日重置, AI绘图]
+
+- name: Audexum
+  slug: audexum
+  added_on: "2026-12-15"
+  type: AI推理工具
+  model_name: 语音合成 / 语音转写 / 听写（Fortissimo 等声音，100+ 语言）
+  free_type: 每日重置
+  quota: "注册送 2,000 credits，之后每天再送 250 credits，无需绑卡；Forte 档 €0 可用基础声音、听写（100+ 语言）与 REST API + MCP。credits 可用于语音、转写、图片与视频（官方举例：1 张 1MP 图、5 秒 480p 视频等按档换算）。"
+  validity: Free 档长期可用、每日赠送 250 credits；具体规则以官网为准
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连（2026-12-15 实测官网可打开）
+  official_url: "https://audexum.com/"
+  rule_url: "https://audexum.com/pricing"
+  remark: 定位「语音 + 听写 + 图片 + 视频」一体化平台，EU hosted；付费按月订阅或有期限积分包，积分包不过期。免费 Forte 档含基础声音、听写与 REST API + MCP，Fortissimo 声音、克隆与字幕属付费档。免费点数与档位细则以官网为准。
+  source_id: public-apis
+  tags: [国内可访问, 每日重置, 语音合成, 语音转写]
+
+- name: WebScraping.AI
+  slug: webscraping-ai
+  added_on: "2026-12-15"
+  type: 免费API
+  model_name: 网页抓取 / AI 结构化提取 / SERP 与社媒抓取 API
+  free_type: 每月重置
+  quota: "免费账号每月 2,000 API credits，最多 2 个并发连接，无需信用卡；超出后可按量付费：$1 买 5,000 credits（$0.0002/credit，最低充值 $20）；Google SERP、社媒与 Indeed 等专用接口按 15 credits/页（Reddit 50）计费，具体以官网定价为准。"
+  validity: 免费额度每月重置；官方未标注结束时间
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 否
+  access_note: 国内可直连（2026-12-15 实测官网可打开）
+  official_url: "https://webscraping.ai/"
+  rule_url: "https://webscraping.ai/pricing"
+  remark: "带代理、无头浏览器与验证码处理的网页抓取 API，返回干净 HTML/文本或由 AI 提取的结构化数据；官网称自 2019 年运营、已抓取 1 亿+ 页面、平均响应 <4s。提供 Python / JS / PHP / Ruby / Go / Java / C# SDK，以及 MCP Server、CLI、n8n、Zapier 集成；抓取结果可用于 AI 训练与 RAG 等场景。具体计费与限额以官网为准。"
+  source_id: free-for-dev
+  tags: [国内可访问, 每月重置, 网页抓取, AI提取]
