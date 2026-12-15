@@ -27,6 +27,8 @@ Always Free 给的不是一台固定配置的机器，是一个共享池：
 | KV | 1 GB，每月 300 万次读 |
 | 数据库 | Postgres / MySQL / Valkey 各 1 个 |
 
+![Altare 定价页的 Always Free 档，2026-12-15 截图](/images/blog/altare-always-free.jpeg)
+
 推文说的「最多开 4 台」是把池子拆开分，不是每台都有 6G。想一台吃满 6 GB，或者拆成四台各 1.5 GB，都行。跑个机器人、API、脚本，或者开个 Minecraft 服，这套够用。
 
 10 GB 磁盘要省着点，装完系统再拉几个大镜像就紧了，拿来做网盘或媒体库不现实。
