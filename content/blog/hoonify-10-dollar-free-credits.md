@@ -45,7 +45,7 @@ tags:
 
 （单位：美元 / 百万 token，2026-12-15 取自官网目录。）
 
-![Hoonify 目录页：四款模型的输入 / 输出 / 缓存单价，图源公众号「大模型踩坑日记」2026-12-14 发文](/images/blog/hoonify-catalog.jpeg)
+![Hoonify 目录页：四款模型的输入 / 输出 / 缓存单价](/images/blog/hoonify-catalog.jpeg)
 
 GLM-5.3 是智谱的旗舰，744B 参数的 MoE，实际激活 40B，1M 上下文。它是这四款里最贵的一个，也是唯一配得上「旗舰」两个字的。
 
@@ -114,7 +114,7 @@ claude
 
 官网文档像是好几拨人先后写的，接之前心里有个数，能少折腾半小时。
 
-![Hoonify 兼容性文档的支持范围表，图源公众号「大模型踩坑日记」2026-12-14 发文](/images/blog/hoonify-docs-compat.jpeg)
+![Hoonify 兼容性文档的支持范围表](/images/blog/hoonify-docs-compat.jpeg)
 
 **模型名不能照抄示例。** 快速开始、chat completions、Claude Code 三个页面的例子全是 `deepseek-ai/DeepSeek-V4-Pro`，可目录里现在一款 DeepSeek 都没有。文档自己也写了「把 model 换成你订阅里的 Model ID」——先调一次 `/v1/models`，返回什么用什么。
 
