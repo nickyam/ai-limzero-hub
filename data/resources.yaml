@@ -3712,6 +3712,7 @@
 
 - name: AWS Amplify
   slug: aws-amplify
+  checked_on: "2026-12-15"
   added_on: "2026-12-14"
   type: 云服务器·容器
   model_name: ""
@@ -3731,6 +3732,7 @@
 
 - name: Abasthan
   slug: abasthan
+  checked_on: "2026-12-15"
   added_on: "2026-12-14"
   type: 云服务器·容器
   model_name: ""
@@ -3750,6 +3752,7 @@
 
 - name: AWS Quick
   slug: aws-quick
+  checked_on: "2026-12-15"
   added_on: "2026-12-14"
   type: AI 工作空间
   model_name: ""
@@ -3769,6 +3772,7 @@
 
 - name: 腾讯云 EdgeOne Makers Models
   slug: edgeone-makers-models
+  checked_on: "2026-12-15"
   added_on: "2026-12-14"
   type: 大模型API
   model_name: "内置模型 10 个：@makers/hy4 / hy4-flash / hy3 / deepseek-flash / deepseek-v4-pro / minimax-m3 / minimax-m2.7 / kimi-k2.6 / zhuque-text / jev"
@@ -3788,6 +3792,7 @@
 
 - name: Lightning AI
   slug: lightning-ai
+  checked_on: "2026-12-15"
   added_on: "2026-12-14"
   type: 云服务器·容器
   model_name: GPU Studio（T4 / L4 / L40S / A100 / H100 / H200）与 CPU Studio
@@ -3807,6 +3812,7 @@
 
 - name: CCode
   slug: ccode
+  checked_on: "2026-12-15"
   added_on: "2026-12-14"
   type: AI编程助手
   model_name: 免费档 7 个开源模型：DeepSeek V4.1 Flash / GLM 5.3 / GLM 5.3 Flash / GLM 5.4 / Kimi K3.1 Pro / Qwen 3.8 Max / Qwen 4 Max（官方标注暂不可用）；付费档另有 Claude、GPT 等共 28 个
