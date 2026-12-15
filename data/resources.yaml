@@ -3845,3 +3845,21 @@
   rule_url: "https://www.hoonify.com/pricing"
   remark: "接之前先调一次 GET /v1/models：文档示例里的模型名（deepseek-ai/DeepSeek-V4-Pro）在目录里已不存在，四款在售模型里没有一款 DeepSeek，照抄示例会直接报模型不存在。拿 Key 的前置动作是先订阅一个模型，Key 在订阅页创建、只显示一次、服务端只存 SHA-256。Key 前缀三处写法不一致：快速开始 hoon_、认证页 hooni_、更新日志 hoon_sk_live_，整串复制别做前缀校验。能力描述有两处矛盾：兼容性文档写明当前 API 拒绝 image_url 内容块，目录页却给 Qwen3.6-27B 标了原生视觉编码器、Inkling-Small 标了图像与音频输入；上下文长度定价页四款都写 1M，目录页写 Gemma 256K、Qwen 262K。接 Claude Code 用 Anthropic 兼容端点 https://api.hoonify.ai/，要写 ANTHROPIC_AUTH_TOKEN（Bearer），别写成 ANTHROPIC_API_KEY。云上默认零数据留存、数据不用于训练。"
   tags: [海外服务, 新用户一次性, 多模型目录, OpenAI兼容]
+
+- name: Agnes AI
+  slug: agnes-ai
+  checked_on: "2026-12-15"
+  added_on: "2026-12-15"
+  type: 大模型API
+  model_name: "主力是 Agnes 3.0 Flash（agnes-3.0-flash，512K 上下文 / 最大输出 65,536 / 支持文本、图像 URL、视频画面输入）；另有 2.5 Pro 系列、Sys1 决策模型、图像与视频模型"
+  free_type: 限时免费
+  quota: "定价表里 agnes-3.0-flash 的输入缓存命中、输入 Token、输出 Token 三项「天使用户体验价」均为 ¥0（刊例价分别是 ¥0.035 / ¥0.35 / ¥1.00 每百万 Token），当前调用不产生费用。限制只有 RPM：免费用户每分钟请求数由平台动态调整，官方写「以控制台展示为准」；免费 Key 与 Token Plan Key 走不同限制池，多建 Key 不叠加。"
+  validity: "官方两处口径不一致：FAQ 称核心模型可无限期免费、不限时间；定价页把 ¥0 标为「天使用户体验价」，属阶段性优惠，结束时间以平台公告和账户账单为准，且未给具体日期。按限时免费对待。"
+  need_realname: 否
+  need_credit_card: 否
+  openai_compatible: 是
+  access_note: "国内可直连（agnes-ai.cn 本机可访问，api.agnes-ai.cn/v1 不带 Key 返回 401 说明端点可达）"
+  official_url: "https://agnes-ai.cn/"
+  rule_url: "https://agnes-ai.cn/zh-Hans/docs/pricing"
+  remark: "免费身份有前提：天使用户体验价只对默认用户（default）生效，一旦订阅 Agent Plan 就按刊例价折算 Credits，不再享受限时免费——想要免费就别订阅。文档里的「无限期免费」出自 FAQ 泛化表述，定价页写的是阶段性优惠，两者冲突时以账单为准。接口是 OpenAI 兼容（Base URL https://api.agnes-ai.cn/v1，模型名 agnes-3.0-flash），另提供 OpenAI Responses（/v1/responses，input 进 output 出）和 Anthropic 兼容的 Messages（/v1/messages，用 x-api-key 加 anthropic-version，不是 Bearer）。开思考模式用 chat_template_kwargs.enable_thinking，Anthropic 侧用 thinking.budget_tokens。视频理解走 video_url 内容块，MP4 转 Base64 塞 Data URI。接进 WorkBuddy 的自定义模型后走自己的 Key，不扣平台积分；接口地址要带 /v1，模型名一个字符都不能错。"
+  tags: [国内可访问, 限时免费, OpenAI兼容, 多模态]

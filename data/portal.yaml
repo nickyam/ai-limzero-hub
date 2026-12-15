@@ -1,12 +1,12 @@
 free:
-  count: 200
+  count: 201
   cats: 11
-  direct: 91
+  direct: 92
   hint: 以下条目均无需实名认证、无需绑定信用卡，中国大陆可直接访问。
   pills:
   - name: 大模型API
     slug: 大模型api
-    count: 47
+    count: 48
   - name: AI推理工具
     slug: ai推理工具
     count: 36
@@ -60,6 +60,11 @@ free:
     label: 大模型API
     desc: 新云账号送 $10，按目录价逐 token 扣（每百万 token 输入/输出/缓存：GLM-5.3 $1.40 / $4.40…
     date: '2026-12-15'
+  - name: Agnes AI
+    url: free/resources/agnes-ai/
+    label: 大模型API
+    desc: 定价表里 agnes-3.0-flash 的输入缓存命中、输入 Token、输出 Token 三项「天使用户体验价」均为 ¥0（…
+    date: '2026-12-15'
   - name: AWS Amplify
     url: free/resources/aws-amplify/
     label: 云服务器·容器
@@ -79,11 +84,6 @@ free:
     url: free/resources/edgeone-makers-models/
     label: 大模型API
     desc: 内置模型的免费额度是每月 50 万 token（官方文档写 500,000 tokens/月），同一工作区所有内置模型共用…
-    date: '2026-12-14'
-  - name: Lightning AI
-    url: free/resources/lightning-ai/
-    label: 云服务器·容器
-    desc: Free 档真正免费的只有一样：1 台 16 GB CPU Studio 可以 24/7 常驻，不消耗额度…
     date: '2026-12-14'
 dsh:
   count: 154
