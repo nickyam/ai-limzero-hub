@@ -4347,6 +4347,7 @@
   - 模型路由
 - name: TrustedRouter
   slug: trustedrouter
+  checked_on: '2026-12-16'
   added_on: '2026-12-15'
   type: 大模型API
   model_name: 900+ 模型聚合（Claude / GPT / Gemini / Grok / DeepSeek / GLM / Kimi / MiniMax
@@ -4395,6 +4396,7 @@
   - AI观测
 - name: ClipCloud
   slug: clipcloud
+  checked_on: '2026-12-16'
   added_on: '2026-12-15'
   type: AI推理工具
   model_name: AI 文生图（35 种风格，任意语言提示词）
@@ -4417,6 +4419,7 @@
   - AI绘图
 - name: Audexum
   slug: audexum
+  checked_on: '2026-12-16'
   added_on: '2026-12-15'
   type: AI推理工具
   model_name: 语音合成 / 语音转写 / 听写（Fortissimo 等声音，100+ 语言）
@@ -4440,6 +4443,7 @@
   - 语音转写
 - name: WebScraping.AI
   slug: webscraping-ai
+  checked_on: '2026-12-16'
   added_on: '2026-12-15'
   type: 免费API
   model_name: 网页抓取 / AI 结构化提取 / SERP 与社媒抓取 API
